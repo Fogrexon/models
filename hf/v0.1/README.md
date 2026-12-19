@@ -58,7 +58,7 @@ model-index:
 - **ファイル**: GGUF `22.99 MB` (`3dc41ae6…`), PEFT `45.99 MB` (`b72df050…`), Jinja テンプレート（[`SHA256SUMS.txt`](./SHA256SUMS.txt)）
 
 ### 使い方
-`temp=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512`（16 GB VRAM）。
+`temp=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512`（16 GB VRAM）。SillyTavern 用プリセット・V2 キャラカード 3 枚も同梱（[`sillytavern/SETUP_GUIDE.md`](./sillytavern/SETUP_GUIDE.md)）。
 
 ```bash
 llama-server -m gemma4-26b-a4b-it-qat-q4_0.gguf \
@@ -116,7 +116,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 - **Files**: GGUF `22.99 MB` (`3dc41ae6…`), PEFT `45.99 MB` (`b72df050…`), Jinja template ([`SHA256SUMS.txt`](./SHA256SUMS.txt))
 
 ### Usage
-`temp=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512` (16 GB VRAM). See snippets above.
+`temp=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512` (16 GB VRAM). SillyTavern presets & 3 V2 character cards are bundled ([`sillytavern/SETUP_GUIDE.md`](./sillytavern/SETUP_GUIDE.md)); see snippets above.
 
 ### Evaluation
 

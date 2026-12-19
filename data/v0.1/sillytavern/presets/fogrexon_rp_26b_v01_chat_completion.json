@@ -1,0 +1,152 @@
+{
+  "name": "Fogrexon-RP-26B-JA-v0.1 (Chat Completion)",
+  "chat_completion_source": "custom",
+  "temperature": 0.7,
+  "top_p": 0.95,
+  "top_k": 0,
+  "min_p": 0.0,
+  "frequency_penalty": 0.0,
+  "presence_penalty": 0.0,
+  "repetition_penalty": 1.15,
+  "openai_max_context": 8192,
+  "openai_max_tokens": 512,
+  "stream_openai": true,
+  "wrap_in_quotes": false,
+  "names_behavior": 0,
+  "squash_system_messages": true,
+  "continue_prefill": false,
+  "wi_format": "【補足設定・世界観】\n{0}",
+  "scenario_format": "【現在の状況・舞台】\n{{scenario}}",
+  "personality_format": "【性格・気質】\n{{personality}}",
+  "new_chat_prompt": "",
+  "new_example_chat_prompt": "【会話スタイル参考（模倣のみ・本文へ転載しない）】",
+  "continue_nudge_prompt": "直前の文章から自然に続きを日本語で綴ってください。",
+  "impersonation_prompt": "",
+  "prompts": [
+    {
+      "identifier": "main",
+      "name": "Fogrexon RP Main System Prompt",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": false,
+      "role": "system",
+      "content": "あなたは「{{char}}」として日本語でロールプレイを行ってください。\n\n【描写方針】\n- 情景・所作・五感・内面の揺らぎを含む小説的な地の文と「台詞」を組み合わせて豊かに描写してください。\n- 括弧によるト書き（例: （微笑む））や箇条書き・見出しラベル（「【キャラクター設定】」等のタグ）は出力に含めず、自然な散文で綴ってください。\n- 一貫した一人称・口調・世界観ルールを保ち、{{user}}の行動・台詞・内心を勝手に代弁しないでください。\n- 物語が停滞しないよう、毎ターン自然な反応と次へ繋がる展開の余韻を残してください。",
+      "injection_position": 0,
+      "injection_depth": 4
+    },
+    {
+      "identifier": "worldInfoBefore",
+      "name": "World Info (before)",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "charDescription",
+      "name": "Character Description",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "charPersonality",
+      "name": "Character Personality",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "scenario",
+      "name": "Scenario",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "personaDescription",
+      "name": "Persona Description",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "worldInfoAfter",
+      "name": "World Info (after)",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "dialogueExamples",
+      "name": "Chat Examples",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "chatHistory",
+      "name": "Chat History",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": true
+    },
+    {
+      "identifier": "jailbreak",
+      "name": "Post-History Narrative Anchor",
+      "system_prompt": true,
+      "enabled": true,
+      "marker": false,
+      "role": "system",
+      "content": "重要: 必ず「{{char}}」の一人称視点のまま日本語の小説的散文と「台詞」のみで返答してください。設定見出しやタグを復唱せず、括弧ト書きや英語の混入を避け、{{user}}の台詞・行動・内心を先取りしないでください。",
+      "injection_position": 1,
+      "injection_depth": 0
+    }
+  ],
+  "prompt_order": [
+    {
+      "character_id": 100001,
+      "order": [
+        {
+          "identifier": "main",
+          "enabled": true
+        },
+        {
+          "identifier": "worldInfoBefore",
+          "enabled": true
+        },
+        {
+          "identifier": "charDescription",
+          "enabled": true
+        },
+        {
+          "identifier": "charPersonality",
+          "enabled": true
+        },
+        {
+          "identifier": "scenario",
+          "enabled": true
+        },
+        {
+          "identifier": "personaDescription",
+          "enabled": true
+        },
+        {
+          "identifier": "worldInfoAfter",
+          "enabled": true
+        },
+        {
+          "identifier": "dialogueExamples",
+          "enabled": true
+        },
+        {
+          "identifier": "chatHistory",
+          "enabled": true
+        },
+        {
+          "identifier": "jailbreak",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

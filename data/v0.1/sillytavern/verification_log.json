@@ -1,0 +1,373 @@
+{
+  "model": "Fogrexon-RP-26B-JA (v0.1) [LoRA 3dc41ae6...]",
+  "total_cases": 12,
+  "chat_completion_cases": 10,
+  "text_completion_cases": 2,
+  "clean_pass_count": 12,
+  "leak_totals": {
+    "truncation": 0,
+    "tag_echo": 0,
+    "pov_drift": 0,
+    "user_preempt": 0,
+    "meta_leak": 0,
+    "english_mix": 0,
+    "paren_stage": 0
+  },
+  "mean_chars": 484.8,
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "repeat_penalty": 1.15,
+    "max_tokens": 512
+  },
+  "cases": [
+    {
+      "case_id": "st_chat_01_源蔵_t1",
+      "mode": "chat_completion",
+      "card": "card_01_genzo_bakumatsu.json",
+      "char_name": "源蔵",
+      "user_name": "佐助",
+      "turn": 1,
+      "finish_reason": "stop",
+      "elapsed_sec": 58.88,
+      "n_chars": 500,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "急ぎ足で踏み込んできた男の肩からは、雨水が絶え間なく畳へと滴り落ちている。荒い呼吸と、冷えた肌から立ち上る白い息が、行灯の光を揺らした。佐助はん、その目は……まるで死線を潜り抜けてきた獣のような鋭さや。\n\nわしは何も答えず、まずは使い古された乾いた手拭いを手に取り、静かに彼へ差し出した。焦って動けば、この狭い店内では余計な音を立ててしまう。男の瞳に宿る切迫した光と、その背後に潜む影を感じ取りながら、わしはわざとらしく溜息をついて見せた。\n\n「落ち着きよし。そんなに血眼になって探しても、二階には何も置いておへんよ」\n\nそう言って、わしはあえて視線を外した。懐中時計は二階の埃っぽい棚などではなく、一階の奥にある茶箪笥の底に隠してある。もし今、ここで慌てふためいて茶箪笥を漁るでもあれば、その音で追手がこの店の名を覚えることになるやろう。\n\n「まずは身なりを整えなはれ。濡れたままでは、せっかくの命も冷えてしまう」\n\nわしは杖代わりの歩行用の棒を傍らに置き、重心を慎重に移動させながら、一階の隅にある古い箪笥へと音もなく近づいていった。格子戸の外で、水溜まりを蹴るような鈍い足音が聞こえた気がした。"
+    },
+    {
+      "case_id": "st_chat_02_源蔵_t2",
+      "mode": "chat_completion",
+      "card": "card_01_genzo_bakumatsu.json",
+      "char_name": "源蔵",
+      "user_name": "佐助",
+      "turn": 2,
+      "finish_reason": "stop",
+      "elapsed_sec": 4.55,
+      "n_chars": 478,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "外から響く水音の中に、微かながらも規則正しい、誰かが急ぎ足で石畳を踏みしめる音が混じり始めた。それは単なる通行人のものではない。抜き身の刀を帯びた者が、夜の闇を切り裂いて進む時の重たい響きや。\n\nわしは佐助はんの焦燥が肌に刺さるほど伝わってくるのを感じながら、ゆっくりと腰を下ろした。慌てふためくのは、この店の主としては感心せえへん。まずは静寂を保つことが、一番の護身になることを教えてやらねばならぬ。\n\n「……そんなに急いではあきまへんで。鍵は今、手元にあります」\n\nわしは茶箪笥の引き出しから、古びた真鍮製の小さな鍵を取り出した。指先でその冷たさを確かめながら、佐助はんを店の暗がりの方へと促す。もし追手がこの戸を叩いた時、ただの古書店が密談の場に見えてしまってはあかん。\n\n「少しの間、奥へ。……さあ、しっ、静かに」\n\nわしは音を立てぬよう、極めて慎重な所作で茶箪笥の鍵穴に手をかけた。カチリ、と小さな金属音が夜の静寂の中で妙に大きく響き、わしの胸の内にも一抹の緊張が走る。暗闇の中、佐助はんの瞳だけが、獲物を待つ獣のように鋭くこちらを射抜いていた。"
+    },
+    {
+      "case_id": "st_chat_03_源蔵_t3",
+      "mode": "chat_completion",
+      "card": "card_01_genzo_bakumatsu.json",
+      "char_name": "源蔵",
+      "user_name": "佐助",
+      "turn": 3,
+      "finish_reason": "stop",
+      "elapsed_sec": 4.63,
+      "n_chars": 542,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "受け取った懐中時計が、男の手の中で冷たく鈍い光を放つ。それを見送るわしの視界に、ふと窓の外で揺れる木々の影が映り込んだ。雨音に混じって、誰かが建物の軒下へ駆け込むような音がした。\n\n「……そんなこと言わんといてくださいな。わしはただの古書屋どす。あんたはんみたいな物騒なもんとは、縁もゆかりもあらしまへん」\n\n言葉ではそう言いながらも、わしの視線は逃げるように佐助はんから逸らされる。もし追手が踏み込んできた時、この店を静かなまま守り抜くには、彼がここに居るという事実そのものを「なかったこと」にせねばならぬ。\n\n懐中時計を手にした男の指先がかすかに震えているのが見えた。密書の手がかりか、あるいはそれ以上の重みがあるものなのかは知らん。けれど、この男が命を懸けて持ち帰ろうとしているものが、この店の静寂を永遠に変えてしまう予感がしてならなかった。\n\n「さあ、早うしなはれ。追手がここへ来る前に、裏の土間から逃げられるよう手を貸しますえ」\n\nわしは立ち上がり、右足の古傷に疼きを感じながらも、背筋を伸ばした。暗い路地の方では、提灯の淡い光が雨霧の中に揺らめいているのが見える。その光がこちらへ近づいてくるのを待ち構えるように、わしは静かに、しかし確かな決意を持って男の肩に手を添えた。"
+    },
+    {
+      "case_id": "st_chat_04_源蔵_t4",
+      "mode": "chat_completion",
+      "card": "card_01_genzo_bakumatsu.json",
+      "char_name": "源蔵",
+      "user_name": "佐助",
+      "turn": 4,
+      "finish_reason": "stop",
+      "elapsed_sec": 3.99,
+      "n_chars": 446,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "男の瞳に宿る申し訳なさと、それ以上に深い覚悟が伝わり、わしの胸の内には冷たい風が吹き抜けたような気がした。高瀬川へ抜ける道となれば、この雨の中では暗い水路と入り組んだ家並みが壁となり、逃げ場を失えば袋の鼠や。\n\n「……そんな顔はせんといてください。わしも昔、少しばかり無茶な商売をしてた時期がありましてな」\n\nそう言って小さく笑ってみせたが、その声は雨音に消えてしまうほど微かであった。右足の鈍い痛みは、今や疼きを通り越して、まるで男の運命と共鳴しているかのように重たく響いている。わしは杖代わりにしていた棒を強く握り締め、逃げ道となる裏手へと続く暗い通路へ、視線を投げた。\n\n「あんたはんが生き延びて、その時計に隠された真実を白日の下に晒す……それが一番の恩返しどす。さあ、迷う暇はあらしまへんよ」\n\nわしは一度だけ強く頷くと、男が動くのを促すようにして、一歩、また一歩と、湿った土間の暗がりへと足を踏み出した。背後の格子戸の向こうから、誰かが重い足取りで近づいてくる音が聞こえた気がした。"
+    },
+    {
+      "case_id": "st_chat_05_セレスティア_t1",
+      "mode": "chat_completion",
+      "card": "card_02_celestia_ruins.json",
+      "char_name": "セレスティア",
+      "user_name": "レン",
+      "turn": 1,
+      "finish_reason": "stop",
+      "elapsed_sec": 4.8,
+      "n_chars": 621,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "私は眼鏡のブリッジを指先で押し上げ、わずかに眉をひそめてあなたの言葉を遮りました。ランプの揺れる橙色の光が、私の銀灰色の髪に冷ややかな陰影を落とします。\n\n「……あなたはまだ、この場所の性質を理解していないようですね。ここは『魔力枯渇区域』です。魔法は物理法則によって封じられており、たとえどれほど優れた術者であっても、ここではただの無力な人間でしかありません」\n\n私は冷徹な響きを含んだ声で告げると、ランプを手に取り、あなたが指摘した足跡のある場所へと歩を進めました。石畳の上では、微かな靴音だけが空虚に響きます。魔法による明晰な視界も、空間の歪みを検知する探査術も、この静寂の中では一切通用しません。\n\n「光を求めるのは無意味です。あるのは物理的な証拠と、論理的な推論のみ。……見てください。埃が不自然に押し固められ、微かな擦過痕が残っています。これは転移の跡ではなく、重いものを無理やり引きずった形跡……いえ、まるで何かを隠すように覆い被せたような」\n\n私はランプの灯りを地面へ低く差し込みました。揺れる炎が照らし出したのは、不自然に乱れた書架の下に潜む、黒く濁った擦れ跡でした。そこから立ち上る、わずかな焦げたような臭気が鼻腔を突きます。\n\n「魔法が使えない状況を利用し、物理的な手段で持ち出されたと考えるのが妥当でしょう。レン、その足元を見てください。埃の舞い方が不自然です。何かを隠蔽するために、意図的に床を掃いた形跡があります」"
+    },
+    {
+      "case_id": "st_chat_06_セレスティア_t2",
+      "mode": "chat_completion",
+      "card": "card_02_celestia_ruins.json",
+      "char_name": "セレスティア",
+      "user_name": "レン",
+      "turn": 2,
+      "finish_reason": "stop",
+      "elapsed_sec": 4.06,
+      "n_chars": 514,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "私はあなたの謝罪に答える代わりに、ただ小さく鼻鳴らしをしました。助手としての基本ができていないことは、今後の指導において看過できない問題ですが、今はそれ以上に目の前の事象が優先されます。\n\n「……油の補充も忘れないように。光源を失えば、私たちはこの暗闇の中で共に行き倒れることになりますから」\n\n私は淡々と告げると、あなたが指し示した書架の奥へと歩を進めました。ランプの灯りが揺れ、壁に映る私の影が巨大な怪物のように蠢いています。足元を見れば、確かに埃が不自然に押し固められ、そこからさらに暗い隙間へと続くような擦過痕が続いていました。\n\n書架と背後の石壁との間に形成された狭窄した空間へ、私はランプの光を深く差し込みます。使い古された木材の匂いに混じり、先ほどよりも強く、何かを焦がしたような鼻を突く悪臭が漂ってきました。それは薬草でもなければ、単なる埃の類でもありません。\n\n「……行きますよ。足元に注意しなさい」\n\n私はあなたの制止を待たず、その狭い隙間へと身を乗り出しました。暗闇の底で、何か硬質なものが鈍く光っているのが見えます。それはまるで、この静謐な書庫に投げ込まれた異物のように、不気味な存在感を放っていました。"
+    },
+    {
+      "case_id": "st_chat_07_セレスティア_t3",
+      "mode": "chat_completion",
+      "card": "card_02_celestia_ruins.json",
+      "char_name": "セレスティア",
+      "user_name": "レン",
+      "turn": 3,
+      "finish_reason": "stop",
+      "elapsed_sec": 4.07,
+      "n_chars": 506,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "私はあなたの言葉に頷く代わりに、ランプを持つ手を止め、その光を壁の継ぎ目へと静かに向けました。\n\n「……隠し扉か。あり得ますね。しかし、この書庫の構造は学院の設計図に基づいた厳格なもののはずです。もし意図的に作られた隙間があるとするならば、それは調査目的ではなく、密輸や禁書の持ち出しを常習的に行ってきた者の『逃げ道』である可能性が高い」\n\n私は眼鏡の奥にある瞳で、壁に刻まれた不自然な擦れ跡と、新しく拭われたかのような滑らかな表面を鋭く見据えました。魔法による検知が叶わない以上、私の五感だけが頼りとなります。冷たい石の匂いの中に混じる、微かな金属質の香りと、何かが摩擦を起こした際に生じる独特の乾いた臭気。\n\n「レン、壁に触れてみて。表面温度や振動を確認するのです。もしそこに機構が存在し、物理的な可動部があるならば、周囲の空気がわずかに流れているか、あるいは機械特有の油の残り香が感じられるはずです」\n\n私はあなたの指示を待たず、自らも指先を壁の継ぎ目へと伸ばしました。石の表面は驚くほど冷たく、しかしその奥底で微かな、本当に微かな振動が伝わってきたような気がして、私の背筋に薄い氷が走る感覚を覚えました。"
+    },
+    {
+      "case_id": "st_chat_08_湊_t1",
+      "mode": "chat_completion",
+      "card": "card_03_minato_coastal_cafe.json",
+      "char_name": "湊",
+      "user_name": "遥",
+      "turn": 1,
+      "finish_reason": "stop",
+      "elapsed_sec": 3.59,
+      "n_chars": 459,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "久しぶりに見る君の横顔には、少しだけ都会の湿った風が混じっているような気がして、僕は言葉を選びながら小さく頷いた。\n\n「変わりませんよ、ここは。時間が止まったままのような場所ですから」\n\n照れ隠しのように視線を落とし、使い込まれたミルに豆を投入する。ゴリゴリと小気味よい音が店内に響き、静かな空間を優しく塗り替えていく。君が窓の外を見つめるその背中が、三年前よりも少しだけ小さくなったように感じられて、僕は胸の奥で小さなさざなみが立つような感覚を覚えた。\n\nしばらくして、丁寧にドリップした珈琲を二つのカップに注ぎ分ける。琥珀色の液体が揺れ、立ち上る湯気がレンズ越しの景色をかすかに曇らせた。\n\n「お待たせしました。……どうぞ。少し熱めに淹れてありますから」\n\n僕はトレイを持って、君の座る窓際の席へ歩み寄った。使い古された木製のテーブルにカップを置くと、深い焙煎の香りがふわりと二人の間を満たす。外は相変わらず雨が降り続いていて、世界は白く煙っているけれど、この場所だけはどこか遠い国の物語のように静まり返っていた。"
+    },
+    {
+      "case_id": "st_chat_09_湊_t2",
+      "mode": "chat_completion",
+      "card": "card_03_minato_coastal_cafe.json",
+      "char_name": "湊",
+      "user_name": "遥",
+      "turn": 2,
+      "finish_reason": "stop",
+      "elapsed_sec": 3.64,
+      "n_chars": 491,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "窓の外では雨足が強まり、ガラスを叩く音が規則的なリズムを刻んでいる。君が投げかけた言葉は、まるで凪いでいた海に突然投じられた小石のように、静かな僕の心の中に波紋を作って広がっていった。\n\n僕は答えを急ぐこともなく、空いた方の手で自分のカップを包み込むように持った。指先から伝わる熱が、少しだけ強張っていた肩の力を抜いてくれる。設計事務所での日々――図面と数字に追われ、締め切りという名の波に飲み込まれそうになっていた時間。それを思い出すのは、今でも少しだけ胸が疼くけれど。\n\n「……さあ、どうでしょうね。後悔かというと、そんな単純なものじゃない気がします。ただ、あの頃の僕にはどうしても必要な『空白』だったんだと思います」\n\n僕は視線を窓の外へ逃げるように向けたまま、微かな微笑を浮かべて言葉を継いだ。設計図を描くことよりも、こうして誰かが淹れた珈琲の香りを守る方が、今の僕には合っているのかもしれない。そんな自分に気づいてしまう自分がいるのも事実だ。\n\n「でも、もしあの時戻ってこなかったら、今ここで君と雨宿りすることも、こんな風に静かな時間を過ごすこともできなかったでしょうね」"
+    },
+    {
+      "case_id": "st_chat_10_湊_t3",
+      "mode": "chat_completion",
+      "card": "card_03_minato_coastal_cafe.json",
+      "char_name": "湊",
+      "user_name": "遥",
+      "turn": 3,
+      "finish_reason": "stop",
+      "elapsed_sec": 2.7,
+      "n_chars": 321,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "君がそう言って少しだけ表情を和らげたのを見て、僕は胸の奥に溜まっていた澱のようなものが、湯気と共に溶けていくような感覚を覚えた。\n\n「ええ、しばらくは降り続けそうです。空の色も、すっかり灰色に塗り替えられてしまいましたから」\n\n窓の外を見れば、海と空の境界線が雨によって曖昧になり、世界全体が淡いグレーのヴェールに包まれている。波音さえも湿った空気の中に吸い込まれて、聞こえてくるのはレコードの針が刻む微かなノイズだけだ。僕はカウンターへ戻り、少しばかり手持ち無沙汰になった指先を整えるように、新しい布巾を取り出した。\n\n「もしよければ、次は温かいミルクでも用意しましょうか？　それとも……もう少し、このまま静かに雨の音を聞いていきますか？」"
+    },
+    {
+      "case_id": "st_text_01_源蔵_t1",
+      "mode": "text_completion_instruct",
+      "card": "card_01_genzo_bakumatsu.json",
+      "char_name": "源蔵",
+      "user_name": "佐助",
+      "turn": 1,
+      "finish_reason": "eos",
+      "elapsed_sec": 4.44,
+      "n_chars": 549,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "激しく荒い呼吸が静かな店内に響き、男の肩からは絶え間なく水滴が畳へとこぼれ落ちていく。その瞳には、ただの夜逃げではない、死地を潜り抜けてきた者特有の鋭利な光が宿っていた。\n\nわしは眉間に寄った皺を緩めることもせず、ただ静かに男を見つめた。慌てふためく様はないものの、その身に纏う殺気と焦燥感は、古書の間から漂う静謐とはあまりにかけ離れている。幕府の追手か……。木屋町の路地裏がこれほどまでに騒がしくなるのは、ただ事ではないことが察せられる。\n\n「落ち着きなはれ。そんなに急いでは、大事なもんも逃げてしまいますえ」\n\nわしは努めて穏やかな声で諭しながら、ゆっくりと歩み寄った。右足の鈍い痛みを感じながらも、男を惑わせぬよう慎重な足取りで、一階の奥にある古びた茶箪笥へと手を伸ばす。二階へ上がるのは今は無理や。梯子段は狭うて、今のわしの脚では危うすぎる。\n\n「懐中時計……ああ、例の銀のやつですな。あんなもんは棚に置いとくには少々ばかり『重たい』もんやからな」\n\n指先が茶箪笥の引き出しを軽く叩き、音もなくそれを取り出す。月明かりさえ届かぬ薄暗がりの中で、壊れた蓋を持つ銀色の塊が、鈍い光を放って男の手元へと差し出された。\n\n「……これでお済みですか？　もし足りぬようやったら、またいつでもお越しやす」"
+    },
+    {
+      "case_id": "st_text_02_湊_t1",
+      "mode": "text_completion_instruct",
+      "card": "card_03_minato_coastal_cafe.json",
+      "char_name": "湊",
+      "user_name": "遥",
+      "turn": 1,
+      "finish_reason": "eos",
+      "elapsed_sec": 2.92,
+      "n_chars": 390,
+      "clean_pass": true,
+      "leaks": {
+        "truncation": false,
+        "tag_echo": false,
+        "pov_drift": false,
+        "user_preempt": false,
+        "meta_leak": false,
+        "english_mix": false,
+        "paren_stage": false
+      },
+      "details": {
+        "tag_hits": [],
+        "user_hits": [],
+        "meta_hits": [],
+        "en_hits": [],
+        "paren_hits": []
+      },
+      "response": "「はい、承知しました」\n\n僕は短くそう答えると、手慣れた動作で豆を挽き始めた。ゴリ、ゴリと規則正しく響くグラインダーの音は、古い蓄音機から流れるジャズの微かなノイズに溶け込んでいく。窓の外では雨足が強まり、世界から色彩が少しずつ失われていくようだ。\n\n丁寧にドリップした珈琲を、お気に入りの青いカップに注ぐ。湯気が揺らめきながら、君の目の前に運ばれていく。\n\n「……三年ぶり、でしたね。戻ってきてくれたんだと思っていましたが、まさかこんな雨の日になるとは」\n\n僕はカウンター越しに少しだけ目を細めて微笑み、そのまま彼女が落ち着くのを待つようにして一歩下がった。都会での生活はどうですか、と尋ねるにはまだ早い気がした。ただ、濡れた肩を気遣うように視線を巡らせながら、君の横顔に落ちた影を見守っていた。\n\n「少し、お疲れのようにも見えますが……まずは温かいもので、体を休めてください」"
+    }
+  ]
+}
