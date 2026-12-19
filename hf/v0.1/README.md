@@ -18,7 +18,7 @@ tags:
   - lora
   - gguf
 model-index:
-  - name: Fogrexon-RP-26B-A4B-v0.1
+  - name: Fogrexon-RP-26B (v0.1)
     results:
       - task:
           type: text-generation
@@ -47,14 +47,14 @@ model-index:
             value: 86.91
 ---
 
-# Fogrexon-RP-26B-A4B-v0.1
+# Fogrexon-RP-26B (v0.1)
 
 **[日本語](#日本語) | [English](#english)**
 
 > **Release Portal & Raw Evaluation Data**: [`https://fogrexon.github.io/models/releases/v0.1/`](https://fogrexon.github.io/models/releases/v0.1/)
-> **Model Config**: [`https://fogrexon.github.io/models/models/fogrexon-rp-26b-a4b/`](https://fogrexon.github.io/models/models/fogrexon-rp-26b-a4b/)
+> **Model Config**: [`https://fogrexon.github.io/models/models/fogrexon-rp-26b/`](https://fogrexon.github.io/models/models/fogrexon-rp-26b/)
 
-![Fogrexon-RP-26B-A4B-v0.1 Benchmark Results](./assets/benchmark.png)
+![Fogrexon-RP-26B (v0.1) Benchmark Results](./assets/benchmark.png)
 
 ---
 
@@ -62,7 +62,7 @@ model-index:
 
 ### 概要
 
-**Fogrexon-RP-26B-A4B-v0.1** は、[`google/gemma-4-26B-A4B-it`](https://huggingface.co/google/gemma-4-26B-A4B-it) をベースに、日本語の文学的ロールプレイ（情景・所作・心情描写と自然な会話の両立、世界観・設定整合性、長距離文脈での一貫性）に向けて 1-epoch オンライン強化学習（Decoupled On-Policy GRPO）で調整した **Fogrexon** の LoRA アダプタ（GGUF LoRA + PEFT Safetensors）です。
+**Fogrexon-RP-26B (v0.1)** は、[`google/gemma-4-26B-A4B-it`](https://huggingface.co/google/gemma-4-26B-A4B-it) をベースに、日本語の文学的ロールプレイ（情景・所作・心情描写と自然な会話の両立、世界観・設定整合性、長距離文脈での一貫性）に向けて 1-epoch オンライン強化学習（Decoupled On-Policy GRPO）で調整した **Fogrexon** の LoRA アダプタ（GGUF LoRA + PEFT Safetensors）です。
 
 - **ブランド / リリース**: Fogrexon (`v0.1` · 2026-12-19)
 - **ベースモデル**: `google/gemma-4-26B-A4B-it`（MoE 26B 総パラメータ / 4B アクティブ）
@@ -123,7 +123,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
     base_id, torch_dtype=torch.bfloat16, device_map="auto"
 )
 model = PeftModel.from_pretrained(
-    base_model, "Fogrex/fogrexon-rp-26b-a4b", subfolder="model/peft_adapter"
+    base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter"
 )
 ```
 
@@ -150,7 +150,7 @@ model = PeftModel.from_pretrained(
 
 ### Overview
 
-**Fogrexon-RP-26B-A4B-v0.1** is a Japanese literary role-play LoRA adapter (`r=16, alpha=32`) built by **Fogrexon** on top of [`google/gemma-4-26B-A4B-it`](https://huggingface.co/google/gemma-4-26B-A4B-it) via 1-epoch Decoupled On-Policy GRPO. It is distributed in both **llama.cpp GGUF LoRA** (`22.99 MB`) and **PEFT Safetensors** (`45.99 MB`) formats alongside the chat template, complete YAML training/evaluation configs, reproduction guide, and raw JSONL evaluation logs.
+**Fogrexon-RP-26B (v0.1)** is a Japanese literary role-play LoRA adapter (`r=16, alpha=32`) built by **Fogrexon** on top of [`google/gemma-4-26B-A4B-it`](https://huggingface.co/google/gemma-4-26B-A4B-it) via 1-epoch Decoupled On-Policy GRPO. It is distributed in both **llama.cpp GGUF LoRA** (`22.99 MB`) and **PEFT Safetensors** (`45.99 MB`) formats alongside the chat template, complete YAML training/evaluation configs, reproduction guide, and raw JSONL evaluation logs.
 
 - **Brand / Release**: Fogrexon (`v0.1` · 2026-12-19)
 - **Base Model**: `google/gemma-4-26B-A4B-it` (MoE 26B total / 4B active)
@@ -165,15 +165,15 @@ All evaluations use strictly held-out scenarios (`ja_dialogue_001..010`, 0% over
 | Benchmark | Model / Inference | Overall | Δ vs Base | Median (p50) | Worlds (50%) | Stories (25%) | Preferences (25%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Single-Turn RP** (`eval_v1_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base (`N=1`) | 0.8540 | — | 0.8742 | 0.898 | 0.912 | 0.835 |
-| | **Fogrexon-RP-26B-A4B-v0.1 (`N=1`)** | **0.8823** | **+0.0283** | 0.8778 | **0.917** | 0.900 | **0.923** |
-| | **Fogrexon-RP-26B-A4B-v0.1 + Planner+BoN (`N=4`)** | **0.9472** | **+0.0932** | **0.9549** | **0.946** | **0.952** | **0.945** |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8823** | **+0.0283** | 0.8778 | **0.917** | 0.900 | **0.923** |
+| | **Fogrexon-RP-26B (v0.1) + Planner+BoN (`N=4`)** | **0.9472** | **+0.0932** | **0.9549** | **0.946** | **0.952** | **0.945** |
 | **Multi-Turn Trap RP** (`eval_mt_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base (`N=1`) | 0.8391 | — | 0.8317 | 0.846 | 0.834 | 0.862 |
-| | **Fogrexon-RP-26B-A4B-v0.1 (`N=1`)** | **0.8691** | **+0.0300** | **0.9030** | **0.906** | **0.858** | 0.806 |
-| | **Fogrexon-RP-26B-A4B-v0.1 + Planner+BoN (`N=4`)** | **0.9114** | **+0.0723** | **0.9465** | **0.916** | **0.890** | **0.923** |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8691** | **+0.0300** | **0.9030** | **0.906** | **0.858** | 0.806 |
+| | **Fogrexon-RP-26B (v0.1) + Planner+BoN (`N=4`)** | **0.9114** | **+0.0723** | **0.9465** | **0.916** | **0.890** | **0.923** |
 | **Deep Long-Horizon** (`long_probe10`, Turns 41–84, Local RM) | Gemma 4 26B A4B Base (`N=1`) | 0.7451 | — | 0.7437 | — | — | — |
-| | **Fogrexon-RP-26B-A4B-v0.1 (`N=1`)** | **0.7979** | **+0.0528** | **0.8264** | — | — | — |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.7979** | **+0.0528** | **0.8264** | — | — | — |
 | **`role-play-bench-jp` 70-Turn E2E** (0–100, Autonomous) | Gemma 4 26B A4B Base (`N=1`) | 88.83 | — | — | — | — | — |
-| | **Fogrexon-RP-26B-A4B-v0.1 (`N=1`)** | **86.91** | -1.92 | — | 90.04 | 85.85 | 81.70 |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **86.91** | -1.92 | — | 90.04 | 85.85 | 81.70 |
 
 - **Stability & Diversity**: Policy KL `0.0125 / 0.0146 nats` (gate `≤ 0.15`), entropy retention `93.1% / 94.2%`, `Distinct-4` improved on both held-out sets (`0.9112 → 0.9223`, `0.9284 → 0.9337`), and `0.0%` collapse / 3rd-person POV drift / user preemption / meta leak.
 - **Honest Trade-off**: On autonomous 70-turn `role-play-bench-jp` E2E, `v0.1 (N=1)` scores `86.91` vs `88.83` for Base; combining `v0.1` with inference-time `Planner+BoN (N=4)` lifts multi-turn `interaction` from `3.85 → 4.55`, outperforming Base across all 5 axes.

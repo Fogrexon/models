@@ -1,12 +1,12 @@
 {
   "badge": "FOGREXON v0.1 · HELD-OUT BENCHMARKS",
-  "title": "Fogrexon-RP-26B-A4B-v0.1 Benchmark Results",
+  "title": "Fogrexon-RP-26B (v0.1) Benchmark Results",
   "subtitle": "Base: google/gemma-4-26B-A4B-it (QAT Q4_0) · 1-Epoch Decoupled On-Policy GRPO LoRA (r=16, α=32) · 2026-12-19",
   "show_delta_vs_baseline": true,
   "columns": [
     {
       "id": "v01_n1",
-      "label": "Fogrexon-RP-26B v0.1",
+      "label": "Fogrexon-RP-26B (v0.1)",
       "sublabel": "LoRA (N=1)",
       "highlight": true
     },
@@ -183,7 +183,7 @@
   ],
   "footnotes": [
     "All evaluations use strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030). Raw JSONL outputs and configs are bundled in data/v0.1/.",
-    "Bold marks the best numeric score in each row. Green/red deltas show Fogrexon-RP-26B v0.1 (N=1) vs Gemma 4 26B A4B IT Base (N=1)."
+    "Bold marks the best numeric score in each row. Green/red deltas show Fogrexon-RP-26B (v0.1) (N=1) vs Gemma 4 26B A4B IT Base (N=1)."
   ],
   "footer_left": "Fogrexon Benchmarks · v0.1 (2026-12-19)",
   "footer_right": "fogrexon.github.io/models/releases/v0.1/"

@@ -17,7 +17,7 @@ Official release portal, benchmark records, and model configuration archive for 
 │   ├── index.html              # Releases archive
 │   ├── _template/              # Release page template
 │   └── <version>/              # Per-release page (e.g. v0.1/)
-├── configs/
+├── models/
 │   ├── index.html              # Model configuration catalog
 │   ├── _template/              # Model config page & JSON template
 │   └── <model>/                # Per-model specification & config (e.g. fogrexon-rp-26b/)

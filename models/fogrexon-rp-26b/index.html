@@ -16,7 +16,7 @@
       <nav class="nav">
         <a href="../../index.html">Overview</a>
         <a href="../../releases/index.html">Releases</a>
-        <a class="active" href="../index.html">Configs</a>
+        <a class="active" href="../index.html">Models</a>
         <a href="../../data/README.md">Benchmarks &amp; Data</a>
         <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </nav>
@@ -25,7 +25,7 @@
 
   <main class="container">
     <div class="breadcrumb">
-      <a href="../../index.html">Fogrexon</a> / <a href="../index.html">Configs</a> / fogrexon-rp-26b
+      <a href="../../index.html">Fogrexon</a> / <a href="../index.html">Models</a> / fogrexon-rp-26b
     </div>
 
     <section class="hero">
@@ -38,7 +38,7 @@
         <a class="btn btn-primary" href="../../releases/v0.1/index.html">最新リリース (v0.1)</a>
         <a class="btn" href="./config.json">config.json を表示</a>
         <a class="btn" href="../../data/v0.1/training_config.yaml">training_config.yaml</a>
-        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b-a4b" target="_blank" rel="noopener">Hugging Face</a>
+        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
       </div>
     </section>
 
@@ -149,7 +149,7 @@ tokenizer = AutoTokenizer.from_pretrained(base_id)
 base_model = AutoModelForCausalLM.from_pretrained(
     base_id, torch_dtype=torch.bfloat16, device_map="auto"
 )
-model = PeftModel.from_pretrained(base_model, "Fogrex/fogrexon-rp-26b-a4b", subfolder="model/peft_adapter")</code></pre>
+model = PeftModel.from_pretrained(base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter")</code></pre>
     </section>
 
     <section class="section">

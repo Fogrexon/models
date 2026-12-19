@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "brand": "Fogrexon",
-  "model_id": "Fogrex/fogrexon-rp-26b-a4b",
-  "model_name": "Fogrexon-RP-26B-A4B-v0.1",
+  "model_id": "Fogrex/fogrexon-rp-26b",
+  "model_name": "Fogrexon-RP-26B (v0.1)",
   "model_slug": "fogrexon-rp-26b",
   "latest_version": "v0.1",
   "release_date": "2026-12-19",

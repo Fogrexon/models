@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fogrexon Release v0.1 — Fogrexon-RP-26B-A4B-v0.1</title>
+  <title>Fogrexon Release v0.1 — Fogrexon-RP-26B (v0.1)</title>
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -16,7 +16,7 @@
       <nav class="nav">
         <a href="../../index.html">Overview</a>
         <a class="active" href="../index.html">Releases</a>
-        <a href="../../configs/index.html">Configs</a>
+        <a href="../../models/index.html">Models</a>
         <a href="../../data/README.md">Benchmarks &amp; Data</a>
         <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </nav>
@@ -30,14 +30,14 @@
 
     <section class="hero">
       <div class="hero-badge">Fogrexon Release v0.1 · 2026-12-19</div>
-      <h1>Fogrexon-RP-26B-A4B-v0.1</h1>
+      <h1>Fogrexon-RP-26B (v0.1)</h1>
       <p>
         <code>google/gemma-4-26B-A4B-it</code> をベースに、日本語の文学的ロールプレイ（情景・所作・心情描写、設定整合性、長距離文脈一貫性）に向けて
         1-epoch Decoupled On-Policy GRPO で調整した LoRA アダプタ（GGUF LoRA + PEFT Safetensors）。事前固定評価ゲート 15/15 PASS。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://huggingface.co/Fogrex/fogrexon-rp-26b-a4b" target="_blank" rel="noopener">Hugging Face (Fogrex/fogrexon-rp-26b-a4b)</a>
-        <a class="btn" href="../../models/fogrexon-rp-26b-a4b/index.html">モデルコンフィグ</a>
+        <a class="btn btn-primary" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face (Fogrex/fogrexon-rp-26b)</a>
+        <a class="btn" href="../../models/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
         <a class="btn" href="../../data/v0.1/REPRODUCE.md">再現手順 (REPRODUCE.md)</a>
         <a class="btn" href="../../data/v0.1/BENCHMARK_TABLES.md">詳細ベンチマーク表</a>
       </div>
@@ -54,7 +54,7 @@
         </div>
         <div class="kv-item">
           <div class="kv-label">Hugging Face Repo</div>
-          <div class="kv-value"><a href="https://huggingface.co/Fogrex/fogrexon-rp-26b-a4b" target="_blank" rel="noopener">Fogrex/fogrexon-rp-26b-a4b</a></div>
+          <div class="kv-value"><a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Fogrex/fogrexon-rp-26b</a></div>
         </div>
         <div class="kv-item">
           <div class="kv-label">Base Model</div>
@@ -81,7 +81,7 @@
         <span class="section-sub">Hugging Face モデルカードと同一の画像・ホールドアウト生データを同梱</span>
       </div>
       <div class="figure-card">
-        <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-A4B-v0.1 Benchmark Results">
+        <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) Benchmark Results">
         <div class="figure-caption">
           独立2票審査（<code>deepseek-flash</code>、完全ホールドアウト <code>ja_dialogue_001..010</code>）で単ターン <code>0.8540 → 0.8823</code>（<code>+0.0283</code>）・多ターン罠対話 <code>0.8391 → 0.8691</code>（<code>+0.0300</code>、中央値 <code>0.9030</code>）・深部 41〜84 ターン <code>0.7451 → 0.7979</code>（<code>+0.0528</code>）を確認。推論時 <code>Planner+BoN (N=4)</code> 併用で単ターン <code>0.9472</code>・多ターン <code>0.9114</code> に到達。自律70ターン E2E のトレードオフ（<code>86.91</code> vs Base <code>88.83</code>）も併記しています。
         </div>
@@ -187,7 +187,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>© Fogrexon — Open-Weight Model Distribution</span>
-      <span><a href="../../NOTICE">NOTICE</a> · <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b-a4b" target="_blank" rel="noopener">Hugging Face</a></span>
+      <span><a href="../../NOTICE">NOTICE</a> · <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a></span>
     </div>
   </footer>
 </body>
