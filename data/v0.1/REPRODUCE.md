@@ -66,5 +66,5 @@ All hyperparameters and pipeline details are pinned in `configs/training_config.
 
 1. Verify file integrity with `sha256sum -c SHA256SUMS.txt`.
 2. Run held-out inference on `eval_v1_ja10` (`seed = 42 + i*17`), `eval_mt_ja10` (`seed = 77 + i*17`), and `long_probe10` (`seed = 500 + i*17`) in a **separate fresh process** after training (full 16 GB VRAM).
-3. Score with `Fogrexon/role-play-bench-jp` / local 12B RM (`ctx_size=8192, t=0.0`) and/or independent 2-vote Judge (`deepseek-flash`), then compute exact policy entropy `H` and KL divergence against the disabled-adapter base model.
+3. Score with `Fogrexon/role-play-bench-jp` / local 12B RM (`ctx_size=8192, t=0.0`) and/or independent 2-vote Judge (DeepSeek V4.1 Flash 1214), then compute exact policy entropy `H` and KL divergence against the disabled-adapter base model.
 4. Compare against `benchmarks/BENCHMARK_TABLES.md` and `benchmarks/raw/`.

@@ -7,7 +7,7 @@
   "release_date": "2026-12-19",
   "license": "Apache-2.0",
   "independent_judge_2vote": {
-    "judge": "deepseek-flash (2 votes / output, 60 outputs, 120 calls)",
+    "judge": "DeepSeek V4.1 Flash 1214 (2 votes / output, 60 outputs, 120 calls)",
     "eval_v1_ja10": {
       "base_n1": {
         "overall": 0.854,

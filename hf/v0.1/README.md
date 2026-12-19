@@ -16,42 +16,20 @@ tags:
   - reinforcement-learning
   - lora
   - gguf
-model-index:
-  - name: Fogrexon-RP-26B-JA (v0.1)
-    results:
-      - task:
-          type: text-generation
-          name: Japanese Roleplay Evaluation (N=1 Raw Weights)
-        dataset:
-          name: Fogrexon Held-Out RP Eval (eval_v1_ja10 / eval_mt_ja10 / long_probe10)
-          type: fogrexon-rp-eval-v0.1
-        metrics:
-          - name: Single-Turn RP Hybrid Overall (N=1, Independent 2-Vote Judge)
-            type: hybrid_score
-            value: 0.8823
-          - name: Multi-Turn Trap RP Hybrid Overall (N=1, Independent 2-Vote Judge)
-            type: hybrid_score
-            value: 0.8691
-          - name: Deep Long-Horizon Probe Turns 41-84 (N=1, Local 12B RM)
-            type: hybrid_score
-            value: 0.7979
-          - name: role-play-bench-jp 70-Turn Autonomous E2E (N=1)
-            type: score_100
-            value: 86.91
 ---
 
 # Fogrexon-RP-26B-JA (v0.1)
 
 **[日本語](#日本語) | [English](#english)** · [Release](https://fogrexon.github.io/models/releases/v0.1/) · [Config](https://fogrexon.github.io/models/models/fogrexon-rp-26b-ja/)
 
-![Fogrexon-RP-26B-JA (v0.1) N=1 Benchmark](./assets/benchmark.png)
+![Fogrexon-RP-26B-JA (v0.1) MiniMax role-play-bench Evaluation Status](./assets/benchmark.png)
 
 ---
 
 ## 日本語
 
 ### 概要
-**日本語ロールプレイ特化（Japanese-only role-play）**の LoRA アダプタ。`google/gemma-4-26B-A4B-it` を 1-epoch GRPO で調整（ゲート 15/15 PASS）。
+**日本語ロールプレイ特化（Japanese-only role-play）**の LoRA アダプタ。`google/gemma-4-26B-A4B-it` を 1-epoch GRPO で調整。
 
 ### モデル詳細
 - **ベース / 手法**: `google/gemma-4-26B-A4B-it`（26B/4B MoE）、LoRA (`r=16, α=32`, `q/k/v/o`)
@@ -76,26 +54,14 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 
 ### 評価
 
-| ベンチマーク | Base (N=1) | **v0.1 (N=1)** | Δ | p50 |
-| --- | ---: | ---: | ---: | ---: |
-| 単ターン RP (`eval_v1_ja10`, 2票) | 0.8540 | **0.8823** | +0.0283 | 0.8778 |
-| 多ターン罠 (`eval_mt_ja10`, 2票) | 0.8391 | **0.8691** | +0.0300 | 0.9030 |
-| 深部 41–84T (`long_probe10`, 12B RM) | 0.7451 | **0.7979** | +0.0528 | 0.8264 |
-| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | N/A |
+MiniMax `role-play-bench` プロトコル（100ターン自己対戦・20ターン区切りの NPC 側 6 軸採点・N=1 生重み）で評価中です。結果が揃い次第、以下の表と画像を差し替えます。
 
-| 70T E2E 内訳 (0–100) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Prefs |
+| Model (N=1) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Preferences (Interaction) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base (N=1) | **88.83** | **91.55** | 96.16 | **88.20** | **90.30** | **85.90** | 84.90 | **86.90** | **86.30** |
-| **v0.1 (N=1)** | 86.91 | 90.04 | **96.52** | 84.10 | 89.50 | 85.85 | **85.60** | 86.10 | 81.70 |
+| Base (`google/gemma-4-26B-A4B-it`) | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 |
+| **Fogrexon-RP-26B-JA (v0.1)** | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 | 評価中 |
 
-*N=1 raw weights（ホールドアウト `001..010`、KL `0.0125/0.0146`、崩壊 `0.0%`、Distinct-4 `0.9223/0.9337`）。base evaluations: 10 sessions, role-play-bench-jp（`Overall=0.5*Worlds+0.25*Stories+0.25*Prefs`, `Worlds=mean(Basics,Logic,Knowledge)`, `Stories=mean(Diversity,Content Logic)`）。Planner+BoN は配備オプションでありモデル本体ではありません。*
-
-| 推論構成（Deployment Recipe） | Overall (2票) | p50 | Distinct-4 |
-| --- | ---: | ---: | ---: |
-| `eval_v1_ja10` + `Planner+BoN (N=4)` | 0.9472 | 0.9549 | 0.9396 |
-| `eval_mt_ja10` + `Planner+BoN (N=4)` | 0.9114 | 0.9465 | 0.9325 |
-
-生データ 13 本: [`benchmarks/`](./benchmarks/)
+評価設定: [`benchmarks/benchmark_config.yaml`](./benchmarks/benchmark_config.yaml)。開発時の内部チェックログ（ベンチマークではない）は [`benchmarks/raw/dev/`](./benchmarks/raw/dev/) に別途保管しています。
 
 ### 学習レシピ
 - NF4 dense + INT4-g64 MoE（RTX 5060 Ti 16 GB、10.30 GiB、外部 API 0）
@@ -104,7 +70,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 
 ### 制限事項
 - 別途ベースモデル `google/gemma-4-26B-A4B-it` が必要。
-- 日本語ロールプレイ用途に特化。自律 70T E2E は `86.91`（Base `88.83`）。
+- 日本語ロールプレイ用途に特化。MiniMax `role-play-bench` プロトコル（100ターン自己対戦）による公式ベンチマークは評価中。
 
 ### ライセンス
 ベースモデル: `google/gemma-4-26B-A4B-it`（Apache-2.0）。本アダプタも [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) で配布します。ベースモデルの著作権表示は [`NOTICE`](./NOTICE) に記載しています。
@@ -114,7 +80,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 ## English
 
 ### Overview
-**Japanese-only role-play model** (LoRA adapter) trained on `google/gemma-4-26B-A4B-it` via 1-epoch GRPO (15/15 gates PASS).
+**Japanese-only role-play model** (LoRA adapter) trained on `google/gemma-4-26B-A4B-it` via 1-epoch GRPO.
 
 ### Model Details
 - **Base / Method**: `google/gemma-4-26B-A4B-it` (26B/4B MoE), LoRA (`r=16, α=32`, `q/k/v/o`)
@@ -125,26 +91,14 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 
 ### Evaluation
 
-| Benchmark | Base (N=1) | **v0.1 (N=1)** | Δ | p50 |
-| --- | ---: | ---: | ---: | ---: |
-| Single-Turn RP (`eval_v1_ja10`, 2-Vote) | 0.8540 | **0.8823** | +0.0283 | 0.8778 |
-| Multi-Turn Trap (`eval_mt_ja10`, 2-Vote) | 0.8391 | **0.8691** | +0.0300 | 0.9030 |
-| Deep Turns 41–84 (`long_probe10`, 12B RM) | 0.7451 | **0.7979** | +0.0528 | 0.8264 |
-| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | N/A |
+Evaluation under the MiniMax `role-play-bench` protocol (100-turn self-play, 20-turn chunks, NPC-side 6-axis scoring, N=1 raw weights) is currently in progress. This table and chart will be populated once the full 100-turn results are finalized.
 
-| 70T E2E Breakdown (0–100) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Prefs |
+| Model (N=1) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Preferences (Interaction) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Base (N=1) | **88.83** | **91.55** | 96.16 | **88.20** | **90.30** | **85.90** | 84.90 | **86.90** | **86.30** |
-| **v0.1 (N=1)** | 86.91 | 90.04 | **96.52** | 84.10 | 89.50 | 85.85 | **85.60** | 86.10 | 81.70 |
+| Base (`google/gemma-4-26B-A4B-it`) | In progress | In progress | In progress | In progress | In progress | In progress | In progress | In progress | In progress |
+| **Fogrexon-RP-26B-JA (v0.1)** | In progress | In progress | In progress | In progress | In progress | In progress | In progress | In progress | In progress |
 
-*N=1 raw weights (held-out `001..010`, KL `0.0125/0.0146`, collapse `0.0%`, Distinct-4 `0.9223/0.9337`); base evaluations: 10 sessions, role-play-bench-jp (`Overall=0.5*Worlds+0.25*Stories+0.25*Prefs`, `Worlds=mean(Basics,Logic,Knowledge)`, `Stories=mean(Diversity,Content Logic)`); Planner+BoN is a deployment option, not part of the model.*
-
-| Deployment Recipe | Overall (2-Vote) | p50 | Distinct-4 |
-| --- | ---: | ---: | ---: |
-| `eval_v1_ja10` + `Planner+BoN (N=4)` | 0.9472 | 0.9549 | 0.9396 |
-| `eval_mt_ja10` + `Planner+BoN (N=4)` | 0.9114 | 0.9465 | 0.9325 |
-
-13 raw logs: [`benchmarks/`](./benchmarks/).
+Config: [`benchmarks/benchmark_config.yaml`](./benchmarks/benchmark_config.yaml). Internal development check logs (not public benchmarks) are archived separately under [`benchmarks/raw/dev/`](./benchmarks/raw/dev/).
 
 ### Training Recipe
 - NF4 dense + INT4-g64 MoE (RTX 5060 Ti 16 GB, 10.30 GiB, 0 paid API tokens)
@@ -153,7 +107,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 
 ### Limitations
 - Requires separate `google/gemma-4-26B-A4B-it` base weights.
-- Tuned for Japanese role-play use. Autonomous 70T E2E scores `86.91` (Base `88.83`).
+- Tuned for Japanese role-play use. 100-turn self-play benchmark evaluation under the MiniMax `role-play-bench` protocol is currently in progress.
 
 ### License
 Base model: `google/gemma-4-26B-A4B-it` (Apache-2.0). This adapter is also distributed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). See [`NOTICE`](./NOTICE) for base model copyright attribution.

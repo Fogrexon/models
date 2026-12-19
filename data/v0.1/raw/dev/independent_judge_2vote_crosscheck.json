@@ -1,5 +1,5 @@
 {
-  "judge_model": "deepseek-flash",
+  "judge_model": "DeepSeek V4.1 Flash 1214",
   "votes_per_item": 2,
   "n_total_outputs": 60,
   "n_total_calls": 120,
