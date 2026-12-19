@@ -1,19 +1,14 @@
 {
-  "badge": "FOGREXON v0.1 · HELD-OUT BENCHMARKS",
-  "title": "Fogrexon-RP-26B (v0.1) Benchmark Results",
-  "subtitle": "Base: google/gemma-4-26B-A4B-it (QAT Q4_0) · 1-Epoch Decoupled On-Policy GRPO LoRA (r=16, α=32) · 2026-12-19",
+  "badge": "FOGREXON v0.1 · N=1 MODEL WEIGHT BENCHMARKS",
+  "title": "Fogrexon-RP-26B (v0.1) — Model Performance (N=1 Only)",
+  "subtitle": "Same-condition raw weight comparison (N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512) · Base: google/gemma-4-26B-A4B-it (QAT Q4_0)",
   "show_delta_vs_baseline": true,
   "columns": [
     {
       "id": "v01_n1",
       "label": "Fogrexon-RP-26B (v0.1)",
-      "sublabel": "LoRA (N=1)",
+      "sublabel": "LoRA r=16, α=32 (N=1)",
       "highlight": true
-    },
-    {
-      "id": "v01_bon4",
-      "label": "v0.1 + Planner+BoN",
-      "sublabel": "Local RM (N=4)"
     },
     {
       "id": "base_n1",
@@ -24,7 +19,7 @@
   ],
   "sections": [
     {
-      "name": "Independent 2-Vote Judge (deepseek-flash · 120 Calls · Strictly Held-Out)",
+      "name": "Independent 2-Vote Judge (deepseek-flash · Strictly Held-Out ja_dialogue_001..010)",
       "rows": [
         {
           "metric": "Single-Turn RP Overall",
@@ -34,7 +29,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.8823,
-            "v01_bon4": 0.9472,
             "base_n1": 0.854
           }
         },
@@ -46,7 +40,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.923,
-            "v01_bon4": 0.945,
             "base_n1": 0.835
           }
         },
@@ -58,7 +51,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.8691,
-            "v01_bon4": 0.9114,
             "base_n1": 0.8391
           }
         },
@@ -70,7 +62,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.903,
-            "v01_bon4": 0.9465,
             "base_n1": 0.8317
           }
         },
@@ -82,14 +73,13 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.906,
-            "v01_bon4": 0.916,
             "base_n1": 0.846
           }
         }
       ]
     },
     {
-      "name": "Deep Long-Horizon Stress & Autonomous 70-Turn E2E",
+      "name": "Deep Long-Horizon Stress & Autonomous 70-Turn E2E (N=1)",
       "rows": [
         {
           "metric": "Deep Long-Horizon Overall",
@@ -99,7 +89,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.7979,
-            "v01_bon4": null,
             "base_n1": 0.7451
           }
         },
@@ -111,7 +100,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.8264,
-            "v01_bon4": null,
             "base_n1": 0.7437
           }
         },
@@ -123,7 +111,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 86.91,
-            "v01_bon4": null,
             "base_n1": 88.83
           }
         }
@@ -140,7 +127,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.9223,
-            "v01_bon4": 0.9396,
             "base_n1": 0.9112
           }
         },
@@ -152,7 +138,6 @@
           "higher_is_better": true,
           "scores": {
             "v01_n1": 0.9337,
-            "v01_bon4": 0.9325,
             "base_n1": 0.9284
           }
         },
@@ -163,7 +148,6 @@
           "higher_is_better": false,
           "scores": {
             "v01_n1": "0.0125 / 0.0146",
-            "v01_bon4": "—",
             "base_n1": "0.0000"
           }
         },
@@ -174,17 +158,23 @@
           "higher_is_better": false,
           "scores": {
             "v01_n1": "0.0%",
-            "v01_bon4": "0.0%",
             "base_n1": "0.0%"
           }
         }
       ]
     }
   ],
+  "callout": {
+    "title": "Optional Deployment Recipe (Inference-Time Scaling — Excluded from Model Ranking Above)",
+    "lines": [
+      "Planner+BoN (N=4, 4× candidate generation at temp=0.8 + local 12B RM reranking) is a deployment-side inference recipe, not raw model weight capability.",
+      "Reference results with v0.1 + Planner+BoN (N=4): eval_v1_ja10 = 0.9472 (p50 0.9549), eval_mt_ja10 = 0.9114 (p50 0.9465). See full deployment recipe table in model card & release page."
+    ]
+  },
   "footnotes": [
-    "All evaluations use strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030). Raw JSONL outputs and configs are bundled in data/v0.1/.",
-    "Bold marks the best numeric score in each row. Green/red deltas show Fogrexon-RP-26B (v0.1) (N=1) vs Gemma 4 26B A4B IT Base (N=1)."
+    "Main table compares N=1 raw model outputs under identical decoding parameters on strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030).",
+    "Bold marks the best numeric score in each row. Green/red deltas compare Fogrexon-RP-26B (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
   ],
-  "footer_left": "Fogrexon Benchmarks · v0.1 (2026-12-19)",
+  "footer_left": "Fogrexon Benchmarks · v0.1 N=1 Model Comparison (2026-12-19)",
   "footer_right": "fogrexon.github.io/models/releases/v0.1/"
 }

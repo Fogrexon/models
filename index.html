@@ -96,14 +96,13 @@
 
     <section class="section">
       <div class="section-head">
-        <h2>最新ベンチマーク (v0.1)</h2>
-        <span class="section-sub"><a href="./releases/v0.1/index.html">生データ・詳細表を見る →</a></span>
+        <h2>最新ベンチマーク（v0.1 · N=1 素の重み比較）</h2>
+        <span class="section-sub"><a href="./releases/v0.1/index.html">生データ・推論構成別表を見る →</a></span>
       </div>
       <div class="figure-card">
-        <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) Benchmark Results">
+        <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) N=1 Benchmark Results">
         <div class="figure-caption">
-          完全ホールドアウト（<code>ja_dialogue_001..010</code>）での独立2票審査・長距離 41〜84 ターン検証・自律 70 ターン E2E・KL/多様性/安全性ゲート結果。
-          全生データと設定 YAML は <a href="./releases/v0.1/index.html"><code>releases/v0.1/</code></a> および <code>data/v0.1/</code> に同梱しています。
+          完全ホールドアウト（<code>ja_dialogue_001..010</code>）での <code>N=1</code> 同条件比較結果。推論構成（<code>Planner+BoN N=4</code>）はモデル単体性能とは別枠として <a href="./releases/v0.1/index.html"><code>releases/v0.1/</code></a> に分離記載し、全生データと設定 YAML を <code>data/v0.1/</code> に同梱しています。
         </div>
       </div>
     </section>

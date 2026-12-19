@@ -22,27 +22,21 @@ model-index:
     results:
       - task:
           type: text-generation
-          name: Japanese Roleplay Evaluation (Independent 2-Vote Judge)
+          name: Japanese Roleplay Evaluation (N=1 Raw Weights)
         dataset:
-          name: Fogrexon Held-Out RP Eval (eval_v1_ja10 / eval_mt_ja10)
+          name: Fogrexon Held-Out RP Eval (eval_v1_ja10 / eval_mt_ja10 / long_probe10)
           type: fogrexon-rp-eval-v0.1
         metrics:
-          - name: Single-Turn RP Hybrid Overall (N=1)
+          - name: Single-Turn RP Hybrid Overall (N=1, Independent 2-Vote Judge)
             type: hybrid_score
             value: 0.8823
-          - name: Single-Turn RP Hybrid Overall (Planner+BoN N=4)
-            type: hybrid_score
-            value: 0.9472
-          - name: Multi-Turn Trap RP Hybrid Overall (N=1)
+          - name: Multi-Turn Trap RP Hybrid Overall (N=1, Independent 2-Vote Judge)
             type: hybrid_score
             value: 0.8691
-          - name: Multi-Turn Trap RP Hybrid Overall (Planner+BoN N=4)
-            type: hybrid_score
-            value: 0.9114
-          - name: Deep Long-Horizon Probe Turns 41-84 (Local RM)
+          - name: Deep Long-Horizon Probe Turns 41-84 (N=1, Local 12B RM)
             type: hybrid_score
             value: 0.7979
-          - name: role-play-bench-jp 70-Turn Autonomous E2E
+          - name: role-play-bench-jp 70-Turn Autonomous E2E (N=1)
             type: score_100
             value: 86.91
 ---
@@ -54,7 +48,7 @@ model-index:
 > **Release Portal & Raw Evaluation Data**: [`https://fogrexon.github.io/models/releases/v0.1/`](https://fogrexon.github.io/models/releases/v0.1/)
 > **Model Config**: [`https://fogrexon.github.io/models/models/fogrexon-rp-26b/`](https://fogrexon.github.io/models/models/fogrexon-rp-26b/)
 
-![Fogrexon-RP-26B (v0.1) Benchmark Results](./assets/benchmark.png)
+![Fogrexon-RP-26B (v0.1) N=1 Model Performance Benchmark](./assets/benchmark.png)
 
 ---
 
@@ -71,16 +65,34 @@ model-index:
 - **外部生成 API コスト 0 の閉ループ学習**: ローカル自己対戦（100ターン×3セッション＋20ターンごとの Script Doctor 書き直し）およびローカル蒸留 12B 報酬モデル＋3段因果選好フィルタリングを用い、単一 16 GB GPU（RTX 5060 Ti、ピーク VRAM 10.30 GiB）で学習しています。
 - **ライセンス**: [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
 
-### 主なベンチマーク結果（完全ホールドアウト）
+### モデル性能ベンチマーク（N=1 素の重み比較のみ）
 
-すべての評価は学習シード（`011..030`）と完全に分離されたホールドアウト（`ja_dialogue_001..010`）で実施しています。上掲のベンチマーク表画像（`./assets/benchmark.png`）は Fogrexon リリースページ掲載画像と同一のものです。
+すべての評価は学習シード（`011..030`）と完全に分離されたホールドアウト（`ja_dialogue_001..010`）において、ベースモデルと同条件（`N=1`, `temperature=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512`, `reasoning=off`）で計測しています。上掲のベンチマーク表画像（`./assets/benchmark.png`）は Fogrexon リリースページ掲載画像と同一のものです。
 
-- **独立 2 票審査（`deepseek-flash`・120回審査）**:
-  - 単ターン RP (`eval_v1_ja10`): `0.8540 → 0.8823`（**`+0.0283`**、全5軸向上）。推論時 `Planner+BoN (N=4)` 併用で **`0.9472`**（`+0.0932`）。
-  - 多ターン罠対話 (`eval_mt_ja10`): `0.8391 → 0.8691`（**`+0.0300`**、中央値 `0.8317 → 0.9030`、論理整合性 `+0.55`）。`Planner+BoN (N=4)` 併用で **`0.9114`**（`+0.0723`）。
-- **深部 41〜84 ターン長距離ストレス検証 (`long_probe10`)**: `0.7451 → 0.7979`（**`+0.0528`**、中央値 `0.8264`）、崩壊率 `0.0%`・三人称逸脱 `0.0%`・ユーザー代弁 `0.0%`・メタ漏れ `0.0%`。
-- **最適化安定性**: KL 予算内（`0.0125 / 0.0146 nats`、上限 `0.15`）、エントロピー維持率 `93.1% / 94.2%`、`Distinct-4` は単ターン・多ターン双方で向上（`0.9112 → 0.9223`, `0.9284 → 0.9337`）。
-- **既知のトレードオフ（正直な報告）**: `role-play-bench-jp` 自律 70 ターン E2E 総合スコアは `86.91`（Base `88.83`）であり、N=1 単体では多ターン時の対話フック（`interaction`）がやや控えめになる場合があります（推論時 `Planner+BoN N=4` 併用で `3.85 → 4.55` へ改善）。
+なお、**Best-of-N（`Planner+BoN N=4`）はモデル本体の性能ではなく配備側の推論構成**（4倍生成＋ローカル報酬採点）であるため、下のメイン性能表には含めず「推論構成（Deployment Recipe）」セクションに分離して記載しています。
+
+| ベンチマーク | モデル（素の重み `N=1`） | Overall | Δ vs Base | 中央値 (p50) | Worlds (50%) | Stories (25%) | Preferences (25%) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **単ターン RP** (`eval_v1_ja10`, 独立2票審査) | Gemma 4 26B A4B Base (`N=1`) | 0.8540 | — | 0.8742 | 0.898 | 0.912 | 0.835 |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8823** | **+0.0283** | **0.8778** | **0.917** | 0.900 | **0.923** |
+| **多ターン罠対話** (`eval_mt_ja10`, 独立2票審査) | Gemma 4 26B A4B Base (`N=1`) | 0.8391 | — | 0.8317 | 0.846 | 0.834 | 0.862 |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8691** | **+0.0300** | **0.9030** | **0.906** | **0.858** | 0.806 |
+| **深部 41〜84 ターン** (`long_probe10`, ローカル12B RM) | Gemma 4 26B A4B Base (`N=1`) | 0.7451 | — | 0.7437 | — | — | — |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.7979** | **+0.0528** | **0.8264** | — | — | — |
+| **`role-play-bench-jp` 自律70ターン E2E** (0–100) | Gemma 4 26B A4B Base (`N=1`) | 88.83 | — | — | — | — | — |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **86.91** | -1.92 | — | 90.04 | 85.85 | 81.70 |
+
+- **最適化安定性・安全性ゲート (`N=1`)**: KL `0.0125 / 0.0146 nats`（上限 `0.15`）、エントロピー維持率 `93.1% / 94.2%`、`Distinct-4` は単ターン・多ターン双方で向上（`0.9112 → 0.9223`, `0.9284 → 0.9337`）、崩壊率・三人称逸脱・ユーザー代弁・メタ漏れ **全 `0.0%`**。
+- **既知のトレードオフ**: `role-play-bench-jp` 自律 70 ターン E2E 総合スコアは `86.91`（Base `88.83`）であり、`N=1` 単体では多ターン時の対話フック（`interaction`）がやや控えめになる場合があります。
+
+### 推論構成（Deployment Recipe — モデル性能表とは別枠）
+
+BoN（`Planner+BoN N=4`）はモデルではなく配備側の推論構成（`temperature=0.8` での 4 倍候補生成＋ローカル蒸留 12B 報酬モデルによるリランキング）です。推論計算量を増やせる環境での参考値として別表に示します。
+
+| ベンチマーク | 推論構成（4×生成＋ローカルRM採点） | Overall (独立2票) | 中央値 (p50) | Worlds | Stories | Preferences | Distinct-4 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **単ターン RP** (`eval_v1_ja10`) | `Fogrexon-RP-26B (v0.1)` + `Planner+BoN (N=4)` | 0.9472 | 0.9549 | 0.946 | 0.952 | 0.945 | 0.9396 |
+| **多ターン罠対話** (`eval_mt_ja10`) | `Fogrexon-RP-26B (v0.1)` + `Planner+BoN (N=4)` | 0.9114 | 0.9465 | 0.916 | 0.890 | 0.923 | 0.9325 |
 
 詳細な表・評価設定 YAML・全 13 件の評価生データ JSONL/JSON・学習設定 YAML・再現手順はすべて本リポジトリに同梱しています：
 - [`benchmarks/BENCHMARK_TABLES.md`](./benchmarks/BENCHMARK_TABLES.md)
@@ -104,8 +116,8 @@ llama-server \
   --host 127.0.0.1 --port 8080
 ```
 
-推奨サンプリングパラメータ:
-- `temperature`: `0.7`（`Planner+BoN N=4` 時は `0.8`）
+推奨サンプリングパラメータ (`N=1`):
+- `temperature`: `0.7`（推論構成 `Planner+BoN N=4` 利用時は `0.8`）
 - `top_p`: `0.95`
 - `repeat_penalty`: `1.15`
 - `max_tokens`: `512`
@@ -158,25 +170,34 @@ model = PeftModel.from_pretrained(
 - **Zero-Paid-API Closed-Loop Training**: Synthesized via local multi-turn self-play (`3 × 100` turns with M=20 Script Doctor rewrites) and scored with a local distilled 12B reward model + 3-stage causal preference filtering on a single 16 GB GPU (RTX 5060 Ti, peak VRAM `10.30 GiB`).
 - **License**: [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
 
-### Key Benchmark Results (Strictly Held-Out Scenarios)
+### Model Performance Benchmarks (`N=1` Raw Weights Only)
 
-All evaluations use strictly held-out scenarios (`ja_dialogue_001..010`, 0% overlap with training seeds `011..030`).
+All main model comparisons below evaluate raw `N=1` outputs under identical decoding conditions (`temperature=0.7`, `top_p=0.95`, `repeat_penalty=1.15`, `max_tokens=512`, `reasoning=off`) on strictly held-out scenarios (`ja_dialogue_001..010`, 0% overlap with training seeds `011..030`).
 
-| Benchmark | Model / Inference | Overall | Δ vs Base | Median (p50) | Worlds (50%) | Stories (25%) | Preferences (25%) |
+Note: **Best-of-N (`Planner+BoN N=4`) is a deployment-side inference recipe rather than raw model weight capability**, and is therefore excluded from the main model comparison table and reported separately under *Deployment Recipe* below.
+
+| Benchmark | Model (Raw Weights, `N=1`) | Overall | Δ vs Base | Median (p50) | Worlds (50%) | Stories (25%) | Preferences (25%) |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Single-Turn RP** (`eval_v1_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base (`N=1`) | 0.8540 | — | 0.8742 | 0.898 | 0.912 | 0.835 |
-| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8823** | **+0.0283** | 0.8778 | **0.917** | 0.900 | **0.923** |
-| | **Fogrexon-RP-26B (v0.1) + Planner+BoN (`N=4`)** | **0.9472** | **+0.0932** | **0.9549** | **0.946** | **0.952** | **0.945** |
+| | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8823** | **+0.0283** | **0.8778** | **0.917** | 0.900 | **0.923** |
 | **Multi-Turn Trap RP** (`eval_mt_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base (`N=1`) | 0.8391 | — | 0.8317 | 0.846 | 0.834 | 0.862 |
 | | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.8691** | **+0.0300** | **0.9030** | **0.906** | **0.858** | 0.806 |
-| | **Fogrexon-RP-26B (v0.1) + Planner+BoN (`N=4`)** | **0.9114** | **+0.0723** | **0.9465** | **0.916** | **0.890** | **0.923** |
 | **Deep Long-Horizon** (`long_probe10`, Turns 41–84, Local RM) | Gemma 4 26B A4B Base (`N=1`) | 0.7451 | — | 0.7437 | — | — | — |
 | | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **0.7979** | **+0.0528** | **0.8264** | — | — | — |
 | **`role-play-bench-jp` 70-Turn E2E** (0–100, Autonomous) | Gemma 4 26B A4B Base (`N=1`) | 88.83 | — | — | — | — | — |
 | | **Fogrexon-RP-26B (v0.1) (`N=1`)** | **86.91** | -1.92 | — | 90.04 | 85.85 | 81.70 |
 
-- **Stability & Diversity**: Policy KL `0.0125 / 0.0146 nats` (gate `≤ 0.15`), entropy retention `93.1% / 94.2%`, `Distinct-4` improved on both held-out sets (`0.9112 → 0.9223`, `0.9284 → 0.9337`), and `0.0%` collapse / 3rd-person POV drift / user preemption / meta leak.
-- **Honest Trade-off**: On autonomous 70-turn `role-play-bench-jp` E2E, `v0.1 (N=1)` scores `86.91` vs `88.83` for Base; combining `v0.1` with inference-time `Planner+BoN (N=4)` lifts multi-turn `interaction` from `3.85 → 4.55`, outperforming Base across all 5 axes.
+- **Stability & Diversity (`N=1`)**: Policy KL `0.0125 / 0.0146 nats` (gate `≤ 0.15`), entropy retention `93.1% / 94.2%`, `Distinct-4` improved on both held-out sets (`0.9112 → 0.9223`, `0.9284 → 0.9337`), and `0.0%` collapse / 3rd-person POV drift / user preemption / meta leak.
+- **Honest Trade-off**: On autonomous 70-turn `role-play-bench-jp` E2E, `v0.1 (N=1)` scores `86.91` vs `88.83` for Base.
+
+### Deployment Recipe (Inference-Time Scaling — Separate from Model Ranking)
+
+Best-of-N (`Planner+BoN N=4`) is a deployment-side inference recipe (`4×` candidate generation at `temp=0.8` + local distilled 12B RM reranking), not raw weight performance. Results are shown separately for deployment reference:
+
+| Benchmark | Deployment Recipe (4× Gen + Local RM) | Overall (2-Vote Judge) | Median (p50) | Worlds | Stories | Preferences | Distinct-4 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Single-Turn RP** (`eval_v1_ja10`) | `Fogrexon-RP-26B (v0.1)` + `Planner+BoN (N=4)` | 0.9472 | 0.9549 | 0.946 | 0.952 | 0.945 | 0.9396 |
+| **Multi-Turn Trap RP** (`eval_mt_ja10`) | `Fogrexon-RP-26B (v0.1)` + `Planner+BoN (N=4)` | 0.9114 | 0.9465 | 0.916 | 0.890 | 0.923 | 0.9325 |
 
 ### Artifacts & Checksums
 

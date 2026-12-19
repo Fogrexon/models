@@ -77,14 +77,62 @@
 
     <section class="section">
       <div class="section-head">
-        <h2>ベンチマーク結果</h2>
-        <span class="section-sub">Hugging Face モデルカードと同一の画像・ホールドアウト生データを同梱</span>
+        <h2>モデル性能ベンチマーク（N=1 素の重み比較のみ）</h2>
+        <span class="section-sub">同一条件（N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512）· HF と完全同一画像</span>
       </div>
       <div class="figure-card">
-        <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) Benchmark Results">
+        <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) N=1 Benchmark Results">
         <div class="figure-caption">
-          独立2票審査（<code>deepseek-flash</code>、完全ホールドアウト <code>ja_dialogue_001..010</code>）で単ターン <code>0.8540 → 0.8823</code>（<code>+0.0283</code>）・多ターン罠対話 <code>0.8391 → 0.8691</code>（<code>+0.0300</code>、中央値 <code>0.9030</code>）・深部 41〜84 ターン <code>0.7451 → 0.7979</code>（<code>+0.0528</code>）を確認。推論時 <code>Planner+BoN (N=4)</code> 併用で単ターン <code>0.9472</code>・多ターン <code>0.9114</code> に到達。自律70ターン E2E のトレードオフ（<code>86.91</code> vs Base <code>88.83</code>）も併記しています。
+          完全ホールドアウト（<code>ja_dialogue_001..010</code>）・同条件 <code>N=1</code> 比較で、独立2票審査（<code>deepseek-flash</code>）の単ターン <code>0.8540 → 0.8823</code>（<code>+0.0283</code>）・多ターン罠対話 <code>0.8391 → 0.8691</code>（<code>+0.0300</code>、中央値 <code>0.9030</code>）・深部 41〜84 ターン <code>0.7451 → 0.7979</code>（<code>+0.0528</code>）を確認。自律70ターン E2E のトレードオフ（<code>86.91</code> vs Base <code>88.83</code>）も併記しています。なお、Best-of-N（<code>Planner+BoN N=4</code>）はモデルではなく配備側の推論構成であるため、メインのモデル性能比較には含めず下の別表に分離しています。
         </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>推論構成（Deployment Recipe — モデル性能表とは別枠）</h2>
+        <span class="section-sub">4倍生成（temp=0.8）＋ローカル蒸留 12B RM リランキングによる配備側スケーリング参考値</span>
+      </div>
+      <div class="notice-box" style="margin-bottom: 14px;">
+        <strong>区別について:</strong> <code>Planner+BoN (N=4)</code> はモデルの重み単体の能力ではなく、推論時に 4 候補を生成して報酬モデルで選ぶ<strong>配備側の推論構成（Deployment Recipe）</strong>です。モデル単体の <code>N=1</code> 性能ランキングには含めません。
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark</th>
+              <th>Deployment Recipe (4× Gen + Local RM)</th>
+              <th class="num">Overall (2-Vote)</th>
+              <th class="num">Median (p50)</th>
+              <th class="num">Worlds</th>
+              <th class="num">Stories</th>
+              <th class="num">Preferences</th>
+              <th class="num">Distinct-4</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Single-Turn RP</strong> (<code>eval_v1_ja10</code>)</td>
+              <td><code>Fogrexon-RP-26B (v0.1)</code> + <code>Planner+BoN (N=4)</code></td>
+              <td class="num">0.9472</td>
+              <td class="num">0.9549</td>
+              <td class="num">0.946</td>
+              <td class="num">0.952</td>
+              <td class="num">0.945</td>
+              <td class="num">0.9396</td>
+            </tr>
+            <tr>
+              <td><strong>Multi-Turn Trap RP</strong> (<code>eval_mt_ja10</code>)</td>
+              <td><code>Fogrexon-RP-26B (v0.1)</code> + <code>Planner+BoN (N=4)</code></td>
+              <td class="num">0.9114</td>
+              <td class="num">0.9465</td>
+              <td class="num">0.916</td>
+              <td class="num">0.890</td>
+              <td class="num">0.923</td>
+              <td class="num">0.9325</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 

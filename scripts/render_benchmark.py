@@ -88,6 +88,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     columns: list[dict[str, Any]] = spec.get("columns", [])
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
+    callout: dict[str, Any] | None = spec.get("callout")
     footer_left = html.escape(str(spec.get("footer_left", "Fogrexon Benchmarks")))
     footer_right = html.escape(
         str(spec.get("footer_right", "fogrexon.github.io/models"))
@@ -176,6 +177,20 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                 )
 
             body_rows.append(f"<tr class='data-row'>{''.join(cells)}</tr>")
+
+    callout_html = ""
+    if callout:
+        c_title = html.escape(str(callout.get("title", "Note")))
+        c_lines = "".join(
+            f"<p class='callout-line'>{html.escape(str(line))}</p>"
+            for line in callout.get("lines", [])
+        )
+        callout_html = (
+            f"<div class='callout'>"
+            f"<div class='callout-title'>{c_title}</div>"
+            f"{c_lines}"
+            f"</div>"
+        )
 
     notes_html = ""
     if footnotes:
@@ -416,6 +431,28 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     padding: 16px 30px 20px;
     background: #ffffff;
   }}
+  .callout {{
+    margin: 0 0 14px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 3px solid #64748b;
+    border-radius: 8px;
+  }}
+  .callout-title {{
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #334155;
+    margin-bottom: 4px;
+  }}
+  .callout-line {{
+    margin: 2px 0 0;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #475569;
+  }}
   .footnotes {{
     margin: 0 0 12px;
     padding-left: 16px;
@@ -459,6 +496,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
         </tbody>
       </table>
       <div class="footer">
+        {callout_html}
         {notes_html}
         <div class="footer-meta">
           <span>{footer_left}</span>
