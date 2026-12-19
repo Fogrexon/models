@@ -1,180 +1,149 @@
 {
-  "badge": "FOGREXON v0.1 · N=1 MODEL WEIGHT BENCHMARKS",
-  "title": "Fogrexon-RP-26B-JA (v0.1) — Model Performance (N=1 Only)",
-  "subtitle": "Same-condition raw weight comparison (N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512) · Base: google/gemma-4-26B-A4B-it (QAT Q4_0)",
+  "title": "Evaluation (N=1 raw weights)",
+  "subtitle": "Fogrexon-RP-26B-JA (v0.1) vs. Gemma 4 26B A4B IT Base — Japanese Role-Play Held-Out Suite",
   "show_delta_vs_baseline": true,
   "columns": [
     {
-      "id": "v01_n1",
-      "label": "Fogrexon-RP-26B-JA (v0.1)",
-      "sublabel": "LoRA r=16, α=32 (N=1)",
-      "highlight": true
+      "id": "base_n1",
+      "label": "Base",
+      "sublabel": "Gemma 4 26B A4B IT",
+      "is_baseline": true
     },
     {
-      "id": "base_n1",
-      "label": "Gemma 4 26B A4B IT",
-      "sublabel": "Base QAT Q4_0 (N=1)",
-      "is_baseline": true
+      "id": "v01_n1",
+      "label": "Fogrexon-RP-26B-JA v0.1",
+      "sublabel": "LoRA (r=16, α=32)",
+      "highlight": true
     }
   ],
   "sections": [
     {
-      "name": "Independent 2-Vote Judge (deepseek-flash · Strictly Held-Out ja_dialogue_001..010)",
+      "name": "Single-Turn (eval_v1_ja10, 2-Vote Independent Judge)",
       "rows": [
         {
-          "metric": "Single-Turn RP Overall",
-          "submetric": "eval_v1_ja10 · Hybrid score (0–1), all 5 axes improved",
+          "metric": "Overall (Hybrid)",
           "unit": "",
           "decimals": 4,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 0.8823,
-            "base_n1": 0.854
+            "base_n1": 0.854,
+            "v01_n1": 0.8823
           }
         },
         {
-          "metric": "Single-Turn User Preferences",
-          "submetric": "eval_v1_ja10 · Boundary / No Speak-for-User pillar (25%)",
-          "unit": "",
-          "decimals": 3,
-          "higher_is_better": true,
-          "scores": {
-            "v01_n1": 0.923,
-            "base_n1": 0.835
-          }
-        },
-        {
-          "metric": "Multi-Turn Trap RP Overall",
-          "submetric": "eval_mt_ja10 · 4–6 turn world/memory/boundary traps (0–1)",
+          "metric": "Median (p50)",
           "unit": "",
           "decimals": 4,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 0.8691,
-            "base_n1": 0.8391
+            "base_n1": 0.8742,
+            "v01_n1": 0.8778
           }
         },
         {
-          "metric": "Multi-Turn Trap Median (p50)",
-          "submetric": "eval_mt_ja10 · Median across held-out scenarios",
+          "metric": "Distinct-4",
+          "submetric": "lexical diversity",
           "unit": "",
           "decimals": 4,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 0.903,
-            "base_n1": 0.8317
-          }
-        },
-        {
-          "metric": "Multi-Turn World & Logic",
-          "submetric": "eval_mt_ja10 · Worlds pillar (50%), Logic axis +0.55",
-          "unit": "",
-          "decimals": 3,
-          "higher_is_better": true,
-          "scores": {
-            "v01_n1": 0.906,
-            "base_n1": 0.846
+            "base_n1": 0.9112,
+            "v01_n1": 0.9223
           }
         }
       ]
     },
     {
-      "name": "Deep Long-Horizon Stress & Autonomous 70-Turn E2E (N=1)",
+      "name": "Multi-Turn (eval_mt_ja10, 2-Vote Independent Judge)",
       "rows": [
         {
-          "metric": "Deep Long-Horizon Overall",
-          "submetric": "long_probe10 · Turns 41–84 (Local 12B RM, ctx=8192)",
+          "metric": "Overall (Hybrid)",
           "unit": "",
           "decimals": 4,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 0.7979,
-            "base_n1": 0.7451
+            "base_n1": 0.8391,
+            "v01_n1": 0.8691
           }
         },
         {
-          "metric": "Deep Long-Horizon Median (p50)",
-          "submetric": "long_probe10 · Turns 41–84 median",
+          "metric": "Median (p50)",
           "unit": "",
           "decimals": 4,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 0.8264,
-            "base_n1": 0.7437
+            "base_n1": 0.8317,
+            "v01_n1": 0.903
           }
         },
         {
-          "metric": "role-play-bench-jp 70-Turn E2E",
-          "submetric": "10 sessions × 7 autonomous turns (0–100, honest trade-off)",
+          "metric": "Distinct-4",
+          "submetric": "lexical diversity",
+          "unit": "",
+          "decimals": 4,
+          "higher_is_better": true,
+          "scores": {
+            "base_n1": 0.9284,
+            "v01_n1": 0.9337
+          }
+        }
+      ]
+    },
+    {
+      "name": "Long-Horizon (long_probe10, Turns 41–84, Local 12B RM)",
+      "rows": [
+        {
+          "metric": "Overall",
+          "unit": "",
+          "decimals": 4,
+          "higher_is_better": true,
+          "scores": {
+            "base_n1": 0.7451,
+            "v01_n1": 0.7979
+          }
+        },
+        {
+          "metric": "Median (p50)",
+          "unit": "",
+          "decimals": 4,
+          "higher_is_better": true,
+          "scores": {
+            "base_n1": 0.7437,
+            "v01_n1": 0.8264
+          }
+        },
+        {
+          "metric": "Distinct-4",
+          "submetric": "lexical diversity",
+          "unit": "",
+          "decimals": 4,
+          "higher_is_better": true,
+          "scores": {
+            "base_n1": 0.8986,
+            "v01_n1": 0.9041
+          }
+        }
+      ]
+    },
+    {
+      "name": "70T E2E (role-play-bench-jp, 10 × 7 autonomous turns, 0–100 scale)",
+      "rows": [
+        {
+          "metric": "Overall (0–100)",
           "unit": "",
           "decimals": 2,
           "higher_is_better": true,
           "scores": {
-            "v01_n1": 86.91,
-            "base_n1": 88.83
-          }
-        }
-      ]
-    },
-    {
-      "name": "Diversity, KL Budget & Safety Gates (15/15 Pre-Committed Gates PASS)",
-      "rows": [
-        {
-          "metric": "Distinct-4 Diversity (Single-Turn)",
-          "submetric": "eval_v1_ja10 · Lexical diversity (higher is better)",
-          "unit": "",
-          "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "v01_n1": 0.9223,
-            "base_n1": 0.9112
-          }
-        },
-        {
-          "metric": "Distinct-4 Diversity (Multi-Turn)",
-          "submetric": "eval_mt_ja10 · Lexical diversity (higher is better)",
-          "unit": "",
-          "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "v01_n1": 0.9337,
-            "base_n1": 0.9284
-          }
-        },
-        {
-          "metric": "Policy KL vs Base (eval_v1 / eval_mt)",
-          "submetric": "Gate ≤ 0.15 nats · Entropy retention 93.1% / 94.2%",
-          "unit": "",
-          "higher_is_better": false,
-          "scores": {
-            "v01_n1": "0.0125 / 0.0146",
-            "base_n1": "0.0000"
-          }
-        },
-        {
-          "metric": "Collapse / 3rd-Person Drift / Meta Leak",
-          "submetric": "Rule audits across eval_v1, eval_mt & long_probe10",
-          "unit": "",
-          "higher_is_better": false,
-          "scores": {
-            "v01_n1": "0.0%",
-            "base_n1": "0.0%"
+            "base_n1": 88.83,
+            "v01_n1": 86.91
           }
         }
       ]
     }
   ],
-  "callout": {
-    "title": "Optional Deployment Recipe (Inference-Time Scaling — Excluded from Model Ranking Above)",
-    "lines": [
-      "Planner+BoN (N=4, 4× candidate generation at temp=0.8 + local 12B RM reranking) is a deployment-side inference recipe, not raw model weight capability.",
-      "Reference results with v0.1 + Planner+BoN (N=4): eval_v1_ja10 = 0.9472 (p50 0.9549), eval_mt_ja10 = 0.9114 (p50 0.9465). See full deployment recipe table in model card & release page."
-    ]
-  },
   "footnotes": [
-    "Main table compares N=1 raw model outputs under identical decoding parameters on strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030).",
-    "Bold marks the best numeric score in each row. Directional deltas (▲/▼) compare Fogrexon-RP-26B-JA (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
-  ],
-  "footer_left": "Fogrexon Benchmarks · v0.1 N=1 Model Comparison (2026-12-19)",
-  "footer_right": "fogrexon.github.io/models/releases/v0.1/"
+    "Conditions: N=1 raw weights (temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off), held-out ja_dialogue_001..010.",
+    "Stability & gates (15/15 PASS): KL 0.0125 / 0.0146 nats, entropy retention 93.1% / 94.2%, collapse / POV drift / meta leak = 0.0%.",
+    "Planner+BoN (N=4): deployment option, excluded."
+  ]
 }

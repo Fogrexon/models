@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render a Gemini-style benchmark table PNG from a JSON spec via headless Chromium.
+"""Render a minimalist technical-report benchmark table PNG via headless Chromium.
 
 Usage:
     python3 scripts/render_benchmark.py \
-        --input data/samples/benchmark_sample.json \
-        --output assets/benchmarks/sample-benchmark.png
+        --input data/v0.1/benchmark_table.json \
+        --output assets/benchmarks/v0.1-benchmark.png
 """
 
 from __future__ import annotations
@@ -45,16 +45,12 @@ def format_score(value: Any, unit: str, decimals: int | None = None) -> str:
             num_str = f"{value}"
         elif unit == "%":
             num_str = f"{value:.1f}"
-        elif unit in ("/10", "/5", "pt", "pts") and abs(value) <= 10:
-            num_str = f"{value:.2f}"
-        elif abs(value) < 10 and value != int(value):
-            num_str = f"{value:.2f}"
         else:
-            num_str = f"{value:.1f}"
+            num_str = f"{value:.4f}"
         if unit == "%":
             return f"{num_str}%"
         if unit:
-            return f"{num_str}<span class='unit'>{html.escape(unit)}</span>"
+            return f"{num_str} {html.escape(unit)}"
         return num_str
     return html.escape(str(value))
 
@@ -64,49 +60,38 @@ def format_delta(
 ) -> str:
     diff = val - base
     if abs(diff) < 1e-9:
-        return "<span class='delta delta-neutral'>±0.0</span>"
+        return "<span class='delta delta-neutral'>±0.0000</span>"
     improved = diff > 0 if higher_is_better else diff < 0
     cls = "delta-pos" if improved else "delta-neg"
-    arrow = "▲ " if diff > 0 else "▼ "
     sign = "+" if diff > 0 else ""
     if decimals is not None:
-        txt = f"{arrow}{sign}{diff:.{decimals}f}"
+        txt = f"{sign}{diff:.{decimals}f}"
     elif unit == "%":
-        txt = f"{arrow}{sign}{diff:.1f}"
-    elif unit in ("/10", "/5") or (abs(val) <= 10 and abs(base) <= 10):
-        txt = f"{arrow}{sign}{diff:.2f}"
+        txt = f"{sign}{diff:.1f}pt"
     else:
-        txt = f"{arrow}{sign}{diff:.1f}"
-    if unit == "%":
-        txt += "pt"
-    return f"<span class='delta {cls}'>{txt}</span>"
+        txt = f"{sign}{diff:.4f}"
+    return f"<span class='delta {cls}'>({txt})</span>"
 
 
 def build_html(spec: dict[str, Any], width: int) -> str:
-    badge = html.escape(str(spec.get("badge", "Fogrexon Benchmarks")))
-    title = html.escape(str(spec.get("title", "Benchmark Results")))
+    title = html.escape(str(spec.get("title", "Evaluation (N=1 raw weights)")))
     subtitle = html.escape(str(spec.get("subtitle", "")))
     columns: list[dict[str, Any]] = spec.get("columns", [])
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
-    callout: dict[str, Any] | None = spec.get("callout")
-    footer_left = html.escape(str(spec.get("footer_left", "Fogrexon Benchmarks")))
-    footer_right = html.escape(
-        str(spec.get("footer_right", "fogrexon.github.io/models"))
-    )
     show_delta = bool(spec.get("show_delta_vs_baseline", True))
 
     baseline_id = next((c["id"] for c in columns if c.get("is_baseline")), None)
 
     header_cells = ["<th class='col-metric'>Benchmark / Metric</th>"]
     for col in columns:
-        col_cls = "col-score col-highlight" if col.get("highlight") else "col-score"
+        is_hl = bool(col.get("highlight"))
+        col_cls = "col-score col-highlight" if is_hl else "col-score"
         label = html.escape(str(col.get("label", col["id"])))
         sublabel = html.escape(str(col.get("sublabel", "")))
         sub_html = f"<div class='col-sub'>{sublabel}</div>" if sublabel else ""
-        pill_html = "<div class='col-pill'>Fogrexon</div>" if col.get("highlight") else ""
         header_cells.append(
-            f"<th class='{col_cls}'>{pill_html}<div class='col-title'>{label}</div>{sub_html}</th>"
+            f"<th class='{col_cls}'><div class='col-title'>{label}</div>{sub_html}</th>"
         )
 
     body_rows: list[str] = []
@@ -126,18 +111,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             higher_is_better = bool(row.get("higher_is_better", True))
             scores: dict[str, Any] = row.get("scores", {})
 
-            numeric_vals = [
-                scores[c["id"]]
-                for c in columns
-                if isinstance(scores.get(c["id"]), (int, float))
-            ]
-            best_val = None
-            if numeric_vals:
-                best_val = max(numeric_vals) if higher_is_better else min(numeric_vals)
-
-            sub_html = f"<div class='metric-sub'>{submetric}</div>" if submetric else ""
+            sub_html = f" <span class='metric-sub'>— {submetric}</span>" if submetric else ""
             cells = [
-                f"<td class='cell-metric'><div class='metric-name'>{metric}</div>{sub_html}</td>"
+                f"<td class='cell-metric'><span class='metric-name'>{metric}</span>{sub_html}</td>"
             ]
 
             base_val = scores.get(baseline_id) if baseline_id else None
@@ -146,16 +122,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                 cid = col["id"]
                 val = scores.get(cid)
                 is_hl = bool(col.get("highlight"))
-                is_best = (
-                    best_val is not None
-                    and isinstance(val, (int, float))
-                    and abs(val - best_val) < 1e-9
-                )
                 classes = ["cell-score"]
                 if is_hl:
                     classes.append("cell-highlight")
-                if is_best:
-                    classes.append("cell-best")
 
                 score_html = format_score(val, unit, decimals=decimals)
                 delta_html = ""
@@ -171,37 +140,31 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                         float(val), float(base_val), higher_is_better, unit, decimals=decimals
                     )
 
-                cells.append(
-                    f"<td class='{' '.join(classes)}'>"
-                    f"<div class='score-wrap'><span class='score-val'>{score_html}</span>{delta_html}</div>"
-                    f"</td>"
-                )
+                if is_hl:
+                    cells.append(
+                        f"<td class='{' '.join(classes)}'>"
+                        f"<span class='score-val score-bold'>{score_html}</span>"
+                        f"<span class='delta-slot'>{delta_html}</span>"
+                        f"</td>"
+                    )
+                else:
+                    cells.append(
+                        f"<td class='{' '.join(classes)}'>"
+                        f"<span class='score-val'>{score_html}</span>"
+                        f"</td>"
+                    )
 
             body_rows.append(f"<tr class='data-row'>{''.join(cells)}</tr>")
 
-    callout_html = ""
-    if callout:
-        c_title = html.escape(str(callout.get("title", "Note")))
-        c_lines = "".join(
-            f"<p class='callout-line'>{html.escape(str(line))}</p>"
-            for line in callout.get("lines", [])
-        )
-        callout_html = (
-            f"<div class='callout'>"
-            f"<div class='callout-title'>{c_title}</div>"
-            f"{c_lines}"
-            f"</div>"
-        )
-
     notes_html = ""
     if footnotes:
-        items = "".join(f"<li>{html.escape(str(n))}</li>" for n in footnotes)
-        notes_html = f"<ul class='footnotes'>{items}</ul>"
+        items = "".join(f"<p class='footnote'>{html.escape(str(n))}</p>" for n in footnotes)
+        notes_html = f"<div class='footnotes'>{items}</div>"
 
-    subtitle_html = f"<p class='subtitle'>{subtitle}</p>" if subtitle else ""
+    subtitle_html = f"<div class='subtitle'>{subtitle}</div>" if subtitle else ""
 
     return f"""<!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <style>
@@ -211,300 +174,178 @@ def build_html(spec: dict[str, Any], width: int) -> str:
   html, body {{
     margin: 0;
     padding: 0;
-    background: #f8fafc;
-    font-family: "Noto Sans CJK JP", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    color: #0f172a;
+    background: #ffffff;
+    font-family: "Noto Sans CJK JP", "Noto Sans", sans-serif;
+    color: #111827;
     -webkit-font-smoothing: antialiased;
   }}
-  .canvas {{
+  .sheet {{
     width: {width}px;
-    padding: 28px;
-    background: #f8fafc;
-  }}
-  .card {{
+    padding: 28px 32px 24px;
     background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    overflow: hidden;
-  }}
-  .accent-bar {{
-    height: 4px;
-    background: #334155;
   }}
   .header {{
-    padding: 24px 30px 18px;
-    border-bottom: 1px solid #e2e8f0;
-  }}
-  .badge-row {{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-  }}
-  .badge {{
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 9px;
-    border-radius: 4px;
-    background: #f0f7e6;
-    border: 1px solid #bef264;
-    color: #365314;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }}
-  .brand-tag {{
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #0f172a;
-    letter-spacing: -0.01em;
-  }}
-  .brand-dot {{
-    width: 18px;
-    height: 18px;
-    border-radius: 4px;
-    background: #334155;
-    color: #ffffff;
-    font-size: 11px;
-    font-weight: 800;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    margin-bottom: 14px;
   }}
   h1 {{
     margin: 0;
-    font-size: 24px;
+    font-size: 16px;
     font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: #0f172a;
+    line-height: 1.35;
+    color: #111827;
+    letter-spacing: -0.01em;
   }}
   .subtitle {{
-    margin: 6px 0 0;
-    font-size: 13.5px;
-    color: #475569;
-    line-height: 1.5;
+    margin-top: 3px;
+    font-size: 12.5px;
+    color: #4b5563;
+    line-height: 1.45;
   }}
   table {{
     width: 100%;
     border-collapse: collapse;
     table-layout: fixed;
+    border-top: 1.5px solid #1f2937;
+    border-bottom: 1.5px solid #1f2937;
     font-variant-numeric: tabular-nums;
   }}
   thead th {{
-    padding: 16px 18px;
-    border-bottom: 1px solid #cbd5e1;
-    background: #f8fafc;
+    padding: 10px 14px;
+    border-bottom: 1px solid #9ca3af;
+    background: #f3f4f6;
     vertical-align: bottom;
+    font-weight: 700;
   }}
   th.col-metric {{
-    width: 38%;
+    width: 48%;
     text-align: left;
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #64748b;
+    color: #1f2937;
   }}
   th.col-score {{
+    width: 22%;
     text-align: right;
-    color: #0f172a;
+    color: #111827;
   }}
   th.col-highlight {{
-    background: #f0f7e6;
-    border-left: 1px solid #d9f99d;
-    border-right: 1px solid #d9f99d;
-  }}
-  .col-pill {{
-    display: inline-block;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: #365314;
-    background: #ecfccb;
-    border: 1px solid #bef264;
-    padding: 1px 6px;
-    border-radius: 4px;
-    margin-bottom: 5px;
+    width: 30%;
+    background: #e8f0ec;
+    color: #215c4f;
+    border-left: 1px solid #d1d5db;
   }}
   .col-title {{
-    font-size: 14px;
+    font-size: 12.5px;
     font-weight: 700;
     line-height: 1.3;
-    color: #0f172a;
-  }}
-  th.col-highlight .col-title {{
-    color: #1a2e05;
   }}
   .col-sub {{
-    font-size: 11.5px;
-    font-weight: 500;
-    color: #64748b;
+    font-size: 11px;
+    font-weight: 400;
+    color: #4b5563;
     margin-top: 2px;
   }}
+  th.col-highlight .col-sub {{
+    color: #215c4f;
+  }}
   tr.section-row td {{
-    background: #f8fafc;
-    padding: 9px 18px;
+    background: #f8faf9;
+    padding: 7px 14px;
     font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: #475569;
-    border-top: 1px solid #e2e8f0;
-    border-bottom: 1px solid #e2e8f0;
+    color: #215c4f;
+    border-top: 1px solid #d1d5db;
+    border-bottom: 1px solid #e5e7eb;
+    letter-spacing: 0.01em;
   }}
   tr.data-row td {{
-    padding: 13px 18px;
-    border-bottom: 1px solid #eef2f7;
+    padding: 9px 14px;
+    border-bottom: 1px solid #e5e7eb;
     vertical-align: middle;
+    line-height: 1.4;
   }}
   tr.data-row:last-child td {{
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: none;
+  }}
+  .cell-metric {{
+    font-size: 12.5px;
+    color: #111827;
   }}
   .metric-name {{
-    font-size: 14px;
-    font-weight: 600;
-    color: #0f172a;
-    line-height: 1.35;
+    font-weight: 500;
   }}
   .metric-sub {{
     font-size: 11.5px;
-    color: #64748b;
-    margin-top: 2px;
+    color: #6b7280;
+    font-weight: 400;
   }}
   td.cell-score {{
     text-align: right;
-    font-size: 15px;
-    color: #334155;
+    font-size: 13px;
+    color: #374151;
+    white-space: nowrap;
   }}
   td.cell-highlight {{
-    background: #f7fce9;
-    border-left: 1px solid #d9f99d;
-    border-right: 1px solid #d9f99d;
-    color: #0f172a;
+    background: #f4f8f6;
+    border-left: 1px solid #e5e7eb;
+    color: #111827;
   }}
-  td.cell-best .score-val {{
-    font-weight: 800;
-    color: #0f172a;
+  .score-val {{
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
   }}
-  td.cell-highlight.cell-best .score-val {{
-    color: #365314;
+  .score-bold {{
+    font-weight: 700;
+    color: #111827;
   }}
-  .score-wrap {{
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 2px;
-  }}
-  .unit {{
-    font-size: 11.5px;
-    font-weight: 500;
-    color: #64748b;
-    margin-left: 2px;
+  .delta-slot {{
+    display: inline-block;
+    min-width: 78px;
+    text-align: right;
+    margin-left: 8px;
+    font-variant-numeric: tabular-nums;
   }}
   .delta {{
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 4px;
-    line-height: 1.4;
+    font-size: 11.5px;
+    font-weight: 600;
   }}
   .delta-pos {{
-    background: #ecfccb;
-    color: #365314;
+    color: #215c4f;
   }}
   .delta-neg {{
-    background: #fef3c7;
-    color: #92400e;
+    color: #4b5563;
   }}
   .delta-neutral {{
-    background: #f1f5f9;
-    color: #64748b;
-  }}
-  .footer {{
-    padding: 16px 30px 20px;
-    background: #ffffff;
-  }}
-  .callout {{
-    margin: 0 0 14px;
-    padding: 12px 16px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 3px solid #64748b;
-    border-radius: 8px;
-  }}
-  .callout-title {{
-    font-size: 11.5px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: #334155;
-    margin-bottom: 4px;
-  }}
-  .callout-line {{
-    margin: 2px 0 0;
-    font-size: 12px;
-    line-height: 1.5;
-    color: #475569;
+    color: #6b7280;
   }}
   .footnotes {{
-    margin: 0 0 12px;
-    padding-left: 16px;
-    font-size: 11.5px;
-    line-height: 1.55;
-    color: #64748b;
+    margin-top: 12px;
   }}
-  .footnotes li {{
-    margin-bottom: 3px;
+  .footnote {{
+    margin: 0 0 4px;
+    font-size: 11px;
+    line-height: 1.5;
+    color: #4b5563;
   }}
-  .footer-meta {{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 10px;
-    border-top: 1px solid #f1f5f9;
-    font-size: 11.5px;
-    color: #64748b;
-    font-weight: 500;
+  .footnote:last-child {{
+    margin-bottom: 0;
   }}
 </style>
 </head>
 <body>
-  <div class="canvas" id="capture-root">
-    <div class="card">
-      <div class="accent-bar"></div>
-      <div class="header">
-        <div class="badge-row">
-          <span class="badge">{badge}</span>
-          <span class="brand-tag"><span class="brand-dot">F</span>Fogrexon</span>
-        </div>
-        <h1>{title}</h1>
-        {subtitle_html}
-      </div>
-      <table>
-        <thead>
-          <tr>{''.join(header_cells)}</tr>
-        </thead>
-        <tbody>
-          {''.join(body_rows)}
-        </tbody>
-      </table>
-      <div class="footer">
-        {callout_html}
-        {notes_html}
-        <div class="footer-meta">
-          <span>{footer_left}</span>
-          <span>{footer_right}</span>
-        </div>
-      </div>
+  <div class="sheet" id="capture-root">
+    <div class="header">
+      <h1>{title}</h1>
+      {subtitle_html}
     </div>
+    <table>
+      <thead>
+        <tr>{''.join(header_cells)}</tr>
+      </thead>
+      <tbody>
+        {''.join(body_rows)}
+      </tbody>
+    </table>
+    {notes_html}
   </div>
 </body>
 </html>
@@ -512,10 +353,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
 
 
 def trim_canvas(png_path: Path, pad_px: int = 44) -> tuple[int, int]:
-    """Auto-trim bottom/right excess background around the rendered card."""
+    """Auto-trim excess white margin around the rendered table with uniform padding."""
     with Image.open(png_path) as im:
         rgb = im.convert("RGB")
-        # Background color is sampled from bottom-right corner (#f8fafc)
         bg_color = rgb.getpixel((rgb.width - 1, rgb.height - 1))
         bg = Image.new("RGB", rgb.size, bg_color)
         diff = ImageChops.difference(rgb, bg)
@@ -537,7 +377,7 @@ def trim_canvas(png_path: Path, pad_px: int = 44) -> tuple[int, int]:
 def render(
     input_path: Path,
     output_path: Path,
-    width: int = 1040,
+    width: int = 860,
     scale: int = 2,
     keep_html: Path | None = None,
 ) -> tuple[int, int]:
@@ -554,8 +394,7 @@ def render(
             keep_html.parent.mkdir(parents=True, exist_ok=True)
             keep_html.write_text(html_doc, encoding="utf-8")
 
-        # Generous tall viewport; Pillow trims exact height cleanly.
-        window_height = 2400
+        window_height = 2000
         cmd = [
             chromium,
             "--headless=new",
@@ -580,10 +419,10 @@ def render(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render Fogrexon Gemini-style benchmark PNG.")
+    parser = argparse.ArgumentParser(description="Render Fogrexon benchmark table PNG.")
     parser.add_argument("--input", "-i", type=Path, required=True, help="Input benchmark JSON spec")
     parser.add_argument("--output", "-o", type=Path, required=True, help="Output PNG path")
-    parser.add_argument("--width", type=int, default=1040, help="Logical viewport width (px)")
+    parser.add_argument("--width", type=int, default=860, help="Logical viewport width (px)")
     parser.add_argument("--scale", type=int, default=2, help="Device scale factor (1 or 2)")
     parser.add_argument("--keep-html", type=Path, default=None, help="Optional path to save generated HTML")
     args = parser.parse_args()
