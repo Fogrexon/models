@@ -1,0 +1,14 @@
+Fogrex Model Releases — Attribution & License Notice
+
+Gemma is provided under and subject to the Gemma Terms of Use found at:
+https://ai.google.dev/gemma/terms
+
+Use of this model is also subject to the Gemma Prohibited Use Policy:
+https://ai.google.dev/gemma/prohibited_use_policy
+
+Modification Notice:
+This repository distributes a modified derivative of a Google Gemma base model,
+post-trained by Fogrex. Details of the base model, post-training configuration,
+and evaluation results are provided in README.md and eval/.
+
+Gemma is a trademark of Google LLC. Fogrex is not affiliated with or endorsed by Google.

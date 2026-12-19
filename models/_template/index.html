@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{MODEL_NAME}} Config — Fogrex</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">F</span>
+        <span>Fogrex</span>
+      </a>
+      <nav class="nav">
+        <a href="../../index.html">Overview</a>
+        <a href="../../releases/index.html">Releases</a>
+        <a class="active" href="../index.html">Models</a>
+        <a href="../../data/README.md">Benchmarks &amp; Data</a>
+        <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">Fogrex</a> / <a href="../index.html">Models</a> / {{MODEL_SLUG}}
+    </div>
+
+    <section class="hero">
+      <div class="hero-badge">Model Configuration</div>
+      <h1>{{MODEL_NAME}}</h1>
+      <p>{{MODEL_DESCRIPTION}}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./config.json">config.json を表示</a>
+        <a class="btn" href="../../releases/{{LATEST_VERSION}}/index.html">最新リリース ({{LATEST_VERSION}})</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>アーキテクチャ・基本仕様</h2>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-item">
+          <div class="kv-label">Base Model</div>
+          <div class="kv-value">{{BASE_MODEL}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Parameters</div>
+          <div class="kv-value">{{PARAMETERS}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Context Length</div>
+          <div class="kv-value">{{CONTEXT_LENGTH}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Supported Languages</div>
+          <div class="kv-value">{{LANGUAGES}}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>推奨推論パラメータ</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Parameter</th>
+              <th>Recommended Value</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>temperature</code></td>
+              <td>{{TEMP}}</td>
+              <td>対話の多様性と安定性のバランス</td>
+            </tr>
+            <tr>
+              <td><code>top_p</code></td>
+              <td>{{TOP_P}}</td>
+              <td>Nucleus sampling</td>
+            </tr>
+            <tr>
+              <td><code>top_k</code></td>
+              <td>{{TOP_K}}</td>
+              <td>Gemma 系推奨設定</td>
+            </tr>
+            <tr>
+              <td><code>min_p</code></td>
+              <td>{{MIN_P}}</td>
+              <td>破綻抑制用</td>
+            </tr>
+            <tr>
+              <td><code>repeat_penalty</code></td>
+              <td>{{REPEAT_PENALTY}}</td>
+              <td>長文反復の抑制</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>推論コマンド例 (llama.cpp)</h2>
+      </div>
+      <pre><code>llama-server \
+  -m {{GGUF_FILENAME}} \
+  --ctx-size {{CTX_SIZE}} \
+  --temp {{TEMP}} \
+  --top-p {{TOP_P}} \
+  --top-k {{TOP_K}} \
+  --min-p {{MIN_P}} \
+  --port 8080</code></pre>
+    </section>
+
+    <section class="section">
+      <div class="notice-box">
+        <strong>License:</strong> Derived from {{BASE_MODEL}} under the
+        <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Fogrex</span>
+      <span><a href="../../NOTICE">NOTICE</a></span>
+    </div>
+  </footer>
+</body>
+</html>

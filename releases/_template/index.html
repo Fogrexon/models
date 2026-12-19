@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fogrex Release {{VERSION}} — {{MODEL_NAME}}</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">F</span>
+        <span>Fogrex</span>
+      </a>
+      <nav class="nav">
+        <a href="../../index.html">Overview</a>
+        <a class="active" href="../index.html">Releases</a>
+        <a href="../../models/index.html">Models</a>
+        <a href="../../data/README.md">Benchmarks &amp; Data</a>
+        <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">Fogrex</a> / <a href="../index.html">Releases</a> / {{VERSION}}
+    </div>
+
+    <section class="hero">
+      <div class="hero-badge">Release {{VERSION}}</div>
+      <h1>{{MODEL_NAME}}</h1>
+      <p>{{RELEASE_SUMMARY}}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{HF_REPO_URL}}" target="_blank" rel="noopener">Hugging Face で取得</a>
+        <a class="btn" href="../../models/{{MODEL_SLUG}}/index.html">モデルコンフィグ</a>
+        <a class="btn" href="../../data/{{VERSION}}/">評価生データ・設定</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>リリース概要</h2>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-item">
+          <div class="kv-label">Version</div>
+          <div class="kv-value">{{VERSION}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Release Date</div>
+          <div class="kv-value">{{RELEASE_DATE}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Base Model</div>
+          <div class="kv-value">{{BASE_MODEL}}</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">License</div>
+          <div class="kv-value">Gemma Terms of Use</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>ベンチマーク結果</h2>
+        <span class="section-sub">Hugging Face モデルカードと同一の画像・生データを掲載</span>
+      </div>
+      <div class="figure-card">
+        <img src="../../assets/benchmarks/{{VERSION}}-benchmark.png" alt="{{MODEL_NAME}} Benchmark Results">
+        <div class="figure-caption">
+          評価設定: <a href="../../data/{{VERSION}}/benchmark_config.json">benchmark_config.json</a> ·
+          生データ: <a href="../../data/{{VERSION}}/eval_raw.jsonl">eval_raw.jsonl</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>配布アーティファクト</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Format / Quant</th>
+              <th class="num">Size</th>
+              <th>SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>{{ARTIFACT_FILENAME}}</code></td>
+              <td>{{ARTIFACT_QUANT}}</td>
+              <td class="num">{{ARTIFACT_SIZE}}</td>
+              <td><code>{{ARTIFACT_SHA256}}</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>学習・RL 設定と再現情報</h2>
+      </div>
+      <div class="card">
+        <p>{{TRAINING_SUMMARY}}</p>
+        <p>
+          設定ファイル全文: <a href="../../data/{{VERSION}}/training_config.json"><code>data/{{VERSION}}/training_config.json</code></a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="notice-box">
+        <strong>License Notice:</strong>
+        This model is derived from {{BASE_MODEL}} and is provided under and subject to the
+        <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
+        and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Fogrex</span>
+      <span><a href="../../NOTICE">NOTICE</a></span>
+    </div>
+  </footer>
+</body>
+</html>

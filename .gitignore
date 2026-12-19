@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Model weights (hosted on Hugging Face, never committed to Git)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+
+# Secrets & local environment
+.env
+.env.*
+*.pem
+*.key
+
+# Temporary & OS files
+*.tmp
+*.log
+.DS_Store
+tmp/

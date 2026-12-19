@@ -1,0 +1,98 @@
+{
+  "badge": "PIPELINE SAMPLE · ILLUSTRATIVE ONLY",
+  "title": "Fogrex Benchmark Table Template",
+  "subtitle": "HTML → Chromium → PNG パイプライン出力サンプル（架空のダミー数値 / Not actual model results）",
+  "show_delta_vs_baseline": true,
+  "columns": [
+    {
+      "id": "fogrex_sample",
+      "label": "Fogrex-26B-A4B-RP",
+      "sublabel": "Template (Q4_K_M)",
+      "highlight": true
+    },
+    {
+      "id": "base_model",
+      "label": "Base 26B A4B IT",
+      "sublabel": "Baseline (Q4_K_M)",
+      "is_baseline": true
+    },
+    {
+      "id": "ref_model",
+      "label": "Reference 31B IT",
+      "sublabel": "Reference"
+    }
+  ],
+  "sections": [
+    {
+      "name": "Roleplay & Dialogue Quality (Sample)",
+      "rows": [
+        {
+          "metric": "Character Consistency",
+          "submetric": "Multi-turn persona adherence",
+          "unit": "%",
+          "higher_is_better": true,
+          "scores": {
+            "fogrex_sample": 88.4,
+            "base_model": 79.2,
+            "ref_model": 84.1
+          }
+        },
+        {
+          "metric": "Natural Japanese Style",
+          "submetric": "LLM-as-a-Judge (10-pt scale)",
+          "unit": "/10",
+          "higher_is_better": true,
+          "scores": {
+            "fogrex_sample": 8.72,
+            "base_model": 7.85,
+            "ref_model": 8.20
+          }
+        },
+        {
+          "metric": "Contextual Continuity",
+          "submetric": "Long-context scene recall",
+          "unit": "%",
+          "higher_is_better": true,
+          "scores": {
+            "fogrex_sample": 91.0,
+            "base_model": 85.5,
+            "ref_model": 88.3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Formatting & Stability (Sample)",
+      "rows": [
+        {
+          "metric": "Format Compliance",
+          "submetric": "Prompt & tag structure",
+          "unit": "%",
+          "higher_is_better": true,
+          "scores": {
+            "fogrex_sample": 96.5,
+            "base_model": 92.0,
+            "ref_model": 94.8
+          }
+        },
+        {
+          "metric": "Repetition / Loop Rate",
+          "submetric": "Lower is better",
+          "unit": "%",
+          "higher_is_better": false,
+          "scores": {
+            "fogrex_sample": 1.2,
+            "base_model": 4.8,
+            "ref_model": 2.9
+          }
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    "Sample fixture only — placeholder values used to verify Chromium PNG rendering and Japanese/English typography.",
+    "Bold indicates the best score in each row. Green/red deltas compare the highlighted Fogrex model against the Baseline column."
+  ],
+  "footer_left": "Fogrex Benchmarks · Sample Template",
+  "footer_right": "github.com/Fogrexon/fogrex"
+}
