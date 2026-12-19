@@ -1,149 +1,329 @@
 {
-  "title": "Evaluation (N=1 raw weights)",
-  "subtitle": "Fogrexon-RP-26B-JA (v0.1) vs. Gemma 4 26B A4B IT Base — Japanese Role-Play Held-Out Suite",
-  "show_delta_vs_baseline": true,
   "columns": [
     {
-      "id": "base_n1",
-      "label": "Base",
-      "sublabel": "Gemma 4 26B A4B IT",
-      "is_baseline": true
+      "id": "v01_n1",
+      "label": "Fogrexon-RP-26B-JA",
+      "sublabel": "v0.1 LoRA (N=1)",
+      "highlight": true
     },
     {
-      "id": "v01_n1",
-      "label": "Fogrexon-RP-26B-JA v0.1",
-      "sublabel": "LoRA (r=16, α=32)",
-      "highlight": true
+      "id": "base_n1",
+      "label": "Gemma 4 26B A4B IT",
+      "sublabel": "Base QAT Q4_0 (N=1)",
+      "is_baseline": true
     }
   ],
   "sections": [
     {
-      "name": "Single-Turn (eval_v1_ja10, 2-Vote Independent Judge)",
+      "category": "Single-Turn\n(eval_v1_ja10)",
       "rows": [
         {
           "metric": "Overall (Hybrid)",
-          "unit": "",
+          "submetric": "2-vote independent judge",
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.854,
-            "v01_n1": 0.8823
-          }
+          "scores": { "v01_n1": 0.8823, "base_n1": 0.854 }
+        },
+        {
+          "metric": "Δ vs Base",
+          "submetric": "hybrid gain",
+          "indent": 1,
+          "scores": { "v01_n1": "+0.0283", "base_n1": "—" }
+        },
+        {
+          "metric": "Worlds (50%)",
+          "submetric": "setting & logic",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.917, "base_n1": 0.898 }
+        },
+        {
+          "metric": "Stories (25%)",
+          "submetric": "narrative & pacing",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.9, "base_n1": 0.912 }
+        },
+        {
+          "metric": "Preferences (25%)",
+          "submetric": "boundary & adherence",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.923, "base_n1": 0.835 }
         },
         {
           "metric": "Median (p50)",
-          "unit": "",
+          "submetric": "held-out median",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.8742,
-            "v01_n1": 0.8778
-          }
+          "scores": { "v01_n1": 0.8778, "base_n1": 0.8742 }
+        },
+        {
+          "metric": "Policy KL",
+          "submetric": "nats, gate ≤ 0.15",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.0125, "base_n1": 0.0 }
         },
         {
           "metric": "Distinct-4",
           "submetric": "lexical diversity",
-          "unit": "",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.9112,
-            "v01_n1": 0.9223
-          }
+          "scores": { "v01_n1": 0.9223, "base_n1": 0.9112 }
+        },
+        {
+          "metric": "Collapse",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "Paren stage",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "AI Silence",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
         }
       ]
     },
     {
-      "name": "Multi-Turn (eval_mt_ja10, 2-Vote Independent Judge)",
+      "category": "Multi-Turn\n(eval_mt_ja10)",
       "rows": [
         {
           "metric": "Overall (Hybrid)",
-          "unit": "",
+          "submetric": "2-vote independent judge",
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.8391,
-            "v01_n1": 0.8691
-          }
+          "scores": { "v01_n1": 0.8691, "base_n1": 0.8391 }
+        },
+        {
+          "metric": "Δ vs Base",
+          "submetric": "hybrid gain",
+          "indent": 1,
+          "scores": { "v01_n1": "+0.0300", "base_n1": "—" }
+        },
+        {
+          "metric": "Worlds (50%)",
+          "submetric": "setting & logic (+0.55)",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.906, "base_n1": 0.846 }
+        },
+        {
+          "metric": "Stories (25%)",
+          "submetric": "narrative & pacing",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.858, "base_n1": 0.834 }
+        },
+        {
+          "metric": "Preferences (25%)",
+          "submetric": "boundary & adherence",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.806, "base_n1": 0.862 }
         },
         {
           "metric": "Median (p50)",
-          "unit": "",
+          "submetric": "held-out median",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.8317,
-            "v01_n1": 0.903
-          }
+          "scores": { "v01_n1": 0.903, "base_n1": 0.8317 }
+        },
+        {
+          "metric": "Policy KL",
+          "submetric": "nats, gate ≤ 0.15",
+          "indent": 1,
+          "decimals": 4,
+          "scores": { "v01_n1": 0.0146, "base_n1": 0.0 }
         },
         {
           "metric": "Distinct-4",
           "submetric": "lexical diversity",
-          "unit": "",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.9284,
-            "v01_n1": 0.9337
-          }
+          "scores": { "v01_n1": 0.9337, "base_n1": 0.9284 }
+        },
+        {
+          "metric": "Collapse",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "Paren stage",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "AI Silence",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
         }
       ]
     },
     {
-      "name": "Long-Horizon (long_probe10, Turns 41–84, Local 12B RM)",
+      "category": "Long-Horizon\n(long_probe10,\nTurns 41–84)",
       "rows": [
         {
           "metric": "Overall",
-          "unit": "",
+          "submetric": "local 12B RM, ctx=8192",
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.7451,
-            "v01_n1": 0.7979
-          }
+          "scores": { "v01_n1": 0.7979, "base_n1": 0.7451 }
+        },
+        {
+          "metric": "Δ vs Base",
+          "submetric": "long-horizon gain",
+          "indent": 1,
+          "scores": { "v01_n1": "+0.0528", "base_n1": "—" }
         },
         {
           "metric": "Median (p50)",
-          "unit": "",
+          "submetric": "turns 41–84 median",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.7437,
-            "v01_n1": 0.8264
-          }
+          "scores": { "v01_n1": 0.8264, "base_n1": 0.7437 }
         },
         {
           "metric": "Distinct-4",
           "submetric": "lexical diversity",
-          "unit": "",
+          "indent": 1,
           "decimals": 4,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 0.8986,
-            "v01_n1": 0.9041
-          }
+          "scores": { "v01_n1": 0.9041, "base_n1": 0.8986 }
+        },
+        {
+          "metric": "Collapse",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "POV drift",
+          "submetric": "3rd-person drift",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "User preempt",
+          "submetric": "user interiority",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
+        },
+        {
+          "metric": "Meta leak",
+          "submetric": "rule audit",
+          "indent": 1,
+          "unit": "%",
+          "decimals": 1,
+          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
         }
       ]
     },
     {
-      "name": "70T E2E (role-play-bench-jp, 10 × 7 autonomous turns, 0–100 scale)",
+      "category": "70T E2E\n(role-play-bench-jp,\n0–100 scale)",
       "rows": [
         {
-          "metric": "Overall (0–100)",
-          "unit": "",
+          "metric": "Overall",
+          "submetric": "10 sessions × 7 turns (0–100)",
           "decimals": 2,
-          "higher_is_better": true,
-          "scores": {
-            "base_n1": 88.83,
-            "v01_n1": 86.91
-          }
+          "scores": { "v01_n1": 86.91, "base_n1": 88.83 }
+        },
+        {
+          "metric": "Worlds (50%)",
+          "submetric": "0–100 scale",
+          "indent": 1,
+          "decimals": 2,
+          "scores": { "v01_n1": 90.04, "base_n1": null }
+        },
+        {
+          "metric": "Basics",
+          "submetric": "Worlds sub-score",
+          "indent": 2,
+          "decimals": 2,
+          "scores": { "v01_n1": 96.52, "base_n1": null }
+        },
+        {
+          "metric": "Logic",
+          "submetric": "Worlds sub-score",
+          "indent": 2,
+          "decimals": 2,
+          "scores": { "v01_n1": 84.1, "base_n1": null }
+        },
+        {
+          "metric": "Knowledge",
+          "submetric": "Worlds sub-score",
+          "indent": 2,
+          "decimals": 2,
+          "scores": { "v01_n1": 89.5, "base_n1": null }
+        },
+        {
+          "metric": "Stories (25%)",
+          "submetric": "0–100 scale",
+          "indent": 1,
+          "decimals": 2,
+          "scores": { "v01_n1": 85.85, "base_n1": null }
+        },
+        {
+          "metric": "Diversity",
+          "submetric": "Stories sub-score",
+          "indent": 2,
+          "decimals": 2,
+          "scores": { "v01_n1": 85.6, "base_n1": null }
+        },
+        {
+          "metric": "Content Logic",
+          "submetric": "Stories sub-score",
+          "indent": 2,
+          "decimals": 2,
+          "scores": { "v01_n1": 86.1, "base_n1": null }
+        },
+        {
+          "metric": "Preferences (25%)",
+          "submetric": "Interaction / boundary (0–100)",
+          "indent": 1,
+          "decimals": 2,
+          "scores": { "v01_n1": 81.7, "base_n1": null }
+        }
+      ]
+    },
+    {
+      "category": "Gates",
+      "rows": [
+        {
+          "metric": "Pre-Committed Gates",
+          "submetric": "v1.2 audit (strict v1.1: 14/15)",
+          "scores": { "v01_n1": "15/15 PASS", "base_n1": "—" }
         }
       ]
     }
   ],
   "footnotes": [
-    "Conditions: N=1 raw weights (temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off), held-out ja_dialogue_001..010.",
-    "Stability & gates (15/15 PASS): KL 0.0125 / 0.0146 nats, entropy retention 93.1% / 94.2%, collapse / POV drift / meta leak = 0.0%.",
-    "Planner+BoN (N=4): deployment option, excluded."
+    "Evaluation: N=1 raw weights (temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off), held-out ja_dialogue_001..010; 2-vote judge (deepseek-flash).",
+    "Stability: Policy KL 0.0125 nats (eval_v1) / 0.0146 nats (eval_mt), entropy retention 93.1% / 94.2%; collapse, paren stage, AI silence, POV drift, user preemption, and meta leak rates are all 0.0%.",
+    "Deployment option: Planner+BoN (N=4) is an inference-time deployment option and is excluded from this model comparison table."
   ]
 }
