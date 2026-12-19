@@ -67,15 +67,16 @@ def format_delta(
         return "<span class='delta delta-neutral'>±0.0</span>"
     improved = diff > 0 if higher_is_better else diff < 0
     cls = "delta-pos" if improved else "delta-neg"
+    arrow = "▲ " if diff > 0 else "▼ "
     sign = "+" if diff > 0 else ""
     if decimals is not None:
-        txt = f"{sign}{diff:.{decimals}f}"
+        txt = f"{arrow}{sign}{diff:.{decimals}f}"
     elif unit == "%":
-        txt = f"{sign}{diff:.1f}"
+        txt = f"{arrow}{sign}{diff:.1f}"
     elif unit in ("/10", "/5") or (abs(val) <= 10 and abs(base) <= 10):
-        txt = f"{sign}{diff:.2f}"
+        txt = f"{arrow}{sign}{diff:.2f}"
     else:
-        txt = f"{sign}{diff:.1f}"
+        txt = f"{arrow}{sign}{diff:.1f}"
     if unit == "%":
         txt += "pt"
     return f"<span class='delta {cls}'>{txt}</span>"
@@ -222,14 +223,13 @@ def build_html(spec: dict[str, Any], width: int) -> str:
   }}
   .card {{
     background: #ffffff;
-    border: 1px solid #dbe4f0;
-    border-radius: 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
   }}
   .accent-bar {{
-    height: 5px;
-    background: linear-gradient(90deg, #1a73e8 0%, #4f46e5 55%, #0ea5e9 100%);
+    height: 4px;
+    background: #334155;
   }}
   .header {{
     padding: 24px 30px 18px;
@@ -245,11 +245,11 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 11px;
-    border-radius: 999px;
-    background: #eef4ff;
-    border: 1px solid #bfdbfe;
-    color: #1a56db;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: #f0f7e6;
+    border: 1px solid #bef264;
+    color: #365314;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.04em;
@@ -261,14 +261,14 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     gap: 7px;
     font-size: 13px;
     font-weight: 700;
-    color: #334155;
+    color: #0f172a;
     letter-spacing: -0.01em;
   }}
   .brand-dot {{
     width: 18px;
     height: 18px;
-    border-radius: 5px;
-    background: linear-gradient(135deg, #1a73e8 0%, #4f46e5 100%);
+    border-radius: 4px;
+    background: #334155;
     color: #ffffff;
     font-size: 11px;
     font-weight: 800;
@@ -316,9 +316,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     color: #0f172a;
   }}
   th.col-highlight {{
-    background: #eff6ff;
-    border-left: 1px solid #dbeafe;
-    border-right: 1px solid #dbeafe;
+    background: #f0f7e6;
+    border-left: 1px solid #d9f99d;
+    border-right: 1px solid #d9f99d;
   }}
   .col-pill {{
     display: inline-block;
@@ -326,10 +326,11 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-weight: 700;
     letter-spacing: 0.05em;
     text-transform: uppercase;
-    color: #1d4ed8;
-    background: #dbeafe;
-    padding: 2px 7px;
-    border-radius: 999px;
+    color: #365314;
+    background: #ecfccb;
+    border: 1px solid #bef264;
+    padding: 1px 6px;
+    border-radius: 4px;
     margin-bottom: 5px;
   }}
   .col-title {{
@@ -339,7 +340,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     color: #0f172a;
   }}
   th.col-highlight .col-title {{
-    color: #1e40af;
+    color: #1a2e05;
   }}
   .col-sub {{
     font-size: 11.5px;
@@ -383,9 +384,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     color: #334155;
   }}
   td.cell-highlight {{
-    background: #f5f9ff;
-    border-left: 1px solid #dbeafe;
-    border-right: 1px solid #dbeafe;
+    background: #f7fce9;
+    border-left: 1px solid #d9f99d;
+    border-right: 1px solid #d9f99d;
     color: #0f172a;
   }}
   td.cell-best .score-val {{
@@ -393,7 +394,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     color: #0f172a;
   }}
   td.cell-highlight.cell-best .score-val {{
-    color: #1d4ed8;
+    color: #365314;
   }}
   .score-wrap {{
     display: inline-flex;
@@ -412,16 +413,16 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-size: 10.5px;
     font-weight: 700;
     padding: 1px 6px;
-    border-radius: 999px;
+    border-radius: 4px;
     line-height: 1.4;
   }}
   .delta-pos {{
-    background: #dcfce7;
-    color: #15803d;
+    background: #ecfccb;
+    color: #365314;
   }}
   .delta-neg {{
-    background: #fee2e2;
-    color: #b91c1c;
+    background: #fef3c7;
+    color: #92400e;
   }}
   .delta-neutral {{
     background: #f1f5f9;

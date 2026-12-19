@@ -4,70 +4,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Releases — Fogrexon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html">
-        <span class="brand-mark">F</span>
+        <span class="brand-mark" aria-hidden="true">F</span>
         <span>Fogrexon</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="主要ナビゲーション">
         <a href="../index.html">Overview</a>
-        <a class="active" href="./index.html">Releases</a>
+        <a href="./index.html" aria-current="page">Releases</a>
         <a href="../models/index.html">Models</a>
-        <a href="../data/README.md">Benchmarks &amp; Data</a>
+        <a href="../data/README.md">Raw Data</a>
         <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="breadcrumb"><a href="../index.html">Fogrexon</a> / Releases</div>
-    <section class="section">
-      <div class="section-head">
-        <h2>リリース一覧</h2>
-        <span class="section-sub">評価生データ・設定ファイル付きの確定版</span>
+  <main id="main-content">
+    <section class="band-surface py-masthead">
+      <div class="wrap-content">
+        <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">Fogrexon</a> / Releases</nav>
+        <h1>リリース一覧</h1>
+        <p style="margin-top: 12px;">
+          事前固定の評価ゲートを通過したバージョンを時系列で記録しています。すべてのリリースに評価設定 YAML・生データ JSONL・再現手順が紐づいています。
+        </p>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Version</th>
-              <th>Release Date</th>
-              <th>Model</th>
-              <th>Base Model</th>
-              <th>Gates</th>
-              <th>Page</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="./v0.1/index.html"><strong>v0.1</strong></a></td>
-              <td>2026-12-19</td>
-              <td><code>Fogrexon-RP-26B (v0.1)</code></td>
-              <td>google/gemma-4-26B-A4B-it</td>
-              <td><span class="pill pill-success">15/15 PASS</span></td>
-              <td><a href="./v0.1/index.html">v0.1 リリースページ</a></td>
-            </tr>
-            <tr>
-              <td><code>_template</code></td>
-              <td>—</td>
-              <td>Release Page Template</td>
-              <td>—</td>
-              <td><span class="pill">Template</span></td>
-              <td><a href="./_template/index.html">テンプレートを見る</a></td>
-            </tr>
-          </tbody>
-        </table>
+    </section>
+
+    <section class="py-feature">
+      <div class="wrap-content">
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-date">
+              <time datetime="2026-12-19">2026-12-19</time>
+              <div class="timeline-version">v0.1</div>
+            </div>
+            <div class="timeline-body">
+              <h3><a href="./v0.1/index.html">Fogrexon-RP-26B (v0.1)</a> <span class="tag tag-pass">PASS · 15/15</span></h3>
+              <p>
+                ベース: <code>google/gemma-4-26B-A4B-it</code>。GGUF LoRA（22.99 MB）・PEFT Safetensors（45.99 MB）・チャットテンプレート・ホールドアウト評価生データ 13 本を同梱。
+              </p>
+              <div class="timeline-metrics">
+                <span>eval_v1(N=1): <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
+                <span>eval_mt(N=1): <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
+                <span>long_probe10(N=1): <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
+                <span>70T E2E(N=1): <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
+              </div>
+            </div>
+            <div class="timeline-links">
+              <a href="./v0.1/index.html">リリース詳細</a>
+              <a href="../models/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
+              <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">HF tag v0.1</a>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© Fogrexon</span>
+      <span>Fogrexon — Releases Archive</span>
       <span><a href="../NOTICE">NOTICE / Gemma License</a></span>
     </div>
   </footer>

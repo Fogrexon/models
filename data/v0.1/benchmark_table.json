@@ -173,7 +173,7 @@
   },
   "footnotes": [
     "Main table compares N=1 raw model outputs under identical decoding parameters on strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030).",
-    "Bold marks the best numeric score in each row. Green/red deltas compare Fogrexon-RP-26B (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
+    "Bold marks the best numeric score in each row. Directional deltas (▲/▼) compare Fogrexon-RP-26B (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
   ],
   "footer_left": "Fogrexon Benchmarks · v0.1 N=1 Model Comparison (2026-12-19)",
   "footer_right": "fogrexon.github.io/models/releases/v0.1/"

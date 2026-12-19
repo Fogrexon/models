@@ -91,7 +91,7 @@
   ],
   "footnotes": [
     "Sample fixture only — placeholder values used to verify Chromium PNG rendering and Japanese/English typography.",
-    "Bold indicates the best score in each row. Green/red deltas compare the highlighted Fogrexon model against the Baseline column."
+    "Bold indicates the best score in each row. Directional deltas (▲/▼) compare the highlighted Fogrexon model against the Baseline column."
   ],
   "footer_left": "Fogrexon Benchmarks · Sample Template",
   "footer_right": "fogrexon.github.io/models"

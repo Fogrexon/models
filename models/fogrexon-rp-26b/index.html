@@ -3,144 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>fogrexon-rp-26b Config — Fogrexon</title>
+  <title>Fogrexon-RP-26B Config — Fogrexon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../../index.html">
-        <span class="brand-mark">F</span>
+        <span class="brand-mark" aria-hidden="true">F</span>
         <span>Fogrexon</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="主要ナビゲーション">
         <a href="../../index.html">Overview</a>
         <a href="../../releases/index.html">Releases</a>
-        <a class="active" href="../index.html">Models</a>
-        <a href="../../data/README.md">Benchmarks &amp; Data</a>
+        <a href="../index.html" aria-current="page">Models</a>
+        <a href="../../data/README.md">Raw Data</a>
         <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="breadcrumb">
-      <a href="../../index.html">Fogrexon</a> / <a href="../index.html">Models</a> / fogrexon-rp-26b
-    </div>
+  <main id="main-content">
+    <section class="band-surface py-masthead">
+      <div class="wrap-wide masthead-grid">
+        <div class="masthead-lead">
+          <nav class="breadcrumb" aria-label="パンくずリスト">
+            <a href="../../index.html">Fogrexon</a> / <a href="../index.html">Models</a> / fogrexon-rp-26b
+          </nav>
+          <div class="eyebrow">Model Configuration · fogrexon-rp-26b</div>
+          <h1>Fogrexon-RP-26B</h1>
+          <p>
+            <code>google/gemma-4-26B-A4B-it</code>（MoE 26B 総パラメータ / 4B アクティブ）をベースにした日本語文学的ロールプレイ向け LoRA アダプタ系列の標準推論設定と実行手順です。
+          </p>
+          <div class="action-row">
+            <a class="btn btn-primary" href="../../releases/v0.1/index.html">最新リリース (v0.1)</a>
+            <a class="inline-link" href="./config.json">config.json</a>
+            <a class="inline-link" href="../../data/v0.1/training_config.yaml">training_config.yaml</a>
+            <a class="inline-link" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
+          </div>
+        </div>
 
-    <section class="hero">
-      <div class="hero-badge">Fogrexon Model Configuration</div>
-      <h1>fogrexon-rp-26b</h1>
-      <p>
-        Gemma 4 26B A4B IT（MoE 26B 総パラメータ / 4B アクティブ）をベースにした日本語文学的ロールプレイ向け LoRA アダプタ系列の標準推論設定・テンプレート仕様。
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="../../releases/v0.1/index.html">最新リリース (v0.1)</a>
-        <a class="btn" href="./config.json">config.json を表示</a>
-        <a class="btn" href="../../data/v0.1/training_config.yaml">training_config.yaml</a>
-        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
+        <aside class="facts-panel" aria-label="アーキテクチャ仕様">
+          <div class="facts-title">Architecture &amp; Hardware</div>
+          <ul class="facts-list">
+            <li><span class="fact-k">Base Model</span><span class="fact-v"><code>google/gemma-4-26B-A4B-it</code></span></li>
+            <li><span class="fact-k">Parameters</span><span class="fact-v">26B Total / 4B Active (MoE)</span></li>
+            <li><span class="fact-k">Adapter</span><span class="fact-v">LoRA r=16, α=32 (q/k/v/o)</span></li>
+            <li><span class="fact-k">Base GGUF</span><span class="fact-v">QAT Q4_0 (14.44 GB)</span></li>
+            <li><span class="fact-k">Min VRAM</span><span class="fact-v">16 GB (full offload -ngl 99)</span></li>
+            <li><span class="fact-k">Language</span><span class="fact-v">Japanese (ja)</span></li>
+          </ul>
+        </aside>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>アーキテクチャ・基本仕様</h2>
-      </div>
-      <div class="kv-grid">
-        <div class="kv-item">
-          <div class="kv-label">Base Model</div>
-          <div class="kv-value">google/gemma-4-26B-A4B-it</div>
+    <section class="py-feature">
+      <div class="wrap-content">
+        <div class="section-head">
+          <h2>推奨推論パラメータ（N=1 基準）</h2>
+          <span class="section-meta">ベンチマーク評価と同一の標準設定</span>
         </div>
-        <div class="kv-item">
-          <div class="kv-label">Parameters</div>
-          <div class="kv-value">26B Total / 4B Active (MoE)</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-label">Adapter</div>
-          <div class="kv-value">LoRA r=16, α=32 (q/k/v/o_proj)</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-label">Target Language</div>
-          <div class="kv-value">Japanese (ja) Roleplay</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-label">Recommended Base GGUF</div>
-          <div class="kv-value">gemma4-26b-a4b-it-qat-q4_0.gguf (14.44 GB)</div>
-        </div>
-        <div class="kv-item">
-          <div class="kv-label">Minimum Hardware</div>
-          <div class="kv-value">Single 16 GB VRAM GPU (full offload -ngl 99)</div>
+
+        <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
+        <div class="table-scroll" role="region" aria-label="推奨推論パラメータ一覧" tabindex="0">
+          <table>
+            <caption>Fogrexon-RP-26B 標準デコード設定（N=1）</caption>
+            <thead>
+              <tr>
+                <th scope="col">Parameter</th>
+                <th scope="col">Value</th>
+                <th scope="col">Role / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>temperature</code></td>
+                <td class="num"><code>0.7</code></td>
+                <td>単ターン・多ターン <code>N=1</code> 評価基準値（推論構成 BoN N=4 利用時は <code>0.8</code>）</td>
+              </tr>
+              <tr>
+                <td><code>top_p</code></td>
+                <td class="num"><code>0.95</code></td>
+                <td>Nucleus sampling</td>
+              </tr>
+              <tr>
+                <td><code>repeat_penalty</code></td>
+                <td class="num"><code>1.15</code></td>
+                <td>長文反復の抑制</td>
+              </tr>
+              <tr>
+                <td><code>max_tokens</code></td>
+                <td class="num"><code>512</code></td>
+                <td>ロールプレイ1ターンあたりの推奨生成上限</td>
+              </tr>
+              <tr>
+                <td><code>--reasoning</code></td>
+                <td class="num"><code>off</code></td>
+                <td>思考出力をオフにし、直接キャラクター応答を生成</td>
+              </tr>
+              <tr>
+                <td><code>-c / -ctk / -ctv</code></td>
+                <td class="num"><code>8192 / q8_0 / q8_0</code></td>
+                <td>16 GB VRAM 単一 GPU での安定運用設定</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>推奨推論パラメータ</h2>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Parameter</th>
-              <th>Recommended Value</th>
-              <th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>temperature</code></td>
-              <td><code>0.7</code></td>
-              <td>単ターン・多ターン評価時の基準値（BoN N=4 時は <code>0.8</code>）</td>
-            </tr>
-            <tr>
-              <td><code>top_p</code></td>
-              <td><code>0.95</code></td>
-              <td>Nucleus sampling</td>
-            </tr>
-            <tr>
-              <td><code>repeat_penalty</code></td>
-              <td><code>1.15</code></td>
-              <td>長文反復の抑制</td>
-            </tr>
-            <tr>
-              <td><code>max_tokens</code></td>
-              <td><code>512</code></td>
-              <td>ロールプレイ1ターンあたりの推奨上限</td>
-            </tr>
-            <tr>
-              <td><code>--reasoning</code></td>
-              <td><code>off</code></td>
-              <td>思考出力をオフにし、直接キャラクター応答を生成</td>
-            </tr>
-            <tr>
-              <td><code>-c / -ctk / -ctv</code></td>
-              <td><code>8192 / q8_0 / q8_0</code></td>
-              <td>16 GB VRAM での安定運用設定</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <section class="band-tinted py-feature">
+      <div class="wrap-content">
+        <div class="section-head">
+          <h2>起動・読み込みコマンド</h2>
+          <span class="section-meta">llama.cpp（推奨）および transformers + peft</span>
+        </div>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>推論コマンド例 (llama.cpp GGUF LoRA)</h2>
-      </div>
-      <pre><code>llama-server \
+        <div class="code-group">
+          <div>
+            <div class="code-label">llama.cpp (GGUF LoRA · 推奨)</div>
+            <pre><code>llama-server \
   -m /path/to/gemma4-26b-a4b-it-qat-q4_0.gguf \
   --lora ./model/fogrexon-rp-26b-v0.1-lora.gguf \
   --chat-template-file ./model/gemma4_chat_template.jinja \
   --jinja --reasoning off \
   -ngl 99 -c 8192 -np 1 -ctk q8_0 -ctv q8_0 \
   --host 127.0.0.1 --port 8080</code></pre>
-    </section>
+          </div>
 
-    <section class="section">
-      <div class="section-head">
-        <h2>PyTorch / PEFT 読み込み例</h2>
-      </div>
-      <pre><code>import torch
+          <div>
+            <div class="code-label">Python (transformers + peft)</div>
+            <pre><code>import torch
 from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
@@ -149,22 +147,30 @@ tokenizer = AutoTokenizer.from_pretrained(base_id)
 base_model = AutoModelForCausalLM.from_pretrained(
     base_id, torch_dtype=torch.bfloat16, device_map="auto"
 )
-model = PeftModel.from_pretrained(base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter")</code></pre>
+model = PeftModel.from_pretrained(
+    base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter"
+)</code></pre>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="section">
-      <div class="notice-box">
-        <strong>License:</strong> Derived from <code>google/gemma-4-26B-A4B-it</code> under the
-        <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
-        and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>.
+    <section class="py-compact">
+      <div class="wrap-prose">
+        <div class="license-block">
+          <strong>License:</strong> Derived from <code>google/gemma-4-26B-A4B-it</code> under the
+          <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
+          and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>.
+          See <a href="../../NOTICE">NOTICE</a> for redistribution terms.
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© Fogrexon</span>
-      <span><a href="../../NOTICE">NOTICE</a></span>
+      <span>Fogrexon — fogrexon-rp-26b Config</span>
+      <span><a href="../../NOTICE">NOTICE</a> · <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a></span>
     </div>
   </footer>
 </body>

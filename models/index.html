@@ -4,50 +4,78 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Models — Fogrexon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">本文へスキップ</a>
+
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="../index.html">
-        <span class="brand-mark">F</span>
+        <span class="brand-mark" aria-hidden="true">F</span>
         <span>Fogrexon</span>
       </a>
-      <nav class="nav">
+      <nav class="nav" aria-label="主要ナビゲーション">
         <a href="../index.html">Overview</a>
         <a href="../releases/index.html">Releases</a>
-        <a class="active" href="./index.html">Models</a>
-        <a href="../data/README.md">Benchmarks &amp; Data</a>
+        <a href="./index.html" aria-current="page">Models</a>
+        <a href="../data/README.md">Raw Data</a>
         <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
-    <div class="breadcrumb"><a href="../index.html">Fogrexon</a> / Models</div>
-    <section class="section">
-      <div class="section-head">
-        <h2>モデルコンフィグ一覧</h2>
-        <span class="section-sub">アーキテクチャ・推奨推論パラメータ・チャットテンプレート仕様</span>
+  <main id="main-content">
+    <section class="band-surface py-masthead">
+      <div class="wrap-content">
+        <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">Fogrexon</a> / Models</nav>
+        <h1>モデルコンフィグ一覧</h1>
+        <p style="margin-top: 12px;">
+          モデル系列ごとのアーキテクチャ、推奨推論パラメータ、チャットテンプレート、<code>llama.cpp</code> / <code>transformers + peft</code> 実行コマンドを一覧化しています。
+        </p>
       </div>
-      <div class="card-grid">
-        <article class="card">
-          <div class="meta-row">
-            <span class="pill pill-accent">26B A4B (MoE)</span>
-            <span class="pill">Japanese Roleplay</span>
-            <span class="pill pill-success">v0.1</span>
-          </div>
-          <h3>fogrexon-rp-26b</h3>
-          <p><code>google/gemma-4-26B-A4B-it</code> ベースの日本語文学的ロールプレイ向け LoRA アダプタ（GGUF + PEFT）。推奨パラメータと <code>llama-server</code> 起動例を掲載。</p>
-          <a href="./fogrexon-rp-26b/index.html">モデルコンフィグを見る →</a>
-        </article>
+    </section>
+
+    <section class="py-feature">
+      <div class="wrap-wide">
+        <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
+        <div class="table-scroll" role="region" aria-label="モデルコンフィグ仕様一覧" tabindex="0">
+          <table>
+            <caption>Fogrexon モデルコンフィグ台帳</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model Family</th>
+                <th scope="col">Base Model</th>
+                <th scope="col">Adapter / Quant</th>
+                <th scope="col">Target Language</th>
+                <th scope="col" class="num">Min VRAM</th>
+                <th scope="col">Latest Release</th>
+                <th scope="col">Config Page</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fogrexon-RP-26B</strong></td>
+                <td><code>google/gemma-4-26B-A4B-it</code></td>
+                <td>GGUF LoRA + PEFT (r=16, α=32)</td>
+                <td>Japanese (ja)</td>
+                <td class="num">16 GB</td>
+                <td><a href="../releases/v0.1/index.html"><span class="tag tag-pass">v0.1</span></a></td>
+                <td><a href="./fogrexon-rp-26b/index.html"><code>models/fogrexon-rp-26b/</code></a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© Fogrexon</span>
+      <span>Fogrexon — Model Configurations</span>
       <span><a href="../NOTICE">NOTICE / Gemma License</a></span>
     </div>
   </footer>
