@@ -52,7 +52,7 @@ model-index:
 **[日本語](#日本語) | [English](#english)**
 
 > **Release Portal & Raw Evaluation Data**: [`https://fogrexon.github.io/models/releases/v0.1/`](https://fogrexon.github.io/models/releases/v0.1/)
-> **Model Config**: [`https://fogrexon.github.io/models/configs/fogrexon-rp-26b/`](https://fogrexon.github.io/models/configs/fogrexon-rp-26b/)
+> **Model Config**: [`https://fogrexon.github.io/models/models/fogrexon-rp-26b-a4b/`](https://fogrexon.github.io/models/models/fogrexon-rp-26b-a4b/)
 
 ![Fogrexon-RP-26B-A4B-v0.1 Benchmark Results](./assets/benchmark.png)
 
@@ -123,7 +123,7 @@ base_model = AutoModelForCausalLM.from_pretrained(
     base_id, torch_dtype=torch.bfloat16, device_map="auto"
 )
 model = PeftModel.from_pretrained(
-    base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter"
+    base_model, "Fogrex/fogrexon-rp-26b-a4b", subfolder="model/peft_adapter"
 )
 ```
 

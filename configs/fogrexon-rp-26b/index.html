@@ -38,7 +38,7 @@
         <a class="btn btn-primary" href="../../releases/v0.1/index.html">最新リリース (v0.1)</a>
         <a class="btn" href="./config.json">config.json を表示</a>
         <a class="btn" href="../../data/v0.1/training_config.yaml">training_config.yaml</a>
-        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
+        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b-a4b" target="_blank" rel="noopener">Hugging Face</a>
       </div>
     </section>
 
@@ -149,7 +149,7 @@ tokenizer = AutoTokenizer.from_pretrained(base_id)
 base_model = AutoModelForCausalLM.from_pretrained(
     base_id, torch_dtype=torch.bfloat16, device_map="auto"
 )
-model = PeftModel.from_pretrained(base_model, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter")</code></pre>
+model = PeftModel.from_pretrained(base_model, "Fogrex/fogrexon-rp-26b-a4b", subfolder="model/peft_adapter")</code></pre>
     </section>
 
     <section class="section">
