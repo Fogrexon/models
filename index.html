@@ -32,26 +32,23 @@
     <section class="band-surface py-masthead">
       <div class="wrap-wide masthead-grid">
         <div class="masthead-lead">
-          <div class="eyebrow">Fogrexon Model Distribution</div>
-          <h1>評価生データと設定を同梱する Fogrexon モデル配布ポータル</h1>
-          <p>
-            事前固定の評価ゲートを通過したモデルだけをバージョン付きで配布します。
-            すべてのリリースに同条件（<code>N=1</code>）ベンチマーク表、ホールドアウト評価生データ、学習/RL 設定 YAML、再現手順を添付しています。
-          </p>
+          <div class="eyebrow">Fogrexon Models</div>
+          <h1>Fogrexon モデル配布ポータル</h1>
+          <p>評価生データ・学習設定・再現手順を同梱するオープンウェイトモデル配布ページです。</p>
           <div class="action-row">
-            <a class="btn btn-primary" href="./releases/v0.1/index.html">v0.1 リリース詳細を見る</a>
+            <a class="btn btn-primary" href="./releases/v0.1/index.html">v0.1 リリース</a>
             <a class="inline-link" href="./models/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
-            <a class="inline-link" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face (Fogrex/fogrexon-rp-26b)</a>
+            <a class="inline-link" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
           </div>
         </div>
 
         <aside class="facts-panel" aria-label="最新リリース概要">
-          <div class="facts-title">Latest Release Ledger</div>
+          <div class="facts-title">Latest Release</div>
           <ul class="facts-list">
             <li><span class="fact-k">Version</span><span class="fact-v">v0.1 (2026-12-19)</span></li>
-            <li><span class="fact-k">Model Family</span><span class="fact-v">Fogrexon-RP-26B</span></li>
-            <li><span class="fact-k">Base Weights</span><span class="fact-v">google/gemma-4-26B-A4B-it</span></li>
-            <li><span class="fact-k">Pre-Committed Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
+            <li><span class="fact-k">Model</span><span class="fact-v">Fogrexon-RP-26B</span></li>
+            <li><span class="fact-k">Base</span><span class="fact-v">google/gemma-4-26B-A4B-it</span></li>
+            <li><span class="fact-k">Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
             <li><span class="fact-k">License</span><span class="fact-v">Gemma Terms of Use</span></li>
           </ul>
         </aside>
@@ -62,7 +59,7 @@
       <div class="wrap-content">
         <div class="section-head">
           <h2>リリース履歴</h2>
-          <span class="section-meta">日付・バージョン順 · <a href="./releases/index.html">全リリース一覧</a></span>
+          <span class="section-meta"><a href="./releases/index.html">一覧</a></span>
         </div>
 
         <ol class="timeline">
@@ -73,21 +70,18 @@
             </div>
             <div class="timeline-body">
               <h3><a href="./releases/v0.1/index.html">Fogrexon-RP-26B (v0.1)</a></h3>
-              <p>
-                <code>google/gemma-4-26B-A4B-it</code> に対する日本語文学的ロールプレイ向け LoRA アダプタ（GGUF 22.99 MB / PEFT 45.99 MB）。
-                1-epoch Decoupled On-Policy GRPO により単一 16 GB GPU・有料外部 API 0 トークンで学習。
-              </p>
+              <p>日本語ロールプレイ向け LoRA アダプタ（GGUF 22.99 MB / PEFT 45.99 MB）。1-epoch GRPO。</p>
               <div class="timeline-metrics">
-                <span>単ターン(N=1): <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
-                <span>多ターン(N=1): <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
-                <span>深部41–84T(N=1): <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
-                <span>70T E2E(N=1): <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
+                <span>単ターン: <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
+                <span>多ターン: <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
+                <span>41–84T: <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
+                <span>70T E2E: <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
               </div>
             </div>
             <div class="timeline-links">
-              <a href="./releases/v0.1/index.html">Release Page</a>
-              <a href="./models/fogrexon-rp-26b/index.html">Model Config</a>
-              <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">HF tag v0.1</a>
+              <a href="./releases/v0.1/index.html">Release</a>
+              <a href="./models/fogrexon-rp-26b/index.html">Config</a>
+              <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">HF v0.1</a>
             </div>
           </li>
         </ol>
@@ -97,38 +91,37 @@
     <section class="band-tinted py-feature">
       <div class="wrap-wide">
         <div class="section-head">
-          <h2>ベンチマーク概要（v0.1 · N=1 素の重み比較のみ）</h2>
-          <span class="section-meta">同一条件（N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512）· <a href="./releases/v0.1/index.html">推論構成の別表と生データ</a></span>
+          <h2>ベンチマーク（v0.1 · N=1）</h2>
+          <span class="section-meta"><a href="./releases/v0.1/index.html">詳細表・生データ</a></span>
         </div>
 
         <div class="metric-strip" aria-label="主要ベンチマーク N=1 数値">
           <div class="metric-cell">
-            <div class="metric-label">Single-Turn RP (eval_v1_ja10)</div>
+            <div class="metric-label">Single-Turn RP</div>
             <div class="metric-value">0.8823</div>
-            <div class="metric-delta">▲ +0.0283 vs Base (0.8540)</div>
+            <div class="metric-delta">▲ +0.0283 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">Multi-Turn Trap (eval_mt_ja10)</div>
+            <div class="metric-label">Multi-Turn Trap</div>
             <div class="metric-value">0.8691</div>
-            <div class="metric-delta">▲ +0.0300 vs Base (0.8391)</div>
+            <div class="metric-delta">▲ +0.0300 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">Long-Horizon 41–84T (long_probe10)</div>
+            <div class="metric-label">Long-Horizon 41–84T</div>
             <div class="metric-value">0.7979</div>
-            <div class="metric-delta">▲ +0.0528 vs Base (0.7451)</div>
+            <div class="metric-delta">▲ +0.0528 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">70-Turn Autonomous E2E</div>
+            <div class="metric-label">70T E2E (0–100)</div>
             <div class="metric-value">86.91</div>
-            <div class="metric-delta metric-delta-neg">▼ -1.92 vs Base (88.83)</div>
+            <div class="metric-delta metric-delta-neg">▼ -1.92 vs Base</div>
           </div>
         </div>
 
         <figure class="figure-frame">
           <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
           <figcaption>
-            上図は Hugging Face モデルカードとバイト一致する同一画像です。メイン表はモデルの重み単体（<code>N=1</code>）のみを比較しています。
-            Best-of-N（<code>Planner+BoN N=4</code>）はモデルではなく配備側の推論構成（Deployment Recipe）であるため、メイン比較には含めず <a href="./releases/v0.1/index.html#deployment-recipe">v0.1 リリースページの別表</a> に分離しています。
+            N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>）。Planner+BoN は配備側オプションでありモデル本体ではありません（<a href="./releases/v0.1/index.html#deployment-recipe">別表</a>）。
           </figcaption>
         </figure>
       </div>
@@ -137,31 +130,28 @@
     <section class="py-feature">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>モデルコンフィグ一覧</h2>
-          <span class="section-meta"><a href="./models/index.html">詳細仕様を見る</a></span>
+          <h2>モデルコンフィグ</h2>
+          <span class="section-meta"><a href="./models/index.html">一覧</a></span>
         </div>
 
         <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
         <div class="table-scroll" role="region" aria-label="モデルコンフィグ一覧" tabindex="0">
           <table>
-            <caption>公開モデル系列のアーキテクチャと推奨実行環境</caption>
             <thead>
               <tr>
-                <th scope="col">Model Family</th>
-                <th scope="col">Base Architecture</th>
+                <th scope="col">Model</th>
+                <th scope="col">Base</th>
                 <th scope="col">Format</th>
-                <th scope="col">Min VRAM</th>
-                <th scope="col">Latest</th>
-                <th scope="col">Specification</th>
+                <th scope="col" class="num">Min VRAM</th>
+                <th scope="col">Config</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td><strong>Fogrexon-RP-26B</strong></td>
-                <td><code>google/gemma-4-26B-A4B-it</code> (MoE 26B / 4B)</td>
+                <td><code>google/gemma-4-26B-A4B-it</code></td>
                 <td>GGUF LoRA + PEFT</td>
                 <td class="num">16 GB</td>
-                <td><span class="tag tag-pass">v0.1</span></td>
                 <td><a href="./models/fogrexon-rp-26b/index.html"><code>models/fogrexon-rp-26b/</code></a></td>
               </tr>
             </tbody>
@@ -173,12 +163,7 @@
     <section class="py-compact">
       <div class="wrap-prose">
         <div class="license-block">
-          <strong>License &amp; Redistribution Notice:</strong>
-          Google Gemma 系モデルから派生した Fogrexon モデルは、
-          <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
-          および
-          <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>
-          に従って再配布されます。詳細は <a href="./NOTICE">NOTICE</a> および各モデルカードを確認してください。
+          <strong>License:</strong> Gemma 派生物は <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>・<a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Prohibited Use Policy</a> に従います（<a href="./NOTICE">NOTICE</a>）。
         </div>
       </div>
     </section>
@@ -187,11 +172,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <span>Fogrexon — Open-Weight Model Distribution</span>
-      <span>
-        GitHub: <a href="https://github.com/Fogrexon/models">Fogrexon/models</a> ·
-        Hugging Face: <a href="https://huggingface.co/Fogrex">huggingface.co/Fogrex</a> ·
-        <a href="./NOTICE">NOTICE</a>
-      </span>
+      <span><a href="https://github.com/Fogrexon/models">GitHub</a> · <a href="https://huggingface.co/Fogrex">Hugging Face</a> · <a href="./NOTICE">NOTICE</a></span>
     </div>
   </footer>
 </body>

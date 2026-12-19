@@ -37,25 +37,21 @@
           </nav>
           <div class="eyebrow">Release v0.1 · 2026-12-19</div>
           <h1>Fogrexon-RP-26B (v0.1)</h1>
-          <p>
-            <code>google/gemma-4-26B-A4B-it</code> をベースに、日本語の文学的ロールプレイ（情景・所作・心情描写、設定整合性、長距離文脈一貫性）に向けて
-            1-epoch Decoupled On-Policy GRPO で調整した LoRA アダプタ（GGUF LoRA + PEFT Safetensors）。事前固定評価ゲート 15/15 PASS。
-          </p>
+          <p><code>google/gemma-4-26B-A4B-it</code> を日本語ロールプレイ向けに 1-epoch Decoupled On-Policy GRPO で調整した LoRA アダプタ（GGUF + PEFT）。</p>
           <div class="action-row">
-            <a class="btn btn-primary" href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">Hugging Face (v0.1) で取得</a>
+            <a class="btn btn-primary" href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">Hugging Face (v0.1)</a>
             <a class="inline-link" href="../../models/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
-            <a class="inline-link" href="../../data/v0.1/REPRODUCE.md">再現手順 (REPRODUCE.md)</a>
+            <a class="inline-link" href="../../data/v0.1/REPRODUCE.md">REPRODUCE.md</a>
           </div>
         </div>
 
         <aside class="facts-panel" aria-label="リリース諸元">
-          <div class="facts-title">Release Metadata</div>
+          <div class="facts-title">Metadata</div>
           <ul class="facts-list">
             <li><span class="fact-k">HF Repo</span><span class="fact-v"><a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Fogrex/fogrexon-rp-26b</a></span></li>
-            <li><span class="fact-k">Tag</span><span class="fact-v"><code>v0.1</code></span></li>
-            <li><span class="fact-k">Base Model</span><span class="fact-v"><code>google/gemma-4-26B-A4B-it</code></span></li>
-            <li><span class="fact-k">Method</span><span class="fact-v">1-Epoch GRPO (LoRA r=16, α=32)</span></li>
-            <li><span class="fact-k">Eval Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
+            <li><span class="fact-k">Base</span><span class="fact-v"><code>google/gemma-4-26B-A4B-it</code></span></li>
+            <li><span class="fact-k">Adapter</span><span class="fact-v">LoRA r=16, α=32</span></li>
+            <li><span class="fact-k">Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
             <li><span class="fact-k">License</span><span class="fact-v">Gemma Terms of Use</span></li>
           </ul>
         </aside>
@@ -65,61 +61,33 @@
     <section class="band-tinted py-feature">
       <div class="wrap-wide">
         <div class="section-head">
-          <h2>モデル性能ベンチマーク（N=1 素の重み比較のみ）</h2>
-          <span class="section-meta">評価条件: N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off · ホールドアウト ja_dialogue_001..010</span>
+          <h2>ベンチマーク（N=1）</h2>
+          <span class="section-meta">temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off</span>
         </div>
 
-        <div class="metric-strip" aria-label="N=1 主要ベンチマーク">
-          <div class="metric-cell">
-            <div class="metric-label">Single-Turn RP (eval_v1_ja10)</div>
-            <div class="metric-value">0.8823</div>
-            <div class="metric-delta">▲ +0.0283 vs Base (0.8540)</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-label">Multi-Turn Trap (eval_mt_ja10)</div>
-            <div class="metric-value">0.8691</div>
-            <div class="metric-delta">▲ +0.0300 · p50 0.9030</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-label">Long-Horizon 41–84T</div>
-            <div class="metric-value">0.7979</div>
-            <div class="metric-delta">▲ +0.0528 · 崩壊 0.0%</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-label">70-Turn E2E (0–100)</div>
-            <div class="metric-value">86.91</div>
-            <div class="metric-delta metric-delta-neg">▼ -1.92 vs Base (88.83)</div>
-          </div>
-        </div>
-
-        <figure class="figure-frame" style="margin-bottom: 24px;">
+        <figure class="figure-frame" style="margin-bottom: 20px;">
           <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
-          <figcaption>
-            Hugging Face モデルカード（<code>assets/benchmark.png</code>）とバイト一致する同一画像です。
-            なお、Best-of-N（<code>Planner+BoN N=4</code>）はモデルではなく配備側の推論構成（Deployment Recipe）であるため、メインのモデル性能比較には含めず下の別表に分離しています。
-          </figcaption>
         </figure>
 
         <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
         <div class="table-scroll" role="region" aria-label="N=1 モデル性能比較表" tabindex="0">
           <table>
-            <caption>メイン比較表（N=1 素の重みのみ · 独立2票審査 deepseek-flash / ローカル 12B RM / 70T E2E）</caption>
             <thead>
               <tr>
                 <th scope="col">Benchmark</th>
-                <th scope="col">Model (Raw Weights, N=1)</th>
+                <th scope="col">Model (N=1)</th>
                 <th scope="col" class="num">Overall</th>
-                <th scope="col" class="num">Δ vs Base</th>
-                <th scope="col" class="num">Median (p50)</th>
+                <th scope="col" class="num">Δ</th>
+                <th scope="col" class="num">p50</th>
                 <th scope="col" class="num">Worlds</th>
                 <th scope="col" class="num">Stories</th>
-                <th scope="col" class="num">Preferences</th>
+                <th scope="col" class="num">Prefs</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Single-Turn RP</strong> (<code>eval_v1_ja10</code>)</td>
-                <td>Gemma 4 26B A4B Base (N=1)</td>
+                <td>Single-Turn RP (<code>eval_v1_ja10</code>)</td>
+                <td>Base</td>
                 <td class="num">0.8540</td>
                 <td class="num">—</td>
                 <td class="num">0.8742</td>
@@ -129,7 +97,7 @@
               </tr>
               <tr>
                 <td></td>
-                <td><strong>Fogrexon-RP-26B (v0.1) (N=1)</strong></td>
+                <td><strong>v0.1</strong></td>
                 <td class="num val-best">0.8823</td>
                 <td class="num delta-up">▲ +0.0283</td>
                 <td class="num val-best">0.8778</td>
@@ -138,8 +106,8 @@
                 <td class="num val-best">0.923</td>
               </tr>
               <tr>
-                <td><strong>Multi-Turn Trap RP</strong> (<code>eval_mt_ja10</code>)</td>
-                <td>Gemma 4 26B A4B Base (N=1)</td>
+                <td>Multi-Turn Trap (<code>eval_mt_ja10</code>)</td>
+                <td>Base</td>
                 <td class="num">0.8391</td>
                 <td class="num">—</td>
                 <td class="num">0.8317</td>
@@ -149,7 +117,7 @@
               </tr>
               <tr>
                 <td></td>
-                <td><strong>Fogrexon-RP-26B (v0.1) (N=1)</strong></td>
+                <td><strong>v0.1</strong></td>
                 <td class="num val-best">0.8691</td>
                 <td class="num delta-up">▲ +0.0300</td>
                 <td class="num val-best">0.9030</td>
@@ -158,8 +126,8 @@
                 <td class="num">0.806</td>
               </tr>
               <tr>
-                <td><strong>Deep Long-Horizon</strong> (<code>long_probe10</code>, 41–84T)</td>
-                <td>Gemma 4 26B A4B Base (N=1)</td>
+                <td>Deep 41–84T (<code>long_probe10</code>)</td>
+                <td>Base</td>
                 <td class="num">0.7451</td>
                 <td class="num">—</td>
                 <td class="num">0.7437</td>
@@ -169,7 +137,7 @@
               </tr>
               <tr>
                 <td></td>
-                <td><strong>Fogrexon-RP-26B (v0.1) (N=1)</strong></td>
+                <td><strong>v0.1</strong></td>
                 <td class="num val-best">0.7979</td>
                 <td class="num delta-up">▲ +0.0528</td>
                 <td class="num val-best">0.8264</td>
@@ -178,8 +146,8 @@
                 <td class="num">—</td>
               </tr>
               <tr>
-                <td><strong>role-play-bench-jp 70T E2E</strong> (0–100)</td>
-                <td>Gemma 4 26B A4B Base (N=1)</td>
+                <td><code>role-play-bench-jp</code> 70T E2E</td>
+                <td>Base</td>
                 <td class="num val-best">88.83</td>
                 <td class="num">—</td>
                 <td class="num">—</td>
@@ -189,7 +157,7 @@
               </tr>
               <tr>
                 <td></td>
-                <td><strong>Fogrexon-RP-26B (v0.1) (N=1)</strong></td>
+                <td><strong>v0.1</strong></td>
                 <td class="num">86.91</td>
                 <td class="num delta-down">▼ -1.92</td>
                 <td class="num">—</td>
@@ -200,40 +168,38 @@
             </tbody>
           </table>
         </div>
+        <p style="margin-top: 12px; font-size: 0.8125rem; max-width: 85ch;">
+          N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>、KL <code>0.0125/0.0146 nats</code>、崩壊/逸脱 <code>0.0%</code>、Distinct-4 <code>0.9223/0.9337</code>）。Planner+BoN は配備側オプションでありモデル本体ではありません。
+        </p>
       </div>
     </section>
 
     <section class="py-feature" id="deployment-recipe">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>推論構成（Deployment Recipe — モデル性能表とは別枠）</h2>
-          <span class="section-meta">4倍生成（temp=0.8）＋ローカル蒸留 12B RM リランキング</span>
-        </div>
-
-        <div class="semantic-note" style="margin-bottom: 18px;">
-          <strong>モデル性能との区別:</strong> <code>Planner+BoN (N=4)</code> はモデル本体の重み性能ではなく、推論時に 4 候補を生成して報酬モデルで選定する<strong>配備側の推論構成（Deployment Recipe）</strong>です（BoN is an inference-time configuration, not part of the model）。他モデルとの <code>N=1</code> 性能ランキングには含めません。
+          <h2>推論構成（Deployment Recipe）</h2>
+          <span class="section-meta">4× 生成 (temp=0.8) + ローカル 12B RM</span>
         </div>
 
         <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="推論構成 Deployment Recipe 参考表" tabindex="0">
+        <div class="table-scroll" role="region" aria-label="推論構成参考表" tabindex="0">
           <table>
-            <caption>推論時スケーリング（Deployment Recipe）参考値 · Compute = 4× Gen + Local 12B RM</caption>
             <thead>
               <tr>
                 <th scope="col">Benchmark</th>
-                <th scope="col">Deployment Recipe</th>
-                <th scope="col" class="num">Overall (2-Vote)</th>
-                <th scope="col" class="num">Median (p50)</th>
+                <th scope="col">Recipe</th>
+                <th scope="col" class="num">Overall</th>
+                <th scope="col" class="num">p50</th>
                 <th scope="col" class="num">Worlds</th>
                 <th scope="col" class="num">Stories</th>
-                <th scope="col" class="num">Preferences</th>
+                <th scope="col" class="num">Prefs</th>
                 <th scope="col" class="num">Distinct-4</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Single-Turn RP</strong> (<code>eval_v1_ja10</code>)</td>
-                <td><code>Fogrexon-RP-26B (v0.1)</code> + <code>Planner+BoN (N=4)</code></td>
+                <td><code>eval_v1_ja10</code></td>
+                <td>v0.1 + Planner+BoN (N=4)</td>
                 <td class="num">0.9472</td>
                 <td class="num">0.9549</td>
                 <td class="num">0.946</td>
@@ -242,8 +208,8 @@
                 <td class="num">0.9396</td>
               </tr>
               <tr>
-                <td><strong>Multi-Turn Trap RP</strong> (<code>eval_mt_ja10</code>)</td>
-                <td><code>Fogrexon-RP-26B (v0.1)</code> + <code>Planner+BoN (N=4)</code></td>
+                <td><code>eval_mt_ja10</code></td>
+                <td>v0.1 + Planner+BoN (N=4)</td>
                 <td class="num">0.9114</td>
                 <td class="num">0.9465</td>
                 <td class="num">0.916</td>
@@ -260,14 +226,13 @@
     <section class="band-surface py-feature" style="border-top: 1px solid var(--border);">
       <div class="wrap-wide">
         <div class="section-head">
-          <h2>配布アーティファクト・SHA-256</h2>
-          <span class="section-meta">実行にはベースモデル <code>google/gemma-4-26B-A4B-it</code> が別途必要</span>
+          <h2>配布ファイル・SHA-256</h2>
+          <span class="section-meta">別途ベースモデル <code>google/gemma-4-26B-A4B-it</code> が必要</span>
         </div>
 
         <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="配布アーティファクト一覧" tabindex="0">
+        <div class="table-scroll" role="region" aria-label="配布ファイル一覧" tabindex="0">
           <table>
-            <caption>Hugging Face (Fogrex/fogrexon-rp-26b, tag v0.1) 収録モデルファイル</caption>
             <thead>
               <tr>
                 <th scope="col">File</th>
@@ -279,13 +244,13 @@
             <tbody>
               <tr>
                 <td><code>model/fogrexon-rp-26b-v0.1-lora.gguf</code></td>
-                <td>llama.cpp GGUF LoRA</td>
+                <td>GGUF LoRA</td>
                 <td class="num">22.99 MB</td>
                 <td><code>3dc41ae623ab13fef0b5cb8162f2ff7e0ea6a2a302e2b75de04ddd91b7b9fd9c</code></td>
               </tr>
               <tr>
                 <td><code>model/peft_adapter/adapter_model.safetensors</code></td>
-                <td>PEFT LoRA Safetensors</td>
+                <td>PEFT Safetensors</td>
                 <td class="num">45.99 MB</td>
                 <td><code>b72df05074a699bec1004c7ae83b194e504805ba9ea33efd052335275d3b2941</code></td>
               </tr>
@@ -297,7 +262,7 @@
               </tr>
               <tr>
                 <td><code>model/gemma4_chat_template.jinja</code></td>
-                <td>Chat Template (Jinja)</td>
+                <td>Chat Template</td>
                 <td class="num">19 KB</td>
                 <td><code>83f45ed885b41b6d379d78eaa36d28983ff994381f6fbd71c19c022f3329185f</code></td>
               </tr>
@@ -310,32 +275,30 @@
     <section class="py-feature">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>設定ファイル・評価生データ（100% 同梱）</h2>
-          <span class="section-meta">ディレクトリ: <code>data/v0.1/</code></span>
+          <h2>設定・評価生データ</h2>
+          <span class="section-meta"><code>data/v0.1/</code></span>
         </div>
 
         <div class="split-2">
           <div>
-            <h3 style="margin-bottom: 10px;">設定・再現ドキュメント</h3>
+            <h3 style="margin-bottom: 10px;">設定・再現</h3>
             <ul class="file-list">
-              <li><a href="../../data/v0.1/training_config.yaml"><code>training_config.yaml</code></a><span>学習・RL 設定</span></li>
-              <li><a href="../../data/v0.1/benchmark_config.yaml"><code>benchmark_config.yaml</code></a><span>評価設定・ゲート定義</span></li>
-              <li><a href="../../data/v0.1/benchmark_summary.json"><code>benchmark_summary.json</code></a><span>集計サマリ JSON</span></li>
-              <li><a href="../../data/v0.1/benchmark_table.json"><code>benchmark_table.json</code></a><span>画像生成スペック</span></li>
-              <li><a href="../../data/v0.1/BENCHMARK_TABLES.md"><code>BENCHMARK_TABLES.md</code></a><span>詳細ベンチマーク表</span></li>
-              <li><a href="../../data/v0.1/REPRODUCE.md"><code>REPRODUCE.md</code></a><span>再現・推論手順</span></li>
+              <li><a href="../../data/v0.1/training_config.yaml"><code>training_config.yaml</code></a><span>学習・RL</span></li>
+              <li><a href="../../data/v0.1/benchmark_config.yaml"><code>benchmark_config.yaml</code></a><span>評価設定</span></li>
+              <li><a href="../../data/v0.1/benchmark_summary.json"><code>benchmark_summary.json</code></a><span>集計 JSON</span></li>
+              <li><a href="../../data/v0.1/BENCHMARK_TABLES.md"><code>BENCHMARK_TABLES.md</code></a><span>詳細表</span></li>
+              <li><a href="../../data/v0.1/REPRODUCE.md"><code>REPRODUCE.md</code></a><span>再現手順</span></li>
             </ul>
           </div>
 
           <div>
-            <h3 style="margin-bottom: 10px;">評価生データ（13 本）</h3>
+            <h3 style="margin-bottom: 10px;">生データ（13 本）</h3>
             <ul class="file-list">
-              <li><span>単ターン RP</span><span><a href="../../data/v0.1/raw/eval_v1_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_v1_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_v1_v01_bon4.jsonl">bon4</a></span></li>
-              <li><span>多ターン罠対話</span><span><a href="../../data/v0.1/raw/eval_mt_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_mt_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_mt_v01_bon4.jsonl">bon4</a></span></li>
-              <li><span>深部 41–84 ターン</span><span><a href="../../data/v0.1/raw/long_probe10_base.jsonl">base</a> · <a href="../../data/v0.1/raw/long_probe10_v01.jsonl">v0.1</a></span></li>
-              <li><span>自律 70 ターン E2E</span><span><a href="../../data/v0.1/raw/e2e_70t_v01_dialogues.jsonl">dialogues</a> · <a href="../../data/v0.1/raw/e2e_70t_v01_eval.jsonl">eval</a></span></li>
-              <li><span>独立 2 票審査ログ</span><a href="../../data/v0.1/raw/independent_judge_2vote_crosscheck.json"><code>crosscheck.json</code></a></li>
-              <li><span>ローカル RM / 学習ログ</span><span><a href="../../data/v0.1/raw/local_rm_metrics.json">rm_metrics</a> · <a href="../../data/v0.1/raw/train_summary.json">train_summary</a></span></li>
+              <li><span>eval_v1</span><span><a href="../../data/v0.1/raw/eval_v1_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_v1_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_v1_v01_bon4.jsonl">bon4</a></span></li>
+              <li><span>eval_mt</span><span><a href="../../data/v0.1/raw/eval_mt_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_mt_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_mt_v01_bon4.jsonl">bon4</a></span></li>
+              <li><span>long_probe10</span><span><a href="../../data/v0.1/raw/long_probe10_base.jsonl">base</a> · <a href="../../data/v0.1/raw/long_probe10_v01.jsonl">v0.1</a></span></li>
+              <li><span>e2e_70t</span><span><a href="../../data/v0.1/raw/e2e_70t_v01_dialogues.jsonl">dialogues</a> · <a href="../../data/v0.1/raw/e2e_70t_v01_eval.jsonl">eval</a></span></li>
+              <li><span>Logs</span><span><a href="../../data/v0.1/raw/independent_judge_2vote_crosscheck.json">judge</a> · <a href="../../data/v0.1/raw/local_rm_metrics.json">rm</a> · <a href="../../data/v0.1/raw/train_summary.json">train</a></span></li>
             </ul>
           </div>
         </div>
@@ -344,21 +307,11 @@
 
     <section class="py-compact">
       <div class="wrap-prose">
-        <h2 style="margin-bottom: 12px;">学習・RL 要約</h2>
-        <p style="margin-bottom: 24px;">
-          単一 16 GB GPU（RTX 5060 Ti、ピーク VRAM 10.30 GiB）上で、有料外部 API トークン 0 の閉ループ学習を実施。
-          ホールドアウト（<code>ja_dialogue_001..010</code>）を分離した学習シード（<code>011..030</code>）から
-          100ターン×3セッションの自己対戦＋20ターンごとの Script Doctor 書き直し（53件適用）を行い、
-          ローカル蒸留 12B 報酬モデルと3段因果選好フィルタリングを通過した 50:50（単ターン14＋多ターン14 = 28ステップ）で
-          1-epoch GRPO（<code>lr=1.5e-5</code>, <code>kl_beta=0.06</code>, <code>eps_clip=0.2</code>, 学習時間 1,331.6秒）を適用しています。
-        </p>
-
         <div class="license-block">
-          <strong>License &amp; Redistribution Notice:</strong>
-          This model is a modified derivative of <code>google/gemma-4-26B-A4B-it</code> created by Fogrexon and is provided under and subject to the
+          <strong>License:</strong> Derived from <code>google/gemma-4-26B-A4B-it</code> by Fogrexon under the
           <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
-          and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>.
-          See <a href="../../NOTICE">NOTICE</a> for full attribution and redistribution requirements.
+          and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Prohibited Use Policy</a>
+          (<a href="../../NOTICE">NOTICE</a>).
         </div>
       </div>
     </section>
