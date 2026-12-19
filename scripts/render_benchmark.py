@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
-"""Render a 4-column benchmark table PNG matching refs/gemini-bench-reference.png geometry in Fogrexon green.
+"""Render a benchmark table PNG matching refs/gemini-bench-reference.png in Fogrexon green.
 
-Geometry & color spec (#W1017):
+Confirmed specification (#W1017 / #W1018 / #W1019):
 - Logical width: 1200 px, rendered at 2x (2400 px wide); horizontal margins 16 px (table x=16..1184).
 - Row pitch: 49.3 px @1200 (~98.6 px @2400) uniformly across all data rows.
 - Numeric typography: Noto Sans 21 px -> ~15.0 px digit cap-height @1200 (~30 px @2400).
-- Hero column: continuous unbroken green band (#84dcc5, CIE L*=81.90 matching reference #9ED1FF L*=81.89)
-  across all benchmark rows, 100% bold (700) regardless of win/loss, thin 1.5px #2b8a72 frame.
-- Baseline column: white default, #e2e6eb fill (regular 400 weight, NOT bold) when baseline wins a row.
-- Horizontal rules only (no vertical gridlines):
-  header bottom 1px #8c9196, intra-category 1px #c2c6ca, category divider 1.5px #80868b, bottom 1.5px #252525.
+- Cell highlighting (strictly at most 1 colored cell per row):
+  * Hero is sole best in row -> hero cell filled #8adbc8 (CIE L*=81.96 == ref #9ED1FF L*=81.89); others #ffffff.
+  * An opponent is sole best in row -> hero cell stays #ffffff; only that winning opponent cell filled #e2e6eb.
+  * Tie or non-numeric placeholder (Evaluation in progress / Pending) -> all cells stay #ffffff.
+- Typography weight:
+  * Numeric hero cells: bold (700) on ALL numeric rows (win, loss, and tie).
+  * Non-numeric placeholder cells (Evaluation in progress / Pending): regular (400).
+  * Opponent cells: regular (400) on ALL rows (including #e2e6eb cells — never bold).
+- Horizontal rules only (zero vertical gridlines, zero white gaps at category boundaries):
+  * Inside green hero cells: 1px solid #3c7366 (intra-category), 1.5px solid #2e5d52 (category divider).
+  * Outside / white cells: 1px solid #8c9196 (header bottom), 1px solid #c2c6ca (intra-category),
+    1.5px solid #80868b (category divider), 1.5px solid #252525 (table bottom).
+  * Hero outer frame: thin 1.5px solid #2b8a72.
 """
 
 from __future__ import annotations
@@ -63,13 +71,46 @@ def format_score(value: Any, unit: str, decimals: int | None = None) -> str:
     return html.escape(str(value))
 
 
+def determine_row_winner(
+    columns: list[dict[str, Any]],
+    scores: dict[str, Any],
+    compare: bool,
+    higher_is_better: bool,
+    tol: float,
+) -> str | None:
+    """Return the sole winning column id in a row, or None on ties / non-comparable rows."""
+    if not compare:
+        return None
+    numeric_pairs: list[tuple[str, float]] = []
+    for col in columns:
+        cid = col["id"]
+        val = scores.get(cid)
+        if isinstance(val, (int, float)):
+            numeric_pairs.append((cid, float(val)))
+    if len(numeric_pairs) < 2:
+        return None
+    vals = [v for _, v in numeric_pairs]
+    best = max(vals) if higher_is_better else min(vals)
+    winners = [cid for cid, v in numeric_pairs if abs(v - best) <= tol]
+    if len(winners) == 1:
+        return winners[0]
+    return None
+
+
 def build_html(spec: dict[str, Any], width: int) -> str:
     columns: list[dict[str, Any]] = spec.get("columns", [])
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
 
-    hero_id = next((c["id"] for c in columns if c.get("highlight")), None)
-    base_id = next((c["id"] for c in columns if c.get("is_baseline")), None)
+    n_models = max(1, len(columns))
+    if n_models == 2:
+        cat_w, bench_w, model_w = 15.0, 45.0, 20.0
+    elif n_models == 3:
+        cat_w, bench_w, model_w = 13.0, 33.0, 18.0
+    else:
+        model_w = round(54.0 / n_models, 2)
+        cat_w = 13.0
+        bench_w = round(100.0 - cat_w - model_w * n_models, 2)
 
     header_cells = [
         "<th class='col-cat'></th>",
@@ -122,15 +163,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             tol = float(row.get("tolerance", 1e-9))
             scores: dict[str, Any] = row.get("scores", {})
 
-            hero_val = scores.get(hero_id) if hero_id else None
-            base_val = scores.get(base_id) if base_id else None
-
-            base_wins = False
-            if compare and isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
-                diff = float(hero_val) - float(base_val)
-                if abs(diff) > tol:
-                    hero_better = diff > 0 if higher_is_better else diff < 0
-                    base_wins = not hero_better
+            winner_id = determine_row_winner(columns, scores, compare, higher_is_better, tol)
 
             sub_html = f"<span class='metric-sub'>{submetric}</span>" if submetric else ""
             bench_cls = "cell-bench"
@@ -163,10 +196,17 @@ def build_html(spec: dict[str, Any], width: int) -> str:
 
                 if is_hl:
                     cell_cls.append("cell-hero")
-                    cell_cls.append("hero-band")
+                    if cid == winner_id:
+                        cell_cls.append("hero-win")
+                    else:
+                        cell_cls.append("hero-plain")
+                    if is_numeric:
+                        cell_cls.append("hero-bold")
+                    else:
+                        cell_cls.append("hero-regular")
                 else:
                     cell_cls.append("cell-base")
-                    if base_wins:
+                    if cid == winner_id:
                         cell_cls.append("base-win")
 
                 if is_first_in_sec and s_idx > 0:
@@ -222,11 +262,11 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-weight: 700;
   }}
   th.col-cat {{
-    width: 15%;
+    width: {cat_w}%;
     text-align: left;
   }}
   th.col-bench {{
-    width: 45%;
+    width: {bench_w}%;
     text-align: left;
     font-size: 16px;
     font-weight: 700;
@@ -234,14 +274,14 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     padding-left: 12px;
   }}
   th.col-model {{
-    width: 20%;
+    width: {model_w}%;
     text-align: center;
   }}
   th.col-hero-head {{
     border-top: 1.5px solid #2b8a72;
     border-left: 1.5px solid #2b8a72;
     border-right: 1.5px solid #2b8a72;
-    border-bottom: 1px solid #68a897;
+    border-bottom: 1px solid #3c7366;
     background: #ffffff;
     color: #111827;
   }}
@@ -318,7 +358,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     flex-shrink: 0;
   }}
 
-  /* Col 3 & 4: Center-aligned model value cells (21px -> ~15px digit cap-height @1200) */
+  /* Model value cells (21px -> ~15px digit cap-height @1200) */
   td.cell-val {{
     height: 49.3px;
     padding: 0 10px;
@@ -334,19 +374,28 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-size: 15.5px;
   }}
 
-  /* Hero column: continuous unbroken #8adbc8 green band (L*=81.96, C*=29.07 matching ref #9ED1FF L*=81.89, C*=28.27), 100% bold */
+  /* Hero column: #8adbc8 only when hero is sole best in row; #ffffff on loss/tie/placeholder */
   td.cell-hero {{
     border-left: 1.5px solid #2b8a72;
     border-right: 1.5px solid #2b8a72;
-  }}
-  td.hero-band {{
-    background: #8adbc8;
     color: #111827;
+  }}
+  td.hero-win {{
+    background: #8adbc8;
+    border-bottom: 1px solid #3c7366;
+  }}
+  td.hero-plain {{
+    background: #ffffff;
+    border-bottom: 1px solid #c2c6ca;
+  }}
+  td.hero-bold {{
     font-weight: 700;
-    border-bottom: 1px solid #68a897;
+  }}
+  td.hero-regular {{
+    font-weight: 400;
   }}
 
-  /* Baseline column: white default, #e2e6eb fill (NOT bold) when baseline wins */
+  /* Opponent columns: white default, #e2e6eb (NOT bold) only when sole best in row */
   td.cell-base {{
     background: #ffffff;
     color: #111827;
@@ -359,15 +408,15 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-bottom: 1px solid #b4b9bf;
   }}
 
-  /* Category divider horizontal line (full width, clean single 1.5px rule) */
+  /* Category divider horizontal line (full width, ZERO white gaps) */
   td.cat-end-cell {{
     border-bottom: none !important;
   }}
   td.cat-top-border {{
     border-top: 1.5px solid #80868b !important;
   }}
-  td.cell-hero.cat-top-border {{
-    border-top: 1.5px solid #4e8a7a !important;
+  td.hero-win.cat-top-border {{
+    border-top: 1.5px solid #2e5d52 !important;
   }}
 
   /* Bottom table rule */
@@ -454,7 +503,6 @@ def render(
             keep_html.parent.mkdir(parents=True, exist_ok=True)
             keep_html.write_text(html_doc, encoding="utf-8")
 
-        # Generous logical height so even 40+ rows at 49.3px never clip
         window_height = max(1200, int(n_rows * 55 + 320))
         cmd = [
             chromium,
