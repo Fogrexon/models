@@ -1,4 +1,4 @@
-# Fogrexon-RP-26B (v0.1) — Benchmark Tables
+# Fogrexon-RP-26B-JA (v0.1) — Benchmark Tables
 
 Held-out evaluation (`ja_dialogue_001..010`, 0% overlap with train seeds `011..030`).
 
@@ -7,9 +7,9 @@ Held-out evaluation (`ja_dialogue_001..010`, 0% overlap with train seeds `011..0
 | Benchmark | Model (`N=1`) | Overall | Δ vs Base | Worlds | Stories | Preferences | p50 |
 |---|---|---:|---:|---:|---:|---:|---:|
 | **Single-Turn RP** (`eval_v1_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base | 0.8540 | — | 0.898 | 0.912 | 0.835 | 0.8742 |
-| | **Fogrexon-RP-26B (v0.1)** | **0.8823** | **+0.0283** | **0.917** | 0.900 | **0.923** | **0.8778** |
+| | **Fogrexon-RP-26B-JA (v0.1)** | **0.8823** | **+0.0283** | **0.917** | 0.900 | **0.923** | **0.8778** |
 | **Multi-Turn Trap** (`eval_mt_ja10`, 2-Vote Judge) | Gemma 4 26B A4B Base | 0.8391 | — | 0.846 | 0.834 | 0.862 | 0.8317 |
-| | **Fogrexon-RP-26B (v0.1)** | **0.8691** | **+0.0300** | **0.906** | **0.858** | 0.806 | **0.9030** |
+| | **Fogrexon-RP-26B-JA (v0.1)** | **0.8691** | **+0.0300** | **0.906** | **0.858** | 0.806 | **0.9030** |
 
 *N=1 raw weights (`temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off`); Planner+BoN is a deployment option, not part of the model.*
 

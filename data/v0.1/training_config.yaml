@@ -1,14 +1,14 @@
-# Fogrexon-RP-26B (v0.1) — Training & Online GRPO Configuration
+# Fogrexon-RP-26B-JA (v0.1) — Training & Online GRPO Configuration
 release:
   brand: "Fogrexon"
-  model_family: "fogrexon-rp-26b"
-  hf_repo_id: "Fogrex/fogrexon-rp-26b"
-  name: "Fogrexon-RP-26B (v0.1)"
+  model_family: "fogrexon-rp-26b-ja"
+  hf_repo_id: "Fogrex/fogrexon-rp-26b-ja"
+  name: "Fogrexon-RP-26B-JA (v0.1)"
   version: "0.1"
   release_date: "2026-12-19"
   license: "Gemma Terms of Use"
   distribution_format:
-    - "GGUF LoRA adapter (model/fogrexon-rp-26b-v0.1-lora.gguf, 22.99 MB)"
+    - "GGUF LoRA adapter (model/fogrexon-rp-26b-ja-v0.1-lora.gguf, 22.99 MB)"
     - "PEFT Safetensors LoRA adapter (model/peft_adapter/, 45.99 MB)"
     - "Chat template (model/gemma4_chat_template.jinja)"
 

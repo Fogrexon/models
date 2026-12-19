@@ -1,4 +1,4 @@
-# Fogrexon-RP-26B (v0.1) — Benchmark & Evaluation Configuration
+# Fogrexon-RP-26B-JA (v0.1) — Benchmark & Evaluation Configuration
 framework:
   reference_benchmark: "Fogrexon/role-play-bench-jp (Japanese adaptation of MiniMaxAI/role-play-bench)"
   evaluation_paradigm: "Negative Evaluation (deduction-based inconsistency detection)"

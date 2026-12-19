@@ -1,8 +1,8 @@
 {
   "brand": "Fogrexon",
-  "model_family": "fogrexon-rp-26b",
-  "hf_repo_id": "Fogrex/fogrexon-rp-26b",
-  "model_name": "Fogrexon-RP-26B (v0.1)",
+  "model_family": "fogrexon-rp-26b-ja",
+  "hf_repo_id": "Fogrex/fogrexon-rp-26b-ja",
+  "model_name": "Fogrexon-RP-26B-JA (v0.1)",
   "base_model": "google/gemma-4-26B-A4B-it",
   "release_date": "2026-12-19",
   "license": "Gemma Terms of Use",

@@ -1,10 +1,10 @@
-# Reproduction & Usage Guide — Fogrexon-RP-26B (v0.1) (`Fogrex/fogrexon-rp-26b`)
+# Reproduction & Usage Guide — Fogrexon-RP-26B-JA (v0.1) (`Fogrex/fogrexon-rp-26b-ja`)
 
 ## 1. Quickstart Inference (`llama.cpp` GGUF LoRA — Recommended)
 
 ### Prerequisites
 - Base GGUF: `google/gemma-4-26B-A4B-it` QAT Q4_0 (`gemma4-26b-a4b-it-qat-q4_0.gguf`, `14.44 GB`)
-- Adapter: `model/fogrexon-rp-26b-v0.1-lora.gguf` (`22.99 MB`)
+- Adapter: `model/fogrexon-rp-26b-ja-v0.1-lora.gguf` (`22.99 MB`)
 - Chat template: `model/gemma4_chat_template.jinja`
 - Hardware: Single 16 GB VRAM GPU (e.g., RTX 5060 Ti 16 GB; full offload `-ngl 99`)
 
@@ -12,7 +12,7 @@
 ```bash
 llama-server \
   -m /path/to/gemma4-26b-a4b-it-qat-q4_0.gguf \
-  --lora ./model/fogrexon-rp-26b-v0.1-lora.gguf \
+  --lora ./model/fogrexon-rp-26b-ja-v0.1-lora.gguf \
   --chat-template-file ./model/gemma4_chat_template.jinja \
   --jinja --reasoning off \
   -ngl 99 -c 8192 -np 1 -ctk q8_0 -ctv q8_0 \

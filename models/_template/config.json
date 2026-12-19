@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0",
   "brand": "Fogrexon",
-  "model_id": "Fogrex/fogrexon-rp-26b",
-  "model_slug": "fogrexon-rp-26b",
+  "model_id": "Fogrex/fogrexon-rp-26b-ja",
+  "model_slug": "fogrexon-rp-26b-ja",
   "version": "v0.1",
   "base_model": "google/gemma-4-26b-a4b-it",
   "architecture": {

@@ -20,7 +20,7 @@ Official release portal, benchmark records, and model configuration archive for 
 ├── models/
 │   ├── index.html              # Model configuration catalog
 │   ├── _template/              # Model config page & JSON template
-│   └── <model>/                # Per-model specification & config (e.g. fogrexon-rp-26b/)
+│   └── <model>/                # Per-model specification & config (e.g. fogrexon-rp-26b-ja/)
 ├── data/
 │   ├── README.md               # Benchmark schema & reproducibility guide
 │   ├── samples/                # Sample benchmark spec for pipeline verification

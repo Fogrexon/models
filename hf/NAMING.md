@@ -24,20 +24,20 @@ Fogrex/fogrexon-<domain>-<size>-gguf
 ### Examples for Initial Release (`v0.1`)
 
 - Primary model repository:
-  - `Fogrex/fogrexon-rp-26b` (unified repo with GGUF / weights, model card, benchmark PNG, and `eval/` raw data; release versions tracked by Git tags `v0.1`, `v0.2`, … and versioned filenames)
+  - `Fogrex/fogrexon-rp-26b-ja` (unified repo with GGUF / weights, model card, benchmark PNG, and `eval/` raw data; release versions tracked by Git tags `v0.1`, `v0.2`, … and versioned filenames)
 - Optional GGUF-only repository (if separated from full weights):
-  - `Fogrex/fogrexon-rp-26b-gguf`
+  - `Fogrex/fogrexon-rp-26b-ja-gguf`
 
 > **Policy**: Never include internal project codenames or experiment identifiers in repository names, filenames, tags, or commit messages.
 
 ## 2. File Layout Inside Each HF Repository
 
 ```text
-Fogrex/fogrexon-rp-26b/
+Fogrex/fogrexon-rp-26b-ja/
 ├── README.md                                  # Bilingual (EN/JA) model card with YAML metadata
 ├── NOTICE                                     # Gemma Terms of Use & modification notice
 ├── SHA256SUMS.txt                             # Checksums for all distributed weights & eval data
-├── fogrexon-rp-26b-v0.1-<QUANT>.gguf          # Quantized GGUF file(s), lowercase hyphenated
+├── fogrexon-rp-26b-ja-v0.1-<QUANT>.gguf          # Quantized GGUF file(s), lowercase hyphenated
 ├── assets/
 │   └── benchmark.png                          # Identical PNG used on Fogrexon release page
 └── eval/
@@ -54,8 +54,8 @@ fogrexon-<domain>-<size>-<version>-<QUANT>.gguf
 ```
 
 Examples:
-- `fogrexon-rp-26b-v0.1-Q4_K_M.gguf`
-- `fogrexon-rp-26b-v0.1-Q8_0.gguf`
+- `fogrexon-rp-26b-ja-v0.1-Q4_K_M.gguf`
+- `fogrexon-rp-26b-ja-v0.1-Q8_0.gguf`
 
 ## 4. Brand & License Checklist Before Upload
 

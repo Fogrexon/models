@@ -37,8 +37,8 @@
           <p>評価生データ・学習設定・再現手順を同梱するオープンウェイトモデル配布ページです。</p>
           <div class="action-row">
             <a class="btn btn-primary" href="./releases/v0.1/index.html">v0.1 リリース</a>
-            <a class="inline-link" href="./models/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
-            <a class="inline-link" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
+            <a class="inline-link" href="./models/fogrexon-rp-26b-ja/index.html">モデルコンフィグ</a>
+            <a class="inline-link" href="https://huggingface.co/Fogrex/fogrexon-rp-26b-ja" target="_blank" rel="noopener">Hugging Face</a>
           </div>
         </div>
 
@@ -46,7 +46,7 @@
           <div class="facts-title">Latest Release</div>
           <ul class="facts-list">
             <li><span class="fact-k">Version</span><span class="fact-v">v0.1 (2026-12-19)</span></li>
-            <li><span class="fact-k">Model</span><span class="fact-v">Fogrexon-RP-26B</span></li>
+            <li><span class="fact-k">Model</span><span class="fact-v">Fogrexon-RP-26B-JA</span></li>
             <li><span class="fact-k">Base</span><span class="fact-v">google/gemma-4-26B-A4B-it</span></li>
             <li><span class="fact-k">Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
             <li><span class="fact-k">License</span><span class="fact-v">Gemma Terms of Use</span></li>
@@ -69,7 +69,7 @@
               <div class="timeline-version">v0.1</div>
             </div>
             <div class="timeline-body">
-              <h3><a href="./releases/v0.1/index.html">Fogrexon-RP-26B (v0.1)</a></h3>
+              <h3><a href="./releases/v0.1/index.html">Fogrexon-RP-26B-JA (v0.1)</a></h3>
               <p>日本語ロールプレイ向け LoRA アダプタ（GGUF 22.99 MB / PEFT 45.99 MB）。1-epoch GRPO。</p>
               <div class="timeline-metrics">
                 <span>単ターン: <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
@@ -80,8 +80,8 @@
             </div>
             <div class="timeline-links">
               <a href="./releases/v0.1/index.html">Release</a>
-              <a href="./models/fogrexon-rp-26b/index.html">Config</a>
-              <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b/tree/v0.1" target="_blank" rel="noopener">HF v0.1</a>
+              <a href="./models/fogrexon-rp-26b-ja/index.html">Config</a>
+              <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b-ja/tree/v0.1" target="_blank" rel="noopener">HF v0.1</a>
             </div>
           </li>
         </ol>
@@ -119,7 +119,7 @@
         </div>
 
         <figure class="figure-frame">
-          <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
+          <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-JA (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
           <figcaption>
             N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>）。Planner+BoN は配備側オプションでありモデル本体ではありません（<a href="./releases/v0.1/index.html#deployment-recipe">別表</a>）。
           </figcaption>
@@ -148,11 +148,11 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Fogrexon-RP-26B</strong></td>
+                <td><strong>Fogrexon-RP-26B-JA</strong></td>
                 <td><code>google/gemma-4-26B-A4B-it</code></td>
                 <td>GGUF LoRA + PEFT</td>
                 <td class="num">16 GB</td>
-                <td><a href="./models/fogrexon-rp-26b/index.html"><code>models/fogrexon-rp-26b/</code></a></td>
+                <td><a href="./models/fogrexon-rp-26b-ja/index.html"><code>models/fogrexon-rp-26b-ja/</code></a></td>
               </tr>
             </tbody>
           </table>

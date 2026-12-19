@@ -13,12 +13,13 @@ tags:
   - gemma4
   - roleplay
   - japanese
+  - ja
   - grpo
   - reinforcement-learning
   - lora
   - gguf
 model-index:
-  - name: Fogrexon-RP-26B (v0.1)
+  - name: Fogrexon-RP-26B-JA (v0.1)
     results:
       - task:
           type: text-generation
@@ -41,18 +42,18 @@ model-index:
             value: 86.91
 ---
 
-# Fogrexon-RP-26B (v0.1)
+# Fogrexon-RP-26B-JA (v0.1)
 
-**[日本語](#日本語) | [English](#english)** · [Release](https://fogrexon.github.io/models/releases/v0.1/) · [Config](https://fogrexon.github.io/models/models/fogrexon-rp-26b/)
+**[日本語](#日本語) | [English](#english)** · [Release](https://fogrexon.github.io/models/releases/v0.1/) · [Config](https://fogrexon.github.io/models/models/fogrexon-rp-26b-ja/)
 
-![Fogrexon-RP-26B (v0.1) N=1 Benchmark](./assets/benchmark.png)
+![Fogrexon-RP-26B-JA (v0.1) N=1 Benchmark](./assets/benchmark.png)
 
 ---
 
 ## 日本語
 
 ### 概要
-`google/gemma-4-26B-A4B-it` を日本語ロールプレイ向けに 1-epoch GRPO で調整した LoRA アダプタ（ゲート 15/15 PASS）。
+**日本語ロールプレイ特化（Japanese-only role-play）**の LoRA アダプタ。`google/gemma-4-26B-A4B-it` を 1-epoch GRPO で調整（ゲート 15/15 PASS）。
 
 ### モデル詳細
 - **ベース / 手法**: `google/gemma-4-26B-A4B-it`（26B/4B MoE）、LoRA (`r=16, α=32`, `q/k/v/o`)
@@ -63,7 +64,7 @@ model-index:
 
 ```bash
 llama-server -m gemma4-26b-a4b-it-qat-q4_0.gguf \
-  --lora ./model/fogrexon-rp-26b-v0.1-lora.gguf \
+  --lora ./model/fogrexon-rp-26b-ja-v0.1-lora.gguf \
   --chat-template-file ./model/gemma4_chat_template.jinja \
   --jinja --reasoning off -ngl 99 -c 8192 -ctk q8_0 -ctv q8_0
 ```
@@ -72,7 +73,7 @@ llama-server -m gemma4-26b-a4b-it-qat-q4_0.gguf \
 from peft import PeftModel
 from transformers import AutoModelForCausalLM
 base = AutoModelForCausalLM.from_pretrained("google/gemma-4-26B-A4B-it", torch_dtype="auto", device_map="auto")
-model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b", subfolder="model/peft_adapter")
+model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="model/peft_adapter")
 ```
 
 ### 評価
@@ -110,7 +111,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b", subfolder="mod
 ## English
 
 ### Overview
-A Japanese role-play LoRA adapter trained on `google/gemma-4-26B-A4B-it` via 1-epoch GRPO (15/15 gates PASS).
+**Japanese-only role-play model** (LoRA adapter) trained on `google/gemma-4-26B-A4B-it` via 1-epoch GRPO (15/15 gates PASS).
 
 ### Model Details
 - **Base / Method**: `google/gemma-4-26B-A4B-it` (26B/4B MoE), LoRA (`r=16, α=32`, `q/k/v/o`)

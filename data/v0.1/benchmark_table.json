@@ -1,12 +1,12 @@
 {
   "badge": "FOGREXON v0.1 · N=1 MODEL WEIGHT BENCHMARKS",
-  "title": "Fogrexon-RP-26B (v0.1) — Model Performance (N=1 Only)",
+  "title": "Fogrexon-RP-26B-JA (v0.1) — Model Performance (N=1 Only)",
   "subtitle": "Same-condition raw weight comparison (N=1, temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512) · Base: google/gemma-4-26B-A4B-it (QAT Q4_0)",
   "show_delta_vs_baseline": true,
   "columns": [
     {
       "id": "v01_n1",
-      "label": "Fogrexon-RP-26B (v0.1)",
+      "label": "Fogrexon-RP-26B-JA (v0.1)",
       "sublabel": "LoRA r=16, α=32 (N=1)",
       "highlight": true
     },
@@ -173,7 +173,7 @@
   },
   "footnotes": [
     "Main table compares N=1 raw model outputs under identical decoding parameters on strictly held-out scenarios (ja_dialogue_001..010; 0% overlap with training seeds 011..030).",
-    "Bold marks the best numeric score in each row. Directional deltas (▲/▼) compare Fogrexon-RP-26B (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
+    "Bold marks the best numeric score in each row. Directional deltas (▲/▼) compare Fogrexon-RP-26B-JA (v0.1) (N=1) against Gemma 4 26B A4B IT Base (N=1). Raw JSONL outputs are bundled in data/v0.1/."
   ],
   "footer_left": "Fogrexon Benchmarks · v0.1 N=1 Model Comparison (2026-12-19)",
   "footer_right": "fogrexon.github.io/models/releases/v0.1/"

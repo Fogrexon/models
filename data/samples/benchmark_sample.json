@@ -6,7 +6,7 @@
   "columns": [
     {
       "id": "fogrexon_sample",
-      "label": "fogrexon-rp-26b",
+      "label": "fogrexon-rp-26b-ja",
       "sublabel": "Template (Q4_K_M)",
       "highlight": true
     },
