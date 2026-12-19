@@ -72,29 +72,25 @@ def format_score(value: Any, unit: str, decimals: int | None = None) -> str:
 
 
 def determine_row_winner(
-    columns: list[dict[str, Any]],
+    hero_id: str | None,
+    base_id: str | None,
     scores: dict[str, Any],
     compare: bool,
     higher_is_better: bool,
     tol: float,
 ) -> str | None:
-    """Return the sole winning column id in a row, or None on ties / non-comparable rows."""
-    if not compare:
+    """Compare hero vs base (2 model columns). Return winner id, or None on ties / non-numeric rows."""
+    if not compare or not hero_id or not base_id:
         return None
-    numeric_pairs: list[tuple[str, float]] = []
-    for col in columns:
-        cid = col["id"]
-        val = scores.get(cid)
-        if isinstance(val, (int, float)):
-            numeric_pairs.append((cid, float(val)))
-    if len(numeric_pairs) < 2:
+    hv = scores.get(hero_id)
+    bv = scores.get(base_id)
+    if not isinstance(hv, (int, float)) or not isinstance(bv, (int, float)):
         return None
-    vals = [v for _, v in numeric_pairs]
-    best = max(vals) if higher_is_better else min(vals)
-    winners = [cid for cid, v in numeric_pairs if abs(v - best) <= tol]
-    if len(winners) == 1:
-        return winners[0]
-    return None
+    diff = float(hv) - float(bv)
+    if abs(diff) <= tol:
+        return None
+    hero_wins = diff > 0 if higher_is_better else diff < 0
+    return hero_id if hero_wins else base_id
 
 
 def build_html(spec: dict[str, Any], width: int) -> str:
@@ -102,15 +98,13 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
 
-    n_models = max(1, len(columns))
-    if n_models == 2:
-        cat_w, bench_w, model_w = 15.0, 45.0, 20.0
-    elif n_models == 3:
-        cat_w, bench_w, model_w = 13.0, 33.0, 18.0
-    else:
-        model_w = round(54.0 / n_models, 2)
-        cat_w = 13.0
-        bench_w = round(100.0 - cat_w - model_w * n_models, 2)
+    if len(columns) != 2:
+        raise ValueError(f"Expected exactly 2 model columns (hero + base), got {len(columns)}")
+
+    hero_id = next((c["id"] for c in columns if c.get("highlight")), columns[0]["id"])
+    base_id = next((c["id"] for c in columns if c["id"] != hero_id), columns[1]["id"])
+
+    cat_w, bench_w, model_w = 15.0, 45.0, 20.0
 
     header_cells = [
         "<th class='col-cat'></th>",
@@ -163,7 +157,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             tol = float(row.get("tolerance", 1e-9))
             scores: dict[str, Any] = row.get("scores", {})
 
-            winner_id = determine_row_winner(columns, scores, compare, higher_is_better, tol)
+            winner_id = determine_row_winner(hero_id, base_id, scores, compare, higher_is_better, tol)
 
             sub_html = f"<span class='metric-sub'>{submetric}</span>" if submetric else ""
             bench_cls = "cell-bench"
