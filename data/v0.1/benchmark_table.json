@@ -13,7 +13,7 @@
   ],
   "sections": [
     {
-      "category": "Single-Turn\n(eval_v1_ja10)",
+      "category": "Supplementary (ours)\nSingle-Turn\n(eval_v1_ja10)",
       "rows": [
         {
           "metric": "Overall (Hybrid)",
@@ -89,7 +89,7 @@
       ]
     },
     {
-      "category": "Multi-Turn\n(eval_mt_ja10)",
+      "category": "Supplementary (ours)\nMulti-Turn Trap\n(eval_mt_ja10)",
       "rows": [
         {
           "metric": "Overall (Hybrid)",
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "category": "Long-Horizon\n(long_probe10,\nTurns 41–84)",
+      "category": "Upstream-protocol\nLong-Horizon subset\n(long_probe10,\nTurns 41–84)",
       "rows": [
         {
           "metric": "Overall",
@@ -224,7 +224,7 @@
       ]
     },
     {
-      "category": "70T E2E\n(role-play-bench-jp,\n0–100 scale)",
+      "category": "JP Port (ours)\n70T E2E\n(role-play-bench-jp,\n0–100 scale)",
       "rows": [
         {
           "metric": "Overall",
@@ -284,7 +284,7 @@
       ]
     },
     {
-      "category": "Gates",
+      "category": "Gates (ours)",
       "rows": [
         {
           "metric": "Pre-Committed Gates",
@@ -296,8 +296,9 @@
     }
   ],
   "footnotes": [
+    "Provenance: MiniMax role-play-bench is 100T self-play only (20T chunks, NPC scoring; long_probe10 = T41–84 subset); 70T E2E = our JP port; eval_v1/eval_mt = supplementary (ours).",
     "Evaluation: N=1 raw weights (v0.1 LoRA on Gemma 4 26B A4B IT QAT Q4_0; temp=0.7, top_p=0.95, rep=1.15, max_tok=512, reasoning=off); held-out ja_dialogue_001..010; 2-vote deepseek-flash.",
-    "70T E2E base evaluations: 10 sessions, role-play-bench-jp (Overall = 0.5*Worlds + 0.25*Stories + 0.25*Preferences); KL 0.0125 / 0.0146 nats, collapse / drift / leak = 0.0%.",
+    "70T E2E base evaluations: 10 sessions × 7T, role-play-bench-jp (Overall = 0.5*Worlds + 0.25*Stories + 0.25*Preferences); KL 0.0125 / 0.0146 nats, collapse / drift / leak = 0.0%.",
     "Deployment option: Planner+BoN (N=4) is an inference-time deployment option and is excluded from this model comparison table."
   ]
 }

@@ -118,7 +118,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
     <section class="py-feature" id="e2e-reference">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>70T E2E 参考スコア（N=1, 0–100）</h2>
+          <h2>日本語ポート（独自）— 70T E2E 参考スコア（N=1, 0–100）</h2>
           <span class="section-meta"><a href="../../releases/v0.1/index.html">全ベンチマーク</a></span>
         </div>
 
@@ -167,7 +167,7 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
             </tbody>
           </table>
         </div>
-        <p style="margin-top: 10px; font-size: 0.8125rem;">base evaluations: 10 sessions, role-play-bench-jp.</p>
+        <p style="margin-top: 10px; font-size: 0.8125rem;">base evaluations: 10 sessions × 7 turns, role-play-bench-jp（独自の日本語ポート。MiniMax role-play-bench は100ターン自己対戦のみ）。</p>
       </div>
     </section>
 

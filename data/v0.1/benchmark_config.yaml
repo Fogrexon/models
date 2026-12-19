@@ -1,6 +1,7 @@
 # Fogrexon-RP-26B-JA (v0.1) — Benchmark & Evaluation Configuration
 framework:
-  reference_benchmark: "Fogrexon/role-play-bench-jp (Japanese adaptation of MiniMaxAI/role-play-bench)"
+  upstream_protocol_note: "MiniMax role-play-bench is 100-turn self-play only (102 actual turns, 20-turn chunks, NPC-side scoring); single-turn and multi-turn trap suites are supplementary evaluations introduced for this release."
+  jp_port: "Fogrexon/role-play-bench-jp (our Japanese port, 10 sessions x 7 turns)"
   evaluation_paradigm: "Negative Evaluation (deduction-based inconsistency detection)"
   pillar_weights:
     worlds: 0.50          # Basics + Logic & Spatial/Setting Consistency + Knowledge/Persona
@@ -12,26 +13,30 @@ framework:
 
 evaluation_suites:
   eval_v1_ja10:
+    provenance: "Supplementary (ours) — Single-Turn"
     description: "Held-out single-turn literary Japanese RP prompts (seeds ja_dialogue_001..010)"
     n_prompts: 10
     generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "42 + i*17"}
     raw_files: ["raw/eval_v1_base.jsonl", "raw/eval_v1_v01.jsonl", "raw/eval_v1_v01_bon4.jsonl"]
 
   eval_mt_ja10:
+    provenance: "Supplementary (ours) — Multi-Turn Trap"
     description: "Held-out multi-turn Japanese RP trap dialogues (4-6 turns, world/memory/emotion/boundary traps)"
     n_prompts: 10
     generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "77 + i*17"}
     raw_files: ["raw/eval_mt_base.jsonl", "raw/eval_mt_v01.jsonl", "raw/eval_mt_v01_bon4.jsonl"]
 
   long_probe10:
-    description: "Deep long-horizon stress test extracted from turns 41-84 of held-out 100-turn sessions (ja_dialogue_002 & ja_dialogue_005, 14-17 message context)"
+    provenance: "Upstream-protocol subset — Long-Horizon (Turns 41-84)"
+    description: "Deep long-horizon subset extracted from turns 41-84 of held-out 100-turn self-play sessions following the upstream 20-turn chunk NPC-side scoring protocol (ja_dialogue_002 & ja_dialogue_005, 14-17 message context)"
     n_prompts: 10
     generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "500 + i*17"}
     scorer: "Local distilled 12B RM at ctx_size=8192 (t=0.0, 100% parse)"
     raw_files: ["raw/long_probe10_base.jsonl", "raw/long_probe10_v01.jsonl"]
 
   e2e_70t_roleplay_bench_jp:
-    description: "Official role-play-bench-jp 10-session x 7-turn autonomous multi-turn self-play benchmark (70 turns total)"
+    provenance: "JP Port (ours) — 70T E2E"
+    description: "Our Japanese port role-play-bench-jp 10-session x 7-turn autonomous multi-turn self-play benchmark (70 turns total)"
     n_sessions: 10
     turns_per_session: 7
     judge: "Independent LLM Judge (deepseek-flash, 0-100 scale)"

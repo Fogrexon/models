@@ -86,7 +86,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>Single-Turn RP (<code>eval_v1_ja10</code>)</td>
+                <td>独自追加評価 — Single-Turn (<code>eval_v1_ja10</code>)</td>
                 <td>Base</td>
                 <td class="num">0.8540</td>
                 <td class="num">N/A</td>
@@ -106,7 +106,7 @@
                 <td class="num val-best">0.923</td>
               </tr>
               <tr>
-                <td>Multi-Turn Trap (<code>eval_mt_ja10</code>)</td>
+                <td>独自追加評価 — Multi-Turn Trap (<code>eval_mt_ja10</code>)</td>
                 <td>Base</td>
                 <td class="num">0.8391</td>
                 <td class="num">N/A</td>
@@ -126,7 +126,7 @@
                 <td class="num">0.806</td>
               </tr>
               <tr>
-                <td>Deep 41–84T (<code>long_probe10</code>)</td>
+                <td>上流プロトコル準拠（一部）— Long-Horizon 41–84T (<code>long_probe10</code>)</td>
                 <td>Base</td>
                 <td class="num">0.7451</td>
                 <td class="num">N/A</td>
@@ -146,7 +146,7 @@
                 <td class="num val-best">0.7536</td>
               </tr>
               <tr>
-                <td><code>role-play-bench-jp</code> 70T E2E</td>
+                <td>日本語ポート（独自）— 70T E2E (<code>role-play-bench-jp</code>)</td>
                 <td>Base</td>
                 <td class="num val-best">88.83</td>
                 <td class="num">N/A</td>
@@ -172,7 +172,7 @@
         <div class="table-hint" aria-hidden="true" style="margin-top: 18px;">← 横スクロールで全列を表示 →</div>
         <div class="table-scroll" role="region" aria-label="70T E2E 全次元比較表" tabindex="0" style="margin-top: 16px;">
           <table>
-            <caption><code>role-play-bench-jp</code> 70T E2E 全次元比較（N=1, 0–100）</caption>
+            <caption>日本語ポート（独自）— <code>role-play-bench-jp</code> 70T E2E 全次元比較（N=1, 10セッション×7T, 0–100）</caption>
             <thead>
               <tr>
                 <th scope="col">Model (N=1)</th>
@@ -216,6 +216,7 @@
           </table>
         </div>
         <p style="margin-top: 12px; font-size: 0.8125rem; max-width: 85ch;">
+          出所区分: MiniMax role-play-bench は100ターン自己対戦のみ（20ターン区切り・NPC側採点、<code>long_probe10</code> はその Turns 41–84 の一部）。単ターン／多ターン罠は本リリースの独自追加評価、70T E2E は独自の日本語ポートです。<br>
           N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>、KL <code>0.0125/0.0146 nats</code>、崩壊/逸脱 <code>0.0%</code>、Distinct-4 <code>0.9223/0.9337</code>）。base evaluations: 10 sessions, role-play-bench-jp。Planner+BoN は配備側オプションでありモデル本体ではありません。
         </p>
       </div>

@@ -72,10 +72,10 @@
               <h3><a href="./releases/v0.1/index.html">Fogrexon-RP-26B-JA (v0.1)</a></h3>
               <p>日本語ロールプレイ向け LoRA アダプタ（GGUF 22.99 MB / PEFT 45.99 MB）。1-epoch GRPO。</p>
               <div class="timeline-metrics">
-                <span>単ターン: <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
-                <span>多ターン: <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
-                <span>41–84T: <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
-                <span>70T E2E: <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
+                <span>独自追加・単ターン: <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
+                <span>独自追加・多ターン罠: <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
+                <span>上流準拠(一部) 41–84T: <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
+                <span>日本語ポート(独自) 70T E2E: <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
               </div>
             </div>
             <div class="timeline-links">
@@ -97,22 +97,22 @@
 
         <div class="metric-strip" aria-label="主要ベンチマーク N=1 数値">
           <div class="metric-cell">
-            <div class="metric-label">Single-Turn RP</div>
+            <div class="metric-label">独自追加 — Single-Turn</div>
             <div class="metric-value">0.8823</div>
             <div class="metric-delta">▲ +0.0283 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">Multi-Turn Trap</div>
+            <div class="metric-label">独自追加 — Multi-Turn Trap</div>
             <div class="metric-value">0.8691</div>
             <div class="metric-delta">▲ +0.0300 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">Long-Horizon 41–84T</div>
+            <div class="metric-label">上流準拠(一部) — 41–84T</div>
             <div class="metric-value">0.7979</div>
             <div class="metric-delta">▲ +0.0528 vs Base</div>
           </div>
           <div class="metric-cell">
-            <div class="metric-label">70T E2E (0–100)</div>
+            <div class="metric-label">日本語ポート(独自) — 70T E2E</div>
             <div class="metric-value">86.91</div>
             <div class="metric-delta metric-delta-neg">▼ -1.92 vs Base</div>
           </div>
@@ -121,7 +121,7 @@
         <figure class="figure-frame">
           <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-JA (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
           <figcaption>
-            N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>）。Planner+BoN は配備側オプションでありモデル本体ではありません（<a href="./releases/v0.1/index.html#deployment-recipe">別表</a>）。
+            MiniMax role-play-bench は100ターン自己対戦のみ（<code>long_probe10</code> はその一部）。単ターン／多ターン罠は独自追加評価、70T E2E は独自の日本語ポート。N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>）。Planner+BoN は配備側オプションでありモデル本体ではありません（<a href="./releases/v0.1/index.html#deployment-recipe">別表</a>）。
           </figcaption>
         </figure>
       </div>
