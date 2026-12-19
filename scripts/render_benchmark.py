@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Render a 4-column benchmark table PNG following refs/DESIGN_SPEC.md (green variant of reference layout).
+"""Render a 4-column benchmark table PNG matching refs/gemini-bench-reference.png geometry in Fogrexon green.
 
-- Pure white canvas (#ffffff), no card chrome, no shadows, no gradients.
-- 4 columns: Category gutter (rowspan, top-aligned) | Benchmark + right sub-label | Hero col | Baseline col.
-- Hero column enclosed top-to-bottom in 2px solid #215c4f border; winning hero cells filled #b8dfd4 + bold.
-- When Baseline wins a row, Hero cell stays white (#ffffff) and Baseline cell gets #e2e6eb + bold.
-- Equal / neutral / non-comparable rows stay white (#ffffff) with regular text.
-- Center-aligned model column headers and values; horizontal rules only (no vertical grid).
+Geometry & color spec (#W1017):
+- Logical width: 1200 px, rendered at 2x (2400 px wide); horizontal margins 16 px (table x=16..1184).
+- Row pitch: 49.3 px @1200 (~98.6 px @2400) uniformly across all data rows.
+- Numeric typography: Noto Sans 21 px -> ~15.0 px digit cap-height @1200 (~30 px @2400).
+- Hero column: continuous unbroken green band (#84dcc5, CIE L*=81.90 matching reference #9ED1FF L*=81.89)
+  across all benchmark rows, 100% bold (700) regardless of win/loss, thin 1.5px #2b8a72 frame.
+- Baseline column: white default, #e2e6eb fill (regular 400 weight, NOT bold) when baseline wins a row.
+- Horizontal rules only (no vertical gridlines):
+  header bottom 1px #8c9196, intra-category 1px #c2c6ca, category divider 1.5px #80868b, bottom 1.5px #252525.
 """
 
 from __future__ import annotations
@@ -15,6 +18,7 @@ import argparse
 import html
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -23,6 +27,8 @@ from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageChops
+
+_DIGIT_RE = re.compile(r"\d")
 
 
 def find_chromium() -> str:
@@ -73,9 +79,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
         is_hl = bool(col.get("highlight"))
         cls = "col-model col-hero-head" if is_hl else "col-model col-base-head"
         label = html.escape(str(col.get("label", col["id"])))
-        sublabel = html.escape(str(col.get("sublabel", "")))
-        sub_html = f"<div class='col-sub'>{sublabel}</div>" if sublabel else ""
-        header_cells.append(f"<th class='{cls}'><div class='col-title'>{label}</div>{sub_html}</th>")
+        header_cells.append(f"<th class='{cls}'><div class='col-title'>{label}</div></th>")
 
     body_rows: list[str] = []
     num_sections = len(sections)
@@ -116,22 +120,18 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             higher_is_better = bool(row.get("higher_is_better", True))
             compare = bool(row.get("compare", True))
             tol = float(row.get("tolerance", 1e-9))
-            status = row.get("status")  # optional: "hero_win" | "pass" | "neutral"
+            status = row.get("status")  # optional: "delta" (unshaded plain)
             scores: dict[str, Any] = row.get("scores", {})
 
             hero_val = scores.get(hero_id) if hero_id else None
             base_val = scores.get(base_id) if base_id else None
 
-            winner_id: str | None = None
-            if status in ("improved", "pass", "hero_win"):
-                winner_id = hero_id
-            elif status == "neutral" or not compare:
-                winner_id = None
-            elif isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
+            base_wins = False
+            if compare and status != "delta" and isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
                 diff = float(hero_val) - float(base_val)
                 if abs(diff) > tol:
-                    hero_wins = diff > 0 if higher_is_better else diff < 0
-                    winner_id = hero_id if hero_wins else base_id
+                    hero_better = diff > 0 if higher_is_better else diff < 0
+                    base_wins = not hero_better
 
             sub_html = f"<span class='metric-sub'>{submetric}</span>" if submetric else ""
             bench_cls = "cell-bench"
@@ -156,17 +156,21 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                 is_hl = bool(col.get("highlight"))
                 val = scores.get(cid)
                 score_txt = format_score(val, unit, decimals=decimals)
+                is_numeric = isinstance(val, (int, float)) or bool(_DIGIT_RE.search(str(val or "")))
 
                 cell_cls = ["cell-val"]
+                if not is_numeric:
+                    cell_cls.append("val-text")
+
                 if is_hl:
                     cell_cls.append("cell-hero")
-                    if cid == winner_id:
-                        cell_cls.append("hero-win")
+                    if status == "delta":
+                        cell_cls.append("hero-delta")
                     else:
-                        cell_cls.append("hero-plain")
+                        cell_cls.append("hero-band")
                 else:
                     cell_cls.append("cell-base")
-                    if cid == winner_id:
+                    if base_wins:
                         cell_cls.append("base-win")
 
                 if is_first_in_sec and s_idx > 0:
@@ -203,7 +207,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
   }}
   .sheet {{
     width: {width}px;
-    padding: 20px 20px 22px;
+    padding: 18px 16px 20px;
     background: #ffffff;
   }}
   table {{
@@ -214,7 +218,8 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-variant-numeric: tabular-nums;
   }}
   thead th {{
-    padding: 7px 12px 8px;
+    height: 36px;
+    padding: 0 10px;
     border-bottom: 1px solid #8c9196;
     vertical-align: middle;
     background: #ffffff;
@@ -225,22 +230,22 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     text-align: left;
   }}
   th.col-bench {{
-    width: 37%;
+    width: 45%;
     text-align: left;
-    font-size: 15px;
+    font-size: 16px;
     font-weight: 700;
     color: #111827;
     padding-left: 12px;
   }}
   th.col-model {{
-    width: 24%;
+    width: 20%;
     text-align: center;
   }}
   th.col-hero-head {{
-    border-top: 2px solid #2b8a72;
-    border-left: 2px solid #2b8a72;
-    border-right: 2px solid #2b8a72;
-    border-bottom: 1px solid #739188;
+    border-top: 1.5px solid #2b8a72;
+    border-left: 1.5px solid #2b8a72;
+    border-right: 1.5px solid #2b8a72;
+    border-bottom: 1px solid #68a897;
     background: #ffffff;
     color: #111827;
   }}
@@ -249,26 +254,24 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     background: #ffffff;
   }}
   .col-title {{
-    font-size: 15px;
+    font-size: 15.5px;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.2;
     white-space: nowrap;
   }}
-  .col-sub {{
-    font-size: 11px;
-    font-weight: 400;
-    color: #5f6368;
-    margin-top: 2px;
-    white-space: nowrap;
+
+  /* Uniform 49.3px row pitch matching reference */
+  tr.data-row {{
+    height: 49.3px;
   }}
 
   /* Col 1: Left category gutter */
   td.cell-cat {{
-    padding: 12px 12px 10px 6px;
+    padding: 13px 10px 10px 4px;
     vertical-align: top;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 1.38;
+    line-height: 1.35;
     color: #5f6368;
     border-bottom: none;
   }}
@@ -281,13 +284,10 @@ def build_html(spec: dict[str, Any], width: int) -> str:
 
   /* Col 2: Benchmark + right-aligned sub-label */
   td.cell-bench {{
-    padding: 11px 16px 11px 12px;
+    height: 49.3px;
+    padding: 0 16px 0 12px;
     border-bottom: 1px solid #c2c6ca;
     vertical-align: middle;
-  }}
-  tr.sub-row td.cell-bench {{
-    padding-top: 7px;
-    padding-bottom: 7px;
   }}
   .bench-flex {{
     display: flex;
@@ -296,25 +296,25 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     gap: 12px;
   }}
   .metric-name {{
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 700;
     color: #111827;
-    line-height: 1.35;
+    line-height: 1.2;
     white-space: nowrap;
   }}
   tr.sub-row .metric-name {{
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     color: #202124;
   }}
   .indent-pad-1 {{
-    padding-left: 18px;
+    padding-left: 20px;
   }}
   .indent-pad-2 {{
-    padding-left: 34px;
+    padding-left: 38px;
   }}
   .metric-sub {{
-    font-size: 12.5px;
+    font-size: 13.5px;
     font-weight: 400;
     color: #5f6368;
     text-align: right;
@@ -322,41 +322,41 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     flex-shrink: 0;
   }}
 
-  /* Col 3 & 4: Center-aligned model value cells */
+  /* Col 3 & 4: Center-aligned model value cells (21px -> ~15px digit cap-height @1200) */
   td.cell-val {{
-    padding: 11px 14px;
+    height: 49.3px;
+    padding: 0 10px;
     text-align: center;
-    font-size: 16px;
+    font-size: 21px;
+    line-height: 1.1;
     border-bottom: 1px solid #c2c6ca;
     vertical-align: middle;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }}
-  tr.sub-row td.cell-val {{
-    padding-top: 7px;
-    padding-bottom: 7px;
+  td.cell-val.val-text {{
     font-size: 15.5px;
   }}
 
-  /* Hero column: continuous green frame, #a4e5d2 fill on wins, white on non-wins */
+  /* Hero column: continuous unbroken #8adbc8 green band (L*=81.96, C*=29.07 matching ref #9ED1FF L*=81.89, C*=28.27), 100% bold */
   td.cell-hero {{
-    border-left: 2px solid #2b8a72;
-    border-right: 2px solid #2b8a72;
+    border-left: 1.5px solid #2b8a72;
+    border-right: 1.5px solid #2b8a72;
   }}
-  td.hero-win {{
-    background: #a4e5d2;
+  td.hero-band {{
+    background: #8adbc8;
     color: #111827;
     font-weight: 700;
-    border-bottom: 1px solid #76aa9b;
+    border-bottom: 1px solid #68a897;
   }}
-  td.hero-plain {{
+  td.hero-delta {{
     background: #ffffff;
     color: #111827;
     font-weight: 400;
     border-bottom: 1px solid #c2c6ca;
   }}
 
-  /* Baseline column: white default, #e2e6eb + bold when baseline wins (matching reference) */
+  /* Baseline column: white default, #e2e6eb fill (NOT bold) when baseline wins */
   td.cell-base {{
     background: #ffffff;
     color: #111827;
@@ -365,7 +365,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
   td.base-win {{
     background: #e2e6eb;
     color: #111827;
-    font-weight: 700;
+    font-weight: 400;
     border-bottom: 1px solid #b4b9bf;
   }}
 
@@ -377,7 +377,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-top: 1.5px solid #80868b !important;
   }}
   td.cell-hero.cat-top-border {{
-    border-top: 1.5px solid #598579 !important;
+    border-top: 1.5px solid #4e8a7a !important;
   }}
 
   /* Bottom table rule */
@@ -385,18 +385,18 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-bottom: 1.5px solid #252525 !important;
   }}
   td.hero-bottom-border {{
-    border-bottom: 2px solid #2b8a72 !important;
+    border-bottom: 1.5px solid #2b8a72 !important;
   }}
 
-  /* Footnotes (aligned with left edge, identical to reference) */
+  /* Footnotes */
   .footnotes {{
     margin-top: 14px;
-    padding-left: 6px;
+    padding-left: 4px;
   }}
   .footnote {{
-    margin: 0 0 3px;
-    font-size: 11.5px;
-    line-height: 1.48;
+    margin: 0 0 4px;
+    font-size: 12px;
+    line-height: 1.45;
     color: #5f6368;
   }}
   .footnote:last-child {{
@@ -421,8 +421,8 @@ def build_html(spec: dict[str, Any], width: int) -> str:
 """
 
 
-def trim_canvas(png_path: Path, pad_px: int = 40) -> tuple[int, int]:
-    """Auto-trim excess white margin around the rendered table with uniform padding."""
+def trim_canvas_vertical(png_path: Path, target_width_px: int, pad_y_px: int = 36) -> tuple[int, int]:
+    """Keep exact logical width (e.g. 2400 px) and trim excess vertical bottom whitespace."""
     with Image.open(png_path) as im:
         rgb = im.convert("RGB")
         bg_color = rgb.getpixel((rgb.width - 1, rgb.height - 1))
@@ -431,12 +431,12 @@ def trim_canvas(png_path: Path, pad_px: int = 40) -> tuple[int, int]:
         bbox = diff.getbbox()
         if not bbox:
             raise RuntimeError("Rendered screenshot appears completely blank.")
-        left, top, right, bottom = bbox
+        _, top, _, bottom = bbox
         crop_box = (
-            max(0, left - pad_px),
-            max(0, top - pad_px),
-            min(rgb.width, right + pad_px),
-            min(rgb.height, bottom + pad_px),
+            0,
+            max(0, top - pad_y_px),
+            min(rgb.width, target_width_px),
+            min(rgb.height, bottom + pad_y_px),
         )
         cropped = rgb.crop(crop_box)
         cropped.save(png_path, format="PNG", optimize=True)
@@ -451,6 +451,7 @@ def render(
     keep_html: Path | None = None,
 ) -> tuple[int, int]:
     spec = json.loads(input_path.read_text(encoding="utf-8"))
+    n_rows = sum(len(s.get("rows", [])) for s in spec.get("sections", []))
     html_doc = build_html(spec, width=width)
     chromium = find_chromium()
 
@@ -463,7 +464,8 @@ def render(
             keep_html.parent.mkdir(parents=True, exist_ok=True)
             keep_html.write_text(html_doc, encoding="utf-8")
 
-        window_height = 2800
+        # Generous logical height so even 40+ rows at 49.3px never clip
+        window_height = max(1200, int(n_rows * 55 + 320))
         cmd = [
             chromium,
             "--headless=new",
@@ -484,7 +486,7 @@ def render(
                 f"Chromium screenshot failed (exit {res.returncode}): {res.stderr.strip()}"
             )
 
-    return trim_canvas(output_path, pad_px=20 * scale)
+    return trim_canvas_vertical(output_path, target_width_px=width * scale, pad_y_px=18 * scale)
 
 
 def main() -> int:
