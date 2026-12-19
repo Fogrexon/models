@@ -62,5 +62,5 @@ Examples:
 1. Verify zero internal codename strings appear in `README.md`, filenames, `eval/`, `assets/benchmark.png`, or git history.
 2. Verify all brand mentions use **Fogrexon** (never using the HF account name as a brand name).
 3. Verify `NOTICE` and YAML `license: gemma` / `license_link: https://ai.google.dev/gemma/terms` are present.
-4. Verify `assets/benchmark.png` matches `assets/benchmarks/<version>-benchmark.png` in `Fogrexon/fogrexon-releases` byte-for-byte.
+4. Verify `assets/benchmark.png` matches `assets/benchmarks/<version>-benchmark.png` in `Fogrexon/models` byte-for-byte.
 5. Confirm explicit release approval before running any Hugging Face upload or publishing release announcements.

@@ -94,5 +94,5 @@
     "Bold indicates the best score in each row. Green/red deltas compare the highlighted Fogrexon model against the Baseline column."
   ],
   "footer_left": "Fogrexon Benchmarks · Sample Template",
-  "footer_right": "fogrexon.github.io/fogrexon-releases"
+  "footer_right": "fogrexon.github.io/models"
 }

@@ -90,7 +90,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     footnotes: list[str] = spec.get("footnotes", [])
     footer_left = html.escape(str(spec.get("footer_left", "Fogrexon Benchmarks")))
     footer_right = html.escape(
-        str(spec.get("footer_right", "fogrexon.github.io/fogrexon-releases"))
+        str(spec.get("footer_right", "fogrexon.github.io/models"))
     )
     show_delta = bool(spec.get("show_delta_vs_baseline", True))
 

@@ -35,7 +35,7 @@ model-index:
 
 **[English](#english) | [日本語](#日本語)**
 
-> **Release Portal & Raw Data**: [`https://fogrexon.github.io/fogrexon-releases/releases/{{VERSION}}/`](https://fogrexon.github.io/fogrexon-releases/releases/{{VERSION}}/)
+> **Release Portal & Raw Data**: [`https://fogrexon.github.io/models/releases/{{VERSION}}/`](https://fogrexon.github.io/models/releases/{{VERSION}}/)
 
 ---
 
