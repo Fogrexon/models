@@ -17,10 +17,10 @@ Official release portal, benchmark records, and model configuration archive for 
 │   ├── index.html              # Releases archive
 │   ├── _template/              # Release page template
 │   └── <version>/              # Per-release page (e.g. v0.1/)
-├── models/
-│   ├── index.html              # Model catalog
+├── configs/
+│   ├── index.html              # Model configuration catalog
 │   ├── _template/              # Model config page & JSON template
-│   └── <model>/                # Per-model specification & config
+│   └── <model>/                # Per-model specification & config (e.g. fogrexon-rp-26b/)
 ├── data/
 │   ├── README.md               # Benchmark schema & reproducibility guide
 │   ├── samples/                # Sample benchmark spec for pipeline verification
