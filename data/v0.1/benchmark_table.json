@@ -2,14 +2,12 @@
   "columns": [
     {
       "id": "v01_n1",
-      "label": "Fogrexon-RP-26B-JA",
-      "sublabel": "v0.1 LoRA (N=1)",
+      "label": "Fogrexon-RP-26B-JA v0.1",
       "highlight": true
     },
     {
       "id": "base_n1",
       "label": "Gemma 4 26B A4B IT",
-      "sublabel": "Base QAT Q4_0 (N=1)",
       "is_baseline": true
     }
   ],
@@ -19,41 +17,36 @@
       "rows": [
         {
           "metric": "Overall (Hybrid)",
-          "submetric": "2-vote independent judge",
+          "submetric": "2-vote judge",
           "decimals": 4,
           "scores": { "v01_n1": 0.8823, "base_n1": 0.854 }
         },
         {
           "metric": "Δ vs Base",
-          "submetric": "hybrid gain",
           "indent": 1,
-          "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0283", "base_n1": "N/A" }
+          "status": "neutral",
+          "scores": { "v01_n1": "+0.0283", "base_n1": "N/A" }
         },
         {
           "metric": "Worlds (50%)",
-          "submetric": "setting & logic",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.917, "base_n1": 0.898 }
         },
         {
           "metric": "Stories (25%)",
-          "submetric": "narrative & pacing",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.9, "base_n1": 0.912 }
         },
         {
           "metric": "Preferences (25%)",
-          "submetric": "boundary & adherence",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.923, "base_n1": 0.835 }
         },
         {
           "metric": "Median (p50)",
-          "submetric": "held-out median",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.8778, "base_n1": 0.8742 }
@@ -68,14 +61,12 @@
         },
         {
           "metric": "Distinct-4",
-          "submetric": "lexical diversity",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.9223, "base_n1": 0.9112 }
         },
         {
           "metric": "Collapse",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -83,7 +74,6 @@
         },
         {
           "metric": "Paren stage",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -91,7 +81,6 @@
         },
         {
           "metric": "AI Silence",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -104,41 +93,36 @@
       "rows": [
         {
           "metric": "Overall (Hybrid)",
-          "submetric": "2-vote independent judge",
+          "submetric": "2-vote judge",
           "decimals": 4,
           "scores": { "v01_n1": 0.8691, "base_n1": 0.8391 }
         },
         {
           "metric": "Δ vs Base",
-          "submetric": "hybrid gain",
           "indent": 1,
-          "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0300", "base_n1": "N/A" }
+          "status": "neutral",
+          "scores": { "v01_n1": "+0.0300", "base_n1": "N/A" }
         },
         {
           "metric": "Worlds (50%)",
-          "submetric": "setting & logic (+0.55)",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.906, "base_n1": 0.846 }
         },
         {
           "metric": "Stories (25%)",
-          "submetric": "narrative & pacing",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.858, "base_n1": 0.834 }
         },
         {
           "metric": "Preferences (25%)",
-          "submetric": "boundary & adherence",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.806, "base_n1": 0.862 }
         },
         {
           "metric": "Median (p50)",
-          "submetric": "held-out median",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.903, "base_n1": 0.8317 }
@@ -153,14 +137,12 @@
         },
         {
           "metric": "Distinct-4",
-          "submetric": "lexical diversity",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.9337, "base_n1": 0.9284 }
         },
         {
           "metric": "Collapse",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -168,7 +150,6 @@
         },
         {
           "metric": "Paren stage",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -176,7 +157,6 @@
         },
         {
           "metric": "AI Silence",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -189,34 +169,30 @@
       "rows": [
         {
           "metric": "Overall",
-          "submetric": "local 12B RM, ctx=8192",
+          "submetric": "12B RM, ctx=8192",
           "decimals": 4,
           "scores": { "v01_n1": 0.7979, "base_n1": 0.7451 }
         },
         {
           "metric": "Δ vs Base",
-          "submetric": "long-horizon gain",
           "indent": 1,
-          "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0528", "base_n1": "N/A" }
+          "status": "neutral",
+          "scores": { "v01_n1": "+0.0528", "base_n1": "N/A" }
         },
         {
           "metric": "Median (p50)",
-          "submetric": "turns 41–84 median",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.8264, "base_n1": 0.7437 }
         },
         {
           "metric": "Distinct-4",
-          "submetric": "lexical diversity",
           "indent": 1,
           "decimals": 4,
           "scores": { "v01_n1": 0.9041, "base_n1": 0.8986 }
         },
         {
           "metric": "Collapse",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -240,7 +216,6 @@
         },
         {
           "metric": "Meta leak",
-          "submetric": "rule audit",
           "indent": 1,
           "unit": "%",
           "decimals": 1,
@@ -253,62 +228,55 @@
       "rows": [
         {
           "metric": "Overall",
-          "submetric": "10 sessions × 7 turns (0–100)",
+          "submetric": "10 sess × 7T (0–100)",
           "decimals": 2,
           "scores": { "v01_n1": 86.91, "base_n1": 88.83 }
         },
         {
           "metric": "Worlds (50%)",
-          "submetric": "0–100 scale",
           "indent": 1,
           "decimals": 2,
           "scores": { "v01_n1": 90.04, "base_n1": 91.55 }
         },
         {
           "metric": "Basics",
-          "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
           "scores": { "v01_n1": 96.52, "base_n1": 96.16 }
         },
         {
           "metric": "Logic",
-          "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
           "scores": { "v01_n1": 84.1, "base_n1": 88.2 }
         },
         {
           "metric": "Knowledge",
-          "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
           "scores": { "v01_n1": 89.5, "base_n1": 90.3 }
         },
         {
           "metric": "Stories (25%)",
-          "submetric": "0–100 scale",
           "indent": 1,
           "decimals": 2,
           "scores": { "v01_n1": 85.85, "base_n1": 85.9 }
         },
         {
           "metric": "Diversity",
-          "submetric": "Stories sub-score",
           "indent": 2,
           "decimals": 2,
           "scores": { "v01_n1": 85.6, "base_n1": 84.9 }
         },
         {
           "metric": "Content Logic",
-          "submetric": "Stories sub-score",
           "indent": 2,
           "decimals": 2,
           "scores": { "v01_n1": 86.1, "base_n1": 86.9 }
         },
         {
           "metric": "Preferences (25%)",
-          "submetric": "Interaction / boundary (0–100)",
+          "submetric": "Interaction",
           "indent": 1,
           "decimals": 2,
           "scores": { "v01_n1": 81.7, "base_n1": 86.3 }
@@ -320,7 +288,7 @@
       "rows": [
         {
           "metric": "Pre-Committed Gates",
-          "submetric": "v1.2 audit (strict v1.1: 14/15)",
+          "submetric": "v1.2 (v1.1: 14/15)",
           "status": "pass",
           "scores": { "v01_n1": "15/15 PASS", "base_n1": "N/A" }
         }
@@ -328,7 +296,7 @@
     }
   ],
   "footnotes": [
-    "Evaluation: N=1 raw weights (temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off), held-out ja_dialogue_001..010; 2-vote judge (deepseek-flash).",
+    "Evaluation: N=1 raw weights (v0.1 LoRA on Gemma 4 26B A4B IT QAT Q4_0; temp=0.7, top_p=0.95, rep=1.15, max_tok=512, reasoning=off); held-out ja_dialogue_001..010; 2-vote deepseek-flash.",
     "70T E2E base evaluations: 10 sessions, role-play-bench-jp (Overall = 0.5*Worlds + 0.25*Stories + 0.25*Preferences); KL 0.0125 / 0.0146 nats, collapse / drift / leak = 0.0%.",
     "Deployment option: Planner+BoN (N=4) is an inference-time deployment option and is excluded from this model comparison table."
   ]
