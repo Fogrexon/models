@@ -81,9 +81,14 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 | 単ターン RP (`eval_v1_ja10`, 2票) | 0.8540 | **0.8823** | +0.0283 | 0.8778 |
 | 多ターン罠 (`eval_mt_ja10`, 2票) | 0.8391 | **0.8691** | +0.0300 | 0.9030 |
 | 深部 41–84T (`long_probe10`, 12B RM) | 0.7451 | **0.7979** | +0.0528 | 0.8264 |
-| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | — |
+| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | N/A |
 
-*N=1 raw weights（ホールドアウト `001..010`、KL `0.0125/0.0146`、崩壊 `0.0%`、Distinct-4 `0.9223/0.9337`）。Planner+BoN は配備オプションでありモデル本体ではありません。*
+| 70T E2E 内訳 (0–100) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Prefs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base (N=1) | **88.83** | **91.55** | 96.16 | **88.20** | **90.30** | **85.90** | 84.90 | **86.90** | **86.30** |
+| **v0.1 (N=1)** | 86.91 | 90.04 | **96.52** | 84.10 | 89.50 | 85.85 | **85.60** | 86.10 | 81.70 |
+
+*N=1 raw weights（ホールドアウト `001..010`、KL `0.0125/0.0146`、崩壊 `0.0%`、Distinct-4 `0.9223/0.9337`）。base evaluations: 10 sessions, role-play-bench-jp（`Overall=0.5*Worlds+0.25*Stories+0.25*Prefs`, `Worlds=mean(Basics,Logic,Knowledge)`, `Stories=mean(Diversity,Content Logic)`）。Planner+BoN は配備オプションでありモデル本体ではありません。*
 
 | 推論構成（Deployment Recipe） | Overall (2票) | p50 | Distinct-4 |
 | --- | ---: | ---: | ---: |
@@ -125,9 +130,14 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 | Single-Turn RP (`eval_v1_ja10`, 2-Vote) | 0.8540 | **0.8823** | +0.0283 | 0.8778 |
 | Multi-Turn Trap (`eval_mt_ja10`, 2-Vote) | 0.8391 | **0.8691** | +0.0300 | 0.9030 |
 | Deep Turns 41–84 (`long_probe10`, 12B RM) | 0.7451 | **0.7979** | +0.0528 | 0.8264 |
-| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | — |
+| `role-play-bench-jp` 70T E2E | **88.83** | 86.91 | -1.92 | N/A |
 
-*N=1 raw weights (held-out `001..010`, KL `0.0125/0.0146`, collapse `0.0%`, Distinct-4 `0.9223/0.9337`); Planner+BoN is a deployment option, not part of the model.*
+| 70T E2E Breakdown (0–100) | Overall | Worlds | Basics | Logic | Knowledge | Stories | Diversity | Content Logic | Prefs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Base (N=1) | **88.83** | **91.55** | 96.16 | **88.20** | **90.30** | **85.90** | 84.90 | **86.90** | **86.30** |
+| **v0.1 (N=1)** | 86.91 | 90.04 | **96.52** | 84.10 | 89.50 | 85.85 | **85.60** | 86.10 | 81.70 |
+
+*N=1 raw weights (held-out `001..010`, KL `0.0125/0.0146`, collapse `0.0%`, Distinct-4 `0.9223/0.9337`); base evaluations: 10 sessions, role-play-bench-jp (`Overall=0.5*Worlds+0.25*Stories+0.25*Prefs`, `Worlds=mean(Basics,Logic,Knowledge)`, `Stories=mean(Diversity,Content Logic)`); Planner+BoN is a deployment option, not part of the model.*
 
 | Deployment Recipe | Overall (2-Vote) | p50 | Distinct-4 |
 | --- | ---: | ---: | ---: |

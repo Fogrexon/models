@@ -36,7 +36,7 @@ def find_chromium() -> str:
 
 def format_score(value: Any, unit: str, decimals: int | None = None) -> str:
     if value is None:
-        return "—"
+        return "N/A"
     if isinstance(value, str):
         return html.escape(value)
     if isinstance(value, (int, float)):

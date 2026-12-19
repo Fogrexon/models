@@ -115,6 +115,62 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
       </div>
     </section>
 
+    <section class="py-feature" id="e2e-reference">
+      <div class="wrap-content">
+        <div class="section-head">
+          <h2>70T E2E 参考スコア（N=1, 0–100）</h2>
+          <span class="section-meta"><a href="../../releases/v0.1/index.html">全ベンチマーク</a></span>
+        </div>
+
+        <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
+        <div class="table-scroll" role="region" aria-label="70T E2E 全次元比較表" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Model (N=1)</th>
+                <th scope="col" class="num">Overall</th>
+                <th scope="col" class="num">Worlds</th>
+                <th scope="col" class="num">Basics</th>
+                <th scope="col" class="num">Logic</th>
+                <th scope="col" class="num">Knowledge</th>
+                <th scope="col" class="num">Stories</th>
+                <th scope="col" class="num">Diversity</th>
+                <th scope="col" class="num">Content Logic</th>
+                <th scope="col" class="num">Preferences</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Base</td>
+                <td class="num val-best">88.83</td>
+                <td class="num val-best">91.55</td>
+                <td class="num">96.16</td>
+                <td class="num val-best">88.20</td>
+                <td class="num val-best">90.30</td>
+                <td class="num val-best">85.90</td>
+                <td class="num">84.90</td>
+                <td class="num val-best">86.90</td>
+                <td class="num val-best">86.30</td>
+              </tr>
+              <tr>
+                <td><strong>v0.1</strong></td>
+                <td class="num">86.91</td>
+                <td class="num">90.04</td>
+                <td class="num val-best">96.52</td>
+                <td class="num">84.10</td>
+                <td class="num">89.50</td>
+                <td class="num">85.85</td>
+                <td class="num val-best">85.60</td>
+                <td class="num">86.10</td>
+                <td class="num">81.70</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.8125rem;">base evaluations: 10 sessions, role-play-bench-jp.</p>
+      </div>
+    </section>
+
     <section class="py-feature" id="sillytavern">
       <div class="wrap-content">
         <div class="section-head">

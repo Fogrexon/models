@@ -172,6 +172,9 @@
       "base_n1": {
         "overall": 0.7451,
         "p50": 0.7437,
+        "worlds": 0.7913,
+        "stories": 0.7971,
+        "preferences": 0.6528,
         "rule": 0.7678,
         "distinct_4": 0.8986,
         "collapse_rate": 0.0,
@@ -183,6 +186,9 @@
         "overall": 0.7979,
         "delta_vs_base": 0.0528,
         "p50": 0.8264,
+        "worlds": 0.8171,
+        "stories": 0.8039,
+        "preferences": 0.7536,
         "rule": 0.7785,
         "distinct_4": 0.9041,
         "collapse_rate": 0.0,
@@ -195,7 +201,15 @@
   "roleplay_bench_jp_70t_e2e": {
     "base_n1": {
       "overall": 88.83,
-      "note": "Reference baseline on same 10-session 70-turn suite"
+      "worlds": 91.55,
+      "basics": 96.16,
+      "logic": 88.2,
+      "knowledge": 90.3,
+      "stories": 85.9,
+      "diversity": 84.9,
+      "content_logic": 86.9,
+      "preferences": 86.3,
+      "source": "base evaluations: 10 sessions, role-play-bench-jp"
     },
     "v01_n1": {
       "overall": 86.91,

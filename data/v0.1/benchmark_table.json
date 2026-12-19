@@ -28,7 +28,7 @@
           "submetric": "hybrid gain",
           "indent": 1,
           "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0283", "base_n1": "—" }
+          "scores": { "v01_n1": "▲ +0.0283", "base_n1": "N/A" }
         },
         {
           "metric": "Worlds (50%)",
@@ -113,7 +113,7 @@
           "submetric": "hybrid gain",
           "indent": 1,
           "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0300", "base_n1": "—" }
+          "scores": { "v01_n1": "▲ +0.0300", "base_n1": "N/A" }
         },
         {
           "metric": "Worlds (50%)",
@@ -198,7 +198,7 @@
           "submetric": "long-horizon gain",
           "indent": 1,
           "status": "improved",
-          "scores": { "v01_n1": "▲ +0.0528", "base_n1": "—" }
+          "scores": { "v01_n1": "▲ +0.0528", "base_n1": "N/A" }
         },
         {
           "metric": "Median (p50)",
@@ -262,56 +262,56 @@
           "submetric": "0–100 scale",
           "indent": 1,
           "decimals": 2,
-          "scores": { "v01_n1": 90.04, "base_n1": null }
+          "scores": { "v01_n1": 90.04, "base_n1": 91.55 }
         },
         {
           "metric": "Basics",
           "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
-          "scores": { "v01_n1": 96.52, "base_n1": null }
+          "scores": { "v01_n1": 96.52, "base_n1": 96.16 }
         },
         {
           "metric": "Logic",
           "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
-          "scores": { "v01_n1": 84.1, "base_n1": null }
+          "scores": { "v01_n1": 84.1, "base_n1": 88.2 }
         },
         {
           "metric": "Knowledge",
           "submetric": "Worlds sub-score",
           "indent": 2,
           "decimals": 2,
-          "scores": { "v01_n1": 89.5, "base_n1": null }
+          "scores": { "v01_n1": 89.5, "base_n1": 90.3 }
         },
         {
           "metric": "Stories (25%)",
           "submetric": "0–100 scale",
           "indent": 1,
           "decimals": 2,
-          "scores": { "v01_n1": 85.85, "base_n1": null }
+          "scores": { "v01_n1": 85.85, "base_n1": 85.9 }
         },
         {
           "metric": "Diversity",
           "submetric": "Stories sub-score",
           "indent": 2,
           "decimals": 2,
-          "scores": { "v01_n1": 85.6, "base_n1": null }
+          "scores": { "v01_n1": 85.6, "base_n1": 84.9 }
         },
         {
           "metric": "Content Logic",
           "submetric": "Stories sub-score",
           "indent": 2,
           "decimals": 2,
-          "scores": { "v01_n1": 86.1, "base_n1": null }
+          "scores": { "v01_n1": 86.1, "base_n1": 86.9 }
         },
         {
           "metric": "Preferences (25%)",
           "submetric": "Interaction / boundary (0–100)",
           "indent": 1,
           "decimals": 2,
-          "scores": { "v01_n1": 81.7, "base_n1": null }
+          "scores": { "v01_n1": 81.7, "base_n1": 86.3 }
         }
       ]
     },
@@ -322,14 +322,14 @@
           "metric": "Pre-Committed Gates",
           "submetric": "v1.2 audit (strict v1.1: 14/15)",
           "status": "pass",
-          "scores": { "v01_n1": "15/15 PASS", "base_n1": "—" }
+          "scores": { "v01_n1": "15/15 PASS", "base_n1": "N/A" }
         }
       ]
     }
   ],
   "footnotes": [
     "Evaluation: N=1 raw weights (temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off), held-out ja_dialogue_001..010; 2-vote judge (deepseek-flash).",
-    "Stability: Policy KL 0.0125 nats (eval_v1) / 0.0146 nats (eval_mt), entropy retention 93.1% / 94.2%; collapse, paren stage, AI silence, POV drift, user preemption, and meta leak rates are all 0.0%.",
+    "70T E2E base evaluations: 10 sessions, role-play-bench-jp (Overall = 0.5*Worlds + 0.25*Stories + 0.25*Preferences); KL 0.0125 / 0.0146 nats, collapse / drift / leak = 0.0%.",
     "Deployment option: Planner+BoN (N=4) is an inference-time deployment option and is excluded from this model comparison table."
   ]
 }
