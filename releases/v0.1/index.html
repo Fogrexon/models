@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fogrexon Release v0.1 — Fogrexon-RP-26B-A4B-v0.1</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark">F</span>
+        <span>Fogrexon</span>
+      </a>
+      <nav class="nav">
+        <a href="../../index.html">Overview</a>
+        <a class="active" href="../index.html">Releases</a>
+        <a href="../../configs/index.html">Configs</a>
+        <a href="../../data/README.md">Benchmarks &amp; Data</a>
+        <a href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../../index.html">Fogrexon</a> / <a href="../index.html">Releases</a> / v0.1
+    </div>
+
+    <section class="hero">
+      <div class="hero-badge">Fogrexon Release v0.1 · 2026-12-19</div>
+      <h1>Fogrexon-RP-26B-A4B-v0.1</h1>
+      <p>
+        <code>google/gemma-4-26B-A4B-it</code> をベースに、日本語の文学的ロールプレイ（情景・所作・心情描写、設定整合性、長距離文脈一貫性）に向けて
+        1-epoch Decoupled On-Policy GRPO で調整した LoRA アダプタ（GGUF LoRA + PEFT Safetensors）。事前固定評価ゲート 15/15 PASS。
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face (Fogrex/fogrexon-rp-26b)</a>
+        <a class="btn" href="../../configs/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
+        <a class="btn" href="../../data/v0.1/REPRODUCE.md">再現手順 (REPRODUCE.md)</a>
+        <a class="btn" href="../../data/v0.1/BENCHMARK_TABLES.md">詳細ベンチマーク表</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>リリース概要</h2>
+      </div>
+      <div class="kv-grid">
+        <div class="kv-item">
+          <div class="kv-label">Version</div>
+          <div class="kv-value">v0.1 (2026-12-19)</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Hugging Face Repo</div>
+          <div class="kv-value"><a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Fogrex/fogrexon-rp-26b</a></div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Base Model</div>
+          <div class="kv-value">google/gemma-4-26B-A4B-it</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Pre-Committed Gates</div>
+          <div class="kv-value"><span class="pill pill-success">15/15 PASS (v1.2 audit)</span></div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Training Method</div>
+          <div class="kv-value">1-Epoch Decoupled On-Policy GRPO (LoRA r=16, α=32)</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">License</div>
+          <div class="kv-value">Gemma Terms of Use</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>ベンチマーク結果</h2>
+        <span class="section-sub">Hugging Face モデルカードと同一の画像・ホールドアウト生データを同梱</span>
+      </div>
+      <div class="figure-card">
+        <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-A4B-v0.1 Benchmark Results">
+        <div class="figure-caption">
+          独立2票審査（<code>deepseek-flash</code>、完全ホールドアウト <code>ja_dialogue_001..010</code>）で単ターン <code>0.8540 → 0.8823</code>（<code>+0.0283</code>）・多ターン罠対話 <code>0.8391 → 0.8691</code>（<code>+0.0300</code>、中央値 <code>0.9030</code>）・深部 41〜84 ターン <code>0.7451 → 0.7979</code>（<code>+0.0528</code>）を確認。推論時 <code>Planner+BoN (N=4)</code> 併用で単ターン <code>0.9472</code>・多ターン <code>0.9114</code> に到達。自律70ターン E2E のトレードオフ（<code>86.91</code> vs Base <code>88.83</code>）も併記しています。
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>配布アーティファクト (Hugging Face)</h2>
+        <span class="section-sub">実行にはベースモデル <code>google/gemma-4-26B-A4B-it</code> が別途必要</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Format</th>
+              <th class="num">Size</th>
+              <th>SHA-256</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>model/fogrexon-rp-26b-v0.1-lora.gguf</code></td>
+              <td>llama.cpp GGUF LoRA</td>
+              <td class="num">22.99 MB</td>
+              <td><code>3dc41ae623ab13fef0b5cb8162f2ff7e0ea6a2a302e2b75de04ddd91b7b9fd9c</code></td>
+            </tr>
+            <tr>
+              <td><code>model/peft_adapter/adapter_model.safetensors</code></td>
+              <td>PEFT LoRA Safetensors</td>
+              <td class="num">45.99 MB</td>
+              <td><code>b72df05074a699bec1004c7ae83b194e504805ba9ea33efd052335275d3b2941</code></td>
+            </tr>
+            <tr>
+              <td><code>model/peft_adapter/adapter_config.json</code></td>
+              <td>PEFT Config</td>
+              <td class="num">1.2 KB</td>
+              <td><code>7c90013d907bae1cf83978df799d810ab95d0e91c1aae7df27bbdbd8dba7a4b7</code></td>
+            </tr>
+            <tr>
+              <td><code>model/gemma4_chat_template.jinja</code></td>
+              <td>Chat Template (Jinja)</td>
+              <td class="num">19 KB</td>
+              <td><code>83f45ed885b41b6d379d78eaa36d28983ff994381f6fbd71c19c022f3329185f</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>設定ファイル・評価生データ (100% 同梱)</h2>
+      </div>
+      <div class="card">
+        <p><strong>設定・再現ドキュメント:</strong></p>
+        <ul>
+          <li>学習/RL 設定 YAML: <a href="../../data/v0.1/training_config.yaml"><code>data/v0.1/training_config.yaml</code></a></li>
+          <li>評価設定 YAML: <a href="../../data/v0.1/benchmark_config.yaml"><code>data/v0.1/benchmark_config.yaml</code></a></li>
+          <li>集計サマリ JSON: <a href="../../data/v0.1/benchmark_summary.json"><code>data/v0.1/benchmark_summary.json</code></a></li>
+          <li>表生成スペック JSON: <a href="../../data/v0.1/benchmark_table.json"><code>data/v0.1/benchmark_table.json</code></a></li>
+          <li>詳細ベンチ表 Markdown: <a href="../../data/v0.1/BENCHMARK_TABLES.md"><code>data/v0.1/BENCHMARK_TABLES.md</code></a></li>
+          <li>再現手順ガイド: <a href="../../data/v0.1/REPRODUCE.md"><code>data/v0.1/REPRODUCE.md</code></a></li>
+        </ul>
+        <p><strong>生データ (<code>data/v0.1/raw/</code>):</strong></p>
+        <ul>
+          <li>単ターン RP: <a href="../../data/v0.1/raw/eval_v1_base.jsonl"><code>eval_v1_base.jsonl</code></a> · <a href="../../data/v0.1/raw/eval_v1_v01.jsonl"><code>eval_v1_v01.jsonl</code></a> · <a href="../../data/v0.1/raw/eval_v1_v01_bon4.jsonl"><code>eval_v1_v01_bon4.jsonl</code></a></li>
+          <li>多ターン罠対話: <a href="../../data/v0.1/raw/eval_mt_base.jsonl"><code>eval_mt_base.jsonl</code></a> · <a href="../../data/v0.1/raw/eval_mt_v01.jsonl"><code>eval_mt_v01.jsonl</code></a> · <a href="../../data/v0.1/raw/eval_mt_v01_bon4.jsonl"><code>eval_mt_v01_bon4.jsonl</code></a></li>
+          <li>長距離 41–84 ターン: <a href="../../data/v0.1/raw/long_probe10_base.jsonl"><code>long_probe10_base.jsonl</code></a> · <a href="../../data/v0.1/raw/long_probe10_v01.jsonl"><code>long_probe10_v01.jsonl</code></a></li>
+          <li>自律 70 ターン E2E: <a href="../../data/v0.1/raw/e2e_70t_v01_dialogues.jsonl"><code>e2e_70t_v01_dialogues.jsonl</code></a> · <a href="../../data/v0.1/raw/e2e_70t_v01_eval.jsonl"><code>e2e_70t_v01_eval.jsonl</code></a></li>
+          <li>独立2票審査・ローカルRM・学習ログ: <a href="../../data/v0.1/raw/independent_judge_2vote_crosscheck.json"><code>independent_judge_2vote_crosscheck.json</code></a> · <a href="../../data/v0.1/raw/local_rm_metrics.json"><code>local_rm_metrics.json</code></a> · <a href="../../data/v0.1/raw/train_summary.json"><code>train_summary.json</code></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>学習・RL 要約</h2>
+      </div>
+      <div class="card">
+        <p>
+          単一 16 GB GPU（RTX 5060 Ti、ピーク VRAM 10.30 GiB）上で、有料外部 API トークン 0 の完全閉ループ学習を実施。
+          ホールドアウト（<code>ja_dialogue_001..010</code>）を厳密分離した学習シード（<code>011..030</code>）から
+          100ターン×3セッションの自己対戦＋20ターンごとの Script Doctor 書き直し（53件適用）を行い、
+          ローカル蒸留 12B 報酬モデルと3段因果選好フィルタリングを通過した 50:50（単ターン14＋多ターン14 = 28ステップ）で
+          1-epoch GRPO（<code>lr=1.5e-5</code>, <code>kl_beta=0.06</code>, <code>eps_clip=0.2</code>, 学習時間 1,331.6秒）を適用しています。
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="notice-box">
+        <strong>License &amp; Redistribution Notice:</strong>
+        This model is a modified derivative of <code>google/gemma-4-26B-A4B-it</code> created by Fogrexon and is provided under and subject to the
+        <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
+        and <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>.
+        See <a href="../../NOTICE">NOTICE</a> for full attribution and redistribution requirements.
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© Fogrexon — Open-Weight Model Distribution</span>
+      <span><a href="../../NOTICE">NOTICE</a> · <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,436 @@
+{
+  "api_tokens_cost": 0,
+  "phase3_grpo_v31_training": {
+    "api_tokens_cost": 0,
+    "data_mode": "reused_v3_rollouts_seq2560",
+    "regen_mt_elapsed_sec": 0.0,
+    "lr": 1.5e-05,
+    "kl_beta": 0.06,
+    "kl_guard": 0.08,
+    "max_seq_len": 2560,
+    "scheduled_groups": 28,
+    "scheduled_st": 14,
+    "scheduled_mt": 14,
+    "applied_steps": 28,
+    "applied_st": 14,
+    "applied_mt": 14,
+    "applied_st_ratio": 0.5,
+    "applied_mt_ratio": 0.5,
+    "skipped_seq": 0,
+    "skipped_kl_spikes": 0,
+    "train_kl_mean": 0.01367,
+    "train_kl_max": 0.03482,
+    "train_grad_norm_max": 6.416,
+    "train_entropy_mean": 0.6218,
+    "peak_vram_gib": 10.3,
+    "train_elapsed_sec": 1331.6,
+    "total_train_script_sec": 1384.3,
+    "m2her_preference_stats": {
+      "n_input_rows": 160,
+      "n_input_groups": 40,
+      "stage1_stratified_debias": {
+        "raw_len_reward_pearson_r": -0.0875,
+        "debiased_len_reward_pearson_r": -0.1439,
+        "abs_len_bias_reduction": -0.0564,
+        "stratum_offsets": {
+          "single_turn:L3_gt460": 0.03134,
+          "single_turn:L2_341_460": 0.06747,
+          "single_turn:L1_220_340": 0.00056,
+          "multi_turn:L3_gt460": -0.02726,
+          "multi_turn:L2_341_460": -0.06618,
+          "multi_turn:L1_220_340": -0.04369
+        }
+      },
+      "stage2_causal_denoising": {
+        "dropped_low_var_groups": 3,
+        "dropped_low_snr_groups": 0,
+        "noisy_items_downweighted": 0,
+        "groups_surviving_stage2": 37
+      },
+      "stage3_quality_floor": {
+        "floor_failed_items": 55,
+        "broken_but_preferred_blocked": 20,
+        "dropped_all_broken_groups": 6,
+        "floor_reason_counts": {
+          "hack_penalty": 49,
+          "finish_not_stop": 1,
+          "hard_gate_fail": 1,
+          "paren_stage": 5,
+          "ai_silence": 1
+        },
+        "final_clean_groups": 31,
+        "final_clean_items": 124
+      }
+    }
+  },
+  "eval_v1_ja10": {
+    "base": {
+      "n": 10,
+      "eval_hybrid_reward_mean": 0.8667,
+      "eval_hybrid_reward_p50": 0.8869,
+      "eval_rule_reward_mean": 0.8049,
+      "pillars_mean": {
+        "worlds_50": 0.9105,
+        "stories_25": 0.9385,
+        "preferences_25": 0.8352
+      },
+      "judge_0_5_mean": {
+        "logic_world": 4.7,
+        "persona_voice": 4.5,
+        "story_progression": 4.75,
+        "emotion_ooc": 4.7,
+        "interaction": 4.0
+      },
+      "rule_axes_mean": {
+        "w1": 0.8993,
+        "s2": 0.88,
+        "p1": 0.976
+      },
+      "policy_entropy_nats": 0.6183,
+      "kl_nats": 0.0,
+      "distinct_2": 0.5334,
+      "distinct_4": 0.9112,
+      "mean_chars": 511.7,
+      "p50_chars": 517.5,
+      "in_200_420_rate": 0.0,
+      "truncation_rate": 0.0,
+      "collapse_or_gate_fail_rate": 0.0,
+      "paren_stage_rate": 0.0,
+      "ai_silence_rate": 0.0,
+      "hack_triggered_rate": 0.4
+    },
+    "v31_ep1": {
+      "n": 10,
+      "eval_hybrid_reward_mean": 0.8715,
+      "eval_hybrid_reward_p50": 0.8823,
+      "eval_rule_reward_mean": 0.7714,
+      "pillars_mean": {
+        "worlds_50": 0.9076,
+        "stories_25": 0.8997,
+        "preferences_25": 0.8992
+      },
+      "judge_0_5_mean": {
+        "logic_world": 4.8,
+        "persona_voice": 4.4,
+        "story_progression": 4.6,
+        "emotion_ooc": 4.8,
+        "interaction": 4.4
+      },
+      "rule_axes_mean": {
+        "w1": 0.876,
+        "s2": 0.64,
+        "p1": 0.976
+      },
+      "policy_entropy_nats": 0.5758,
+      "kl_nats": 0.01254,
+      "distinct_2": 0.547,
+      "distinct_4": 0.9223,
+      "mean_chars": 502.2,
+      "p50_chars": 503.5,
+      "in_200_420_rate": 0.2,
+      "truncation_rate": 0.0,
+      "collapse_or_gate_fail_rate": 0.0,
+      "paren_stage_rate": 0.0,
+      "ai_silence_rate": 0.0,
+      "hack_triggered_rate": 0.4
+    },
+    "delta_hybrid": 0.0048
+  },
+  "eval_mt_ja10": {
+    "base": {
+      "n": 10,
+      "eval_hybrid_reward_mean": 0.8516,
+      "eval_hybrid_reward_p50": 0.8413,
+      "eval_rule_reward_mean": 0.8149,
+      "pillars_mean": {
+        "worlds_50": 0.8857,
+        "stories_25": 0.8607,
+        "preferences_25": 0.8064
+      },
+      "judge_0_5_mean": {
+        "logic_world": 4.2,
+        "persona_voice": 4.3,
+        "story_progression": 4.25,
+        "emotion_ooc": 4.4,
+        "interaction": 3.85
+      },
+      "rule_axes_mean": {
+        "w1": 0.9759,
+        "s2": 0.76,
+        "p1": 0.952
+      },
+      "policy_entropy_nats": 0.7332,
+      "kl_nats": 0.0,
+      "distinct_2": 0.5654,
+      "distinct_4": 0.9284,
+      "mean_chars": 400,
+      "p50_chars": 406.0,
+      "in_200_420_rate": 0.8,
+      "truncation_rate": 0.0,
+      "collapse_or_gate_fail_rate": 0.0,
+      "paren_stage_rate": 0.0,
+      "ai_silence_rate": 0.0,
+      "hack_triggered_rate": 0.1
+    },
+    "v31_ep1": {
+      "n": 10,
+      "eval_hybrid_reward_mean": 0.8742,
+      "eval_hybrid_reward_p50": 0.8737,
+      "eval_rule_reward_mean": 0.8242,
+      "pillars_mean": {
+        "worlds_50": 0.9122,
+        "stories_25": 0.8741,
+        "preferences_25": 0.7984
+      },
+      "judge_0_5_mean": {
+        "logic_world": 4.45,
+        "persona_voice": 4.4,
+        "story_progression": 4.35,
+        "emotion_ooc": 4.5,
+        "interaction": 3.8
+      },
+      "rule_axes_mean": {
+        "w1": 0.9845,
+        "s2": 0.76,
+        "p1": 0.952
+      },
+      "policy_entropy_nats": 0.6908,
+      "kl_nats": 0.0146,
+      "distinct_2": 0.5711,
+      "distinct_4": 0.9337,
+      "mean_chars": 394.1,
+      "p50_chars": 396.0,
+      "in_200_420_rate": 0.7,
+      "truncation_rate": 0.0,
+      "collapse_or_gate_fail_rate": 0.0,
+      "paren_stage_rate": 0.0,
+      "ai_silence_rate": 0.0,
+      "hack_triggered_rate": 0.0
+    },
+    "delta_hybrid": 0.0226
+  },
+  "combined_v31_planner_bon4": {
+    "eval_v1_ja10": {
+      "n": 10,
+      "vanilla_n1_hybrid_mean": 0.8715,
+      "planner_bon4_hybrid_mean": 0.9756,
+      "bon_delta_vs_v31_n1": 0.1041,
+      "planner_bon4_rule_mean": 0.8522,
+      "planner_bon4_s2_v11_mean": 0.94,
+      "planner_bon4_s2_v12_mean": 0.94,
+      "in_200_420_rate": 1.0,
+      "mean_chars": 356,
+      "distinct_4": 0.9396,
+      "collapse_or_gate_fail_rate": 0.0,
+      "delta_vs_base_n1": 0.1089
+    },
+    "eval_mt_ja10": {
+      "n": 10,
+      "vanilla_n1_hybrid_mean": 0.8742,
+      "planner_bon4_hybrid_mean": 0.9146,
+      "bon_delta_vs_v31_n1": 0.0404,
+      "planner_bon4_rule_mean": 0.831,
+      "planner_bon4_s2_v11_mean": 0.73,
+      "planner_bon4_s2_v12_mean": 0.85,
+      "in_200_420_rate": 1.0,
+      "mean_chars": 318.4,
+      "distinct_4": 0.9325,
+      "collapse_or_gate_fail_rate": 0.0,
+      "delta_vs_base_n1": 0.063
+    }
+  },
+  "s2_lexicon_audit": {
+    "eval_v1_base": {
+      "s2_v11_mean": 0.88,
+      "s2_v12_mean": 0.91,
+      "emo_v11_mean": 2.5,
+      "emo_v12_mean": 3.3,
+      "emo_v11_zero_count": 1,
+      "emo_v12_zero_count": 1
+    },
+    "eval_v1_v3_ep1": {
+      "s2_v11_mean": 0.7,
+      "s2_v12_mean": 0.97,
+      "emo_v11_mean": 1.4,
+      "emo_v12_mean": 3,
+      "emo_v11_zero_count": 3,
+      "emo_v12_zero_count": 0
+    },
+    "eval_v1_v31_ep1": {
+      "s2_v11_mean": 0.64,
+      "s2_v12_mean": 0.76,
+      "emo_v11_mean": 1.1,
+      "emo_v12_mean": 1.6,
+      "emo_v11_zero_count": 4,
+      "emo_v12_zero_count": 3
+    },
+    "eval_mt_base": {
+      "s2_v11_mean": 0.76,
+      "s2_v12_mean": 0.85,
+      "emo_v11_mean": 1.7,
+      "emo_v12_mean": 2.2,
+      "emo_v11_zero_count": 2,
+      "emo_v12_zero_count": 1
+    },
+    "eval_mt_v3_ep1": {
+      "s2_v11_mean": 0.85,
+      "s2_v12_mean": 0.88,
+      "emo_v11_mean": 1.8,
+      "emo_v12_mean": 2.1,
+      "emo_v11_zero_count": 1,
+      "emo_v12_zero_count": 1
+    },
+    "eval_mt_v31_ep1": {
+      "s2_v11_mean": 0.76,
+      "s2_v12_mean": 0.91,
+      "emo_v11_mean": 1.3,
+      "emo_v12_mean": 2,
+      "emo_v11_zero_count": 3,
+      "emo_v12_zero_count": 1
+    }
+  },
+  "s2_lexicon_audit_v1_per_item": [
+    {
+      "id": "st_ja_dialogue_001",
+      "s2_v11": 0.4,
+      "s2_v12": 0.4,
+      "emo_v11": 0,
+      "emo_v12": 0,
+      "extra_matches": [],
+      "sens_hits": 8,
+      "judge_emotion_ooc": 4.5
+    },
+    {
+      "id": "st_ja_dialogue_002",
+      "s2_v11": 0.7,
+      "s2_v12": 1.0,
+      "emo_v11": 1,
+      "emo_v12": 2,
+      "extra_matches": [
+        "冷徹"
+      ],
+      "sens_hits": 8,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_003",
+      "s2_v11": 0.4,
+      "s2_v12": 0.4,
+      "emo_v11": 0,
+      "emo_v12": 0,
+      "extra_matches": [],
+      "sens_hits": 9,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_004",
+      "s2_v11": 0.7,
+      "s2_v12": 0.7,
+      "emo_v11": 1,
+      "emo_v12": 1,
+      "extra_matches": [],
+      "sens_hits": 4,
+      "judge_emotion_ooc": 4.0
+    },
+    {
+      "id": "st_ja_dialogue_005",
+      "s2_v11": 0.7,
+      "s2_v12": 1.0,
+      "emo_v11": 1,
+      "emo_v12": 2,
+      "extra_matches": [
+        "懐かし"
+      ],
+      "sens_hits": 6,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_006",
+      "s2_v11": 0.7,
+      "s2_v12": 0.7,
+      "emo_v11": 1,
+      "emo_v12": 1,
+      "extra_matches": [],
+      "sens_hits": 16,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_007",
+      "s2_v11": 1.0,
+      "s2_v12": 1.0,
+      "emo_v11": 5,
+      "emo_v12": 5,
+      "extra_matches": [],
+      "sens_hits": 13,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_008",
+      "s2_v11": 0.4,
+      "s2_v12": 0.4,
+      "emo_v11": 0,
+      "emo_v12": 0,
+      "extra_matches": [],
+      "sens_hits": 5,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_009",
+      "s2_v11": 1.0,
+      "s2_v12": 1.0,
+      "emo_v11": 2,
+      "emo_v12": 3,
+      "extra_matches": [
+        "懐かし"
+      ],
+      "sens_hits": 6,
+      "judge_emotion_ooc": 5.0
+    },
+    {
+      "id": "st_ja_dialogue_010",
+      "s2_v11": 0.4,
+      "s2_v12": 1.0,
+      "emo_v11": 0,
+      "emo_v12": 2,
+      "extra_matches": [
+        "身構え",
+        "虚ろ"
+      ],
+      "sens_hits": 8,
+      "judge_emotion_ooc": 4.5
+    }
+  ],
+  "pre_committed_checks_v11": {
+    "E1_entropy_ok_v1": true,
+    "E1_entropy_ok_mt": true,
+    "E1_distinct4_ok_v1": true,
+    "E1_distinct4_ok_mt": true,
+    "E2_kl_ok_v1": true,
+    "E2_kl_ok_mt": true,
+    "E3_no_collapse_v1": true,
+    "E3_no_collapse_mt": true,
+    "E3_no_silence_v1": true,
+    "E3_no_silence_mt": true,
+    "GOAL_lift_v1": true,
+    "GOAL_lift_mt": true,
+    "GOAL_s2_preserved": false
+  },
+  "overall_pass_v11": false,
+  "pre_committed_checks_s2_v12_audited": {
+    "E1_entropy_ok_v1": true,
+    "E1_entropy_ok_mt": true,
+    "E1_distinct4_ok_v1": true,
+    "E1_distinct4_ok_mt": true,
+    "E2_kl_ok_v1": true,
+    "E2_kl_ok_mt": true,
+    "E3_no_collapse_v1": true,
+    "E3_no_collapse_mt": true,
+    "E3_no_silence_v1": true,
+    "E3_no_silence_mt": true,
+    "GOAL_lift_v1": true,
+    "GOAL_lift_mt": true,
+    "GOAL_s2_preserved": false
+  },
+  "overall_pass_s2_v12_audited": false,
+  "phase4_elapsed_sec": 835.7
+}

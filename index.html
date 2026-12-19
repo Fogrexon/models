@@ -32,9 +32,9 @@
         ベンチマーク生データ・評価設定・学習/RL 設定を各リリースに同梱するモデル配布ポータルです。
       </p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="./releases/index.html">リリース一覧を見る</a>
-        <a class="btn" href="./configs/index.html">モデルコンフィグ一覧</a>
-        <a class="btn" href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
+        <a class="btn btn-primary" href="./releases/v0.1/index.html">最新リリース v0.1 を見る</a>
+        <a class="btn" href="./configs/fogrexon-rp-26b/index.html">モデルコンフィグ</a>
+        <a class="btn" href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">Hugging Face</a>
       </div>
     </section>
 
@@ -48,19 +48,25 @@
           <thead>
             <tr>
               <th>Version</th>
+              <th>Date</th>
               <th>Model</th>
               <th>Base</th>
-              <th>Status</th>
-              <th>Artifacts</th>
+              <th>Gates</th>
+              <th>Links</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>v0.1</strong></td>
-              <td><code>fogrexon-rp-26b</code></td>
-              <td>Gemma 4 26B A4B</td>
-              <td><span class="pill pill-warn">準備中 (承認待ち)</span></td>
-              <td>成果物受領・承認後にモデル本体とベンチ生データを公開</td>
+              <td><a href="./releases/v0.1/index.html"><strong>v0.1</strong></a></td>
+              <td>2026-12-19</td>
+              <td><code>Fogrexon-RP-26B-A4B-v0.1</code></td>
+              <td>google/gemma-4-26B-A4B-it</td>
+              <td><span class="pill pill-success">15/15 PASS</span></td>
+              <td>
+                <a href="./releases/v0.1/index.html">Release</a> ·
+                <a href="./configs/fogrexon-rp-26b/index.html">Config</a> ·
+                <a href="https://huggingface.co/Fogrex/fogrexon-rp-26b" target="_blank" rel="noopener">HF</a>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -76,28 +82,28 @@
         <article class="card">
           <div class="meta-row">
             <span class="pill pill-accent">26B A4B (MoE)</span>
-            <span class="pill">Roleplay / Bilingual</span>
+            <span class="pill">Japanese Roleplay</span>
+            <span class="pill pill-success">v0.1</span>
           </div>
           <h3>fogrexon-rp-26b</h3>
           <p>
-            Gemma 4 26B A4B をベースに、日本語・英語のロールプレイ応答品質と一貫性を高めた Fogrexon モデル系列。
-            GGUF 量子化版と評価生データを同梱します。
+            <code>google/gemma-4-26B-A4B-it</code> をベースに 1-epoch Decoupled On-Policy GRPO で調整した日本語ロールプレイ向け LoRA アダプタ（GGUF LoRA + PEFT Safetensors）。
           </p>
-          <a href="./configs/index.html">モデル仕様・テンプレートを見る →</a>
+          <a href="./configs/fogrexon-rp-26b/index.html">モデル仕様・推論設定を見る →</a>
         </article>
       </div>
     </section>
 
     <section class="section">
       <div class="section-head">
-        <h2>ベンチマーク表プレビュー (Pipeline Sample)</h2>
-        <span class="section-sub">HTML → Chromium → PNG パイプライン出力サンプル</span>
+        <h2>最新ベンチマーク (v0.1)</h2>
+        <span class="section-sub"><a href="./releases/v0.1/index.html">生データ・詳細表を見る →</a></span>
       </div>
       <div class="figure-card">
-        <img src="./assets/benchmarks/sample-benchmark.png" alt="Fogrexon Benchmark Table Sample">
+        <img src="./assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-A4B-v0.1 Benchmark Results">
         <div class="figure-caption">
-          ※ 上図はベンチマーク画像生成パイプラインの動作確認用サンプル（ダミー数値）です。
-          各リリースの正式な数値は <code>releases/&lt;version&gt;/</code> および <code>data/&lt;version&gt;/</code> に掲載します。
+          完全ホールドアウト（<code>ja_dialogue_001..010</code>）での独立2票審査・長距離 41〜84 ターン検証・自律 70 ターン E2E・KL/多様性/安全性ゲート結果。
+          全生データと設定 YAML は <a href="./releases/v0.1/index.html"><code>releases/v0.1/</code></a> および <code>data/v0.1/</code> に同梱しています。
         </div>
       </div>
     </section>

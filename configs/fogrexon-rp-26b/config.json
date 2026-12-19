@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "brand": "Fogrexon",
+  "model_id": "Fogrex/fogrexon-rp-26b",
+  "model_name": "Fogrexon-RP-26B-A4B-v0.1",
+  "model_slug": "fogrexon-rp-26b",
+  "latest_version": "v0.1",
+  "release_date": "2026-12-19",
+  "base_model": "google/gemma-4-26B-A4B-it",
+  "architecture": {
+    "family": "gemma4",
+    "model_class": "Gemma4ForCausalLM",
+    "total_parameters": "26B",
+    "active_parameters": "4B (MoE)",
+    "adapter": {
+      "type": "LoRA",
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.0,
+      "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]
+    }
+  },
+  "languages": ["ja"],
+  "license": {
+    "name": "Gemma Terms of Use",
+    "url": "https://ai.google.dev/gemma/terms",
+    "prohibited_use_policy": "https://ai.google.dev/gemma/prohibited_use_policy"
+  },
+  "recommended_inference": {
+    "base_gguf": "gemma4-26b-a4b-it-qat-q4_0.gguf",
+    "temperature": 0.7,
+    "top_p": 0.95,
+    "repeat_penalty": 1.15,
+    "max_tokens": 512,
+    "ctx_size": 8192,
+    "kv_cache_type": "q8_0",
+    "reasoning": "off",
+    "chat_template_file": "model/gemma4_chat_template.jinja"
+  },
+  "artifacts": [
+    {
+      "path": "model/fogrexon-rp-26b-v0.1-lora.gguf",
+      "format": "gguf-lora",
+      "size_bytes": 22994624,
+      "sha256": "3dc41ae623ab13fef0b5cb8162f2ff7e0ea6a2a302e2b75de04ddd91b7b9fd9c"
+    },
+    {
+      "path": "model/peft_adapter/adapter_model.safetensors",
+      "format": "peft-safetensors",
+      "size_bytes": 45988016,
+      "sha256": "b72df05074a699bec1004c7ae83b194e504805ba9ea33efd052335275d3b2941"
+    },
+    {
+      "path": "model/peft_adapter/adapter_config.json",
+      "format": "peft-config",
+      "sha256": "7c90013d907bae1cf83978df799d810ab95d0e91c1aae7df27bbdbd8dba7a4b7"
+    },
+    {
+      "path": "model/gemma4_chat_template.jinja",
+      "format": "jinja-chat-template",
+      "sha256": "83f45ed885b41b6d379d78eaa36d28983ff994381f6fbd71c19c022f3329185f"
+    }
+  ]
+}

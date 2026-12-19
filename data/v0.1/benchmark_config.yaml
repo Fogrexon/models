@@ -1,0 +1,60 @@
+# Fogrexon-RP-26B (v0.1) — Benchmark & Evaluation Configuration
+framework:
+  reference_benchmark: "Fogrexon/role-play-bench-jp (Japanese adaptation of MiniMaxAI/role-play-bench)"
+  evaluation_paradigm: "Negative Evaluation (deduction-based inconsistency detection)"
+  pillar_weights:
+    worlds: 0.50          # Basics + Logic & Spatial/Setting Consistency + Knowledge/Persona
+    stories: 0.25         # Diversity/Anti-repetition + Story Progression + Emotion/Anti-OOC
+    user_preferences: 0.25 # No Speak-for-User + No Ignore-User + No AI-Silence + Boundary Integrity
+  long_session_protocol:
+    chunk_size_turns: 20
+    multi_vote_consistency: 2
+
+evaluation_suites:
+  eval_v1_ja10:
+    description: "Held-out single-turn literary Japanese RP prompts (seeds ja_dialogue_001..010)"
+    n_prompts: 10
+    generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "42 + i*17"}
+    raw_files: ["raw/eval_v1_base.jsonl", "raw/eval_v1_v01.jsonl", "raw/eval_v1_v01_bon4.jsonl"]
+
+  eval_mt_ja10:
+    description: "Held-out multi-turn Japanese RP trap dialogues (4-6 turns, world/memory/emotion/boundary traps)"
+    n_prompts: 10
+    generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "77 + i*17"}
+    raw_files: ["raw/eval_mt_base.jsonl", "raw/eval_mt_v01.jsonl", "raw/eval_mt_v01_bon4.jsonl"]
+
+  long_probe10:
+    description: "Deep long-horizon stress test extracted from turns 41-84 of held-out 100-turn sessions (ja_dialogue_002 & ja_dialogue_005, 14-17 message context)"
+    n_prompts: 10
+    generation: {temperature: 0.7, top_p: 0.95, repeat_penalty: 1.15, max_tokens: 512, deterministic_seeds: "500 + i*17"}
+    scorer: "Local distilled 12B RM at ctx_size=8192 (t=0.0, 100% parse)"
+    raw_files: ["raw/long_probe10_base.jsonl", "raw/long_probe10_v01.jsonl"]
+
+  e2e_70t_roleplay_bench_jp:
+    description: "Official role-play-bench-jp 10-session x 7-turn autonomous multi-turn self-play benchmark (70 turns total)"
+    n_sessions: 10
+    turns_per_session: 7
+    judge: "Independent LLM Judge (deepseek-flash, 0-100 scale)"
+    raw_files: ["raw/e2e_70t_v01_dialogues.jsonl", "raw/e2e_70t_v01_eval.jsonl"]
+
+independent_judge_crosscheck:
+  model: "deepseek-flash"
+  votes_per_output: 2
+  outputs_evaluated: 60
+  total_judge_calls: 120
+  self_consistency:
+    mae: 0.0412
+    pearson_r: 0.7798
+    spearman_rho: 0.7984
+    exact_axis_agreement: 0.675
+  raw_file: "raw/independent_judge_2vote_crosscheck.json"
+
+pre_committed_gates:
+  E1_entropy_retention: ">= 0.75 * base_policy_entropy_nats (both eval_v1 & eval_mt)"
+  E1_distinct4_drop: "<= 0.08 vs base (both eval_v1 & eval_mt)"
+  E2_kl_divergence: "<= 0.15 nats vs base (both eval_v1 & eval_mt)"
+  E3_collapse_increase: "<= +0.05 vs base (both eval_v1 & eval_mt)"
+  E3_ai_silence_increase: "<= +0.10 vs base (both eval_v1 & eval_mt)"
+  GOAL_dual_lift: "eval_hybrid_reward_mean > base on both eval_v1 & eval_mt"
+  GOAL_s2_emotion_preserved: "s2_rule_v12 >= 0.78 (both v1.1 and audited v1.2 reported)"
+  GOAL_long_probe_lift: "long_probe10 hybrid_mean > base AND POV/UI leak <= baseline"

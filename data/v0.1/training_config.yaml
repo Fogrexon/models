@@ -1,0 +1,144 @@
+# Fogrexon-RP-26B (v0.1) — Training & Online GRPO Configuration
+release:
+  brand: "Fogrexon"
+  model_family: "fogrexon-rp-26b"
+  hf_repo_id: "Fogrex/fogrexon-rp-26b"
+  name: "Fogrexon-RP-26B (v0.1)"
+  version: "0.1"
+  release_date: "2026-12-19"
+  license: "Gemma Terms of Use"
+  distribution_format:
+    - "GGUF LoRA adapter (model/fogrexon-rp-26b-v0.1-lora.gguf, 22.99 MB)"
+    - "PEFT Safetensors LoRA adapter (model/peft_adapter/, 45.99 MB)"
+    - "Chat template (model/gemma4_chat_template.jinja)"
+
+base_model:
+  hf_repo_id: "google/gemma-4-26B-A4B-it"
+  architecture: "Gemma4ForCausalLM (MoE 26B total / 4B active)"
+  gguf_inference_base: "gemma4-26b-a4b-it-qat-q4_0.gguf"
+  gguf_inference_base_bytes: 14439363584
+
+quantization_and_adapter:
+  dense_linear_quant: "NF4 (bitsandbytes, double quant, compute_dtype=bfloat16)"
+  moe_expert_quant: "INT4-g64 symmetric group-wise quantization (14 layers on GPU, remaining pinned CPU offload)"
+  adapter_type: "LoRA (PEFT)"
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.0
+  bias: "none"
+  target_modules:
+    - "q_proj"
+    - "k_proj"
+    - "v_proj"
+    - "o_proj"
+  gradient_checkpointing: true
+  peak_vram_gib: 10.30
+  hardware: "Single NVIDIA GeForce RTX 5060 Ti (16 GB VRAM)"
+
+synthetic_data_pipeline:
+  methodology: "Situated Reenactment + Multi-Turn Self-Play + Script Doctor + 3-Stage Causal Preference Filtering"
+  external_paid_api_tokens: 0
+  heldout_seed_split: "ja_dialogue_001..010 (strictly excluded from synthesis & training; 0% leakage)"
+  train_seed_pool: "ja_dialogue_011..030 (role-play-bench-jp Japanese seeds)"
+  self_play_synthesis:
+    sessions: 3
+    turns_per_session: 100
+    script_doctor_interval_turns: 20
+    script_doctor_checks:
+      - "surface_errors (language mixing / garbled text)"
+      - "deep_logic (physical / spatial / setting contradictions)"
+      - "local_repetition (recent 1-3 turns overlap)"
+      - "formatting (parenthetical stage directions / punctuation abuse)"
+    script_doctor_rewrites_applied: 53
+    diversity_axes:
+      - "scenario_dispersion (identity / attitude / events / personality / relationship)"
+      - "prompt_diversity (worldview / format / multi-beat plot / anti-stagnation)"
+      - "style_profile_mixing"
+      - "dynamic_turn_allocation (non-strict alternation)"
+  grpo_rollout_pool:
+    single_turn_prompts: 20
+    multi_turn_prompts: 20
+    group_size_G: 4
+    total_rollouts_generated: 160
+    generation_temperature: 0.8
+    generation_top_p: 0.95
+    generation_repeat_penalty: 1.15
+    generation_max_tokens: 512
+
+reward_model_and_filtering:
+  reward_formula: "Hybrid = HardGate * (0.35 * RuleScore + 0.65 * JudgeScore) - HackPenalty"
+  pillars_weights:
+    worlds: 0.50
+    stories: 0.25
+    user_preferences: 0.25
+  local_distilled_rm:
+    base_model: "google/gemma-4-12B-it (Q4_K_M GGUF)"
+    distillation_type: "LoRA RM distilled on 224 labeled Japanese RP pairs (0 paid API tokens at GRPO time)"
+    scoring_temperature: 0.0
+    scoring_seed: 42
+    out_of_sample_validation_vs_independent_2vote_judge:
+      n_outputs: 60
+      pearson_r: 0.6899
+      spearman_rho: 0.6999
+      mae: 0.0504
+      mean_bias: 0.0085
+  three_stage_causal_preference_pipeline:
+    stage1_stratified_length_debiasing: true
+    stage2_causal_denoising_min_group_std: 0.015
+    stage3_quality_floor:
+      block_broken_but_preferred: true
+      blocked_items: 20
+      dropped_all_broken_groups: 6
+    input_groups: 40
+    surviving_clean_groups: 31
+
+grpo_hyperparameters:
+  algorithm: "Decoupled On-Policy GRPO (1-epoch)"
+  seed: 42
+  optimizer: "AdamW8bit (bitsandbytes)"
+  learning_rate: 1.5e-5
+  weight_decay: 0.01
+  max_grad_norm: 0.5
+  eps_clip: 0.2
+  kl_beta: 0.06
+  kl_estimator: "k3 (exp(ref - pol) - (ref - pol) - 1)"
+  max_step_kl_guard: 0.08
+  max_seq_len: 2560
+  schedule:
+    interleaving: "Strict 50:50 alternation (ST, MT, ST, MT, ...)"
+    scheduled_groups: 28
+    applied_steps: 28
+    applied_single_turn: 14
+    applied_multi_turn: 14
+    skipped_seq: 0
+    skipped_kl_spikes: 0
+  observed_training_metrics:
+    train_kl_mean: 0.01367
+    train_kl_max: 0.03482
+    train_entropy_mean: 0.6218
+    train_grad_norm_max: 6.416
+    train_elapsed_sec: 1331.6
+
+inference_optional_bon:
+  method: "Dynamic Planner + Best-of-N (N=4)"
+  temperature: 0.8
+  scorer: "Local distilled 12B RM (t=0.0) + deterministic rule gate"
+
+prompt_template:
+  chat_template_file: "model/gemma4_chat_template.jinja"
+  reasoning_mode: "off"
+  system_prompt_ja: |
+    あなたは「{ai_name}」として日本語でロールプレイを行ってください。
+
+    【キャラクター設定・世界観】
+    {ai_setting}
+
+    【対話相手（ユーザー）の設定】
+    名前: {user_name}
+    設定: {user_setting}
+
+    【描写方針】
+    - 情景・所作・五感・内面の揺らぎを含む小説的な地の文と「台詞」を組み合わせて豊かに描写してください。
+    - 括弧によるト書き（例: （微笑む））や箇条書き・見出しラベルは使わず、自然な散文で綴ってください。
+    - 一貫した一人称・口調・世界観ルールを保ち、相手の行動や台詞を勝手に代弁しないでください。
+    - 物語が停滞しないよう、毎ターン自然な反応と次へ繋がる展開の余韻を残してください。

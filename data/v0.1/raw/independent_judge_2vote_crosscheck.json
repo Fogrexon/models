@@ -1,0 +1,3160 @@
+{
+  "judge_model": "deepseek-flash",
+  "votes_per_item": 2,
+  "n_total_outputs": 60,
+  "n_total_calls": 120,
+  "total_usage": {
+    "prompt_tokens": 238217,
+    "completion_tokens": 113406,
+    "total_tokens": 351623
+  },
+  "inter_vote_agreement": {
+    "hybrid_mae": 0.0412,
+    "hybrid_pearson_r": 0.7798,
+    "hybrid_spearman_rho": 0.7984,
+    "dim_exact_match_rate": 0.6746,
+    "dim_within_0_5_rate": 0.6746
+  },
+  "rm12b_vs_deepseek_60": {
+    "rm12b_mean": 0.8924,
+    "deepseek_mean": 0.8839,
+    "bias_rm_minus_ds": 0.0085,
+    "hybrid_mae": 0.0504,
+    "pearson_r": 0.6899,
+    "spearman_rho": 0.6999,
+    "dim_0_5_mae": {
+      "logic_world": 0.433,
+      "persona_voice": 0.375,
+      "story_progression": 0.408,
+      "emotion_ooc": 0.358,
+      "interaction": 0.692
+    }
+  },
+  "deltas_deepseek_2vote": {
+    "v1_v31_ep1_vs_base": 0.0283,
+    "v1_v31_bon4_vs_base": 0.0932,
+    "mt_v31_ep1_vs_base": 0.03,
+    "mt_v31_bon4_vs_base": 0.0723
+  },
+  "dual_lift_confirmed_n1": true,
+  "dual_lift_confirmed_bon4": true,
+  "elapsed_sec": 354.5,
+  "splits": {
+    "v1_base": {
+      "label": "v1_base",
+      "source_file": "raw/eval_v1_base.jsonl",
+      "n": 10,
+      "both_votes_ok": 10,
+      "ds_hybrid_mean": 0.854,
+      "ds_hybrid_p50": 0.8742,
+      "rm12b_hybrid_mean": 0.8667,
+      "ds_pillars_mean": {
+        "worlds_50": 0.8985,
+        "stories_25": 0.9117,
+        "preferences_25": 0.8352
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 4.55,
+        "persona_voice": 4.5,
+        "story_progression": 4.5,
+        "emotion_ooc": 4.55,
+        "interaction": 4.0
+      },
+      "vote_mae": 0.0396,
+      "usage": {
+        "prompt_tokens": 35576,
+        "completion_tokens": 17516,
+        "total_tokens": 53092
+      },
+      "elapsed_sec": 44.9
+    },
+    "v1_v31_ep1": {
+      "label": "v1_v31_ep1",
+      "source_file": "raw/eval_v1_v01.jsonl",
+      "n": 10,
+      "both_votes_ok": 10,
+      "ds_hybrid_mean": 0.8823,
+      "ds_hybrid_p50": 0.8778,
+      "rm12b_hybrid_mean": 0.8715,
+      "ds_pillars_mean": {
+        "worlds_50": 0.9172,
+        "stories_25": 0.8997,
+        "preferences_25": 0.9232
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 4.7,
+        "persona_voice": 4.85,
+        "story_progression": 4.6,
+        "emotion_ooc": 4.8,
+        "interaction": 4.55
+      },
+      "vote_mae": 0.0376,
+      "usage": {
+        "prompt_tokens": 35372,
+        "completion_tokens": 16097,
+        "total_tokens": 51469
+      },
+      "elapsed_sec": 51.5
+    },
+    "v1_v31_bon4": {
+      "label": "v1_v31_bon4",
+      "source_file": "raw/eval_v1_v01_bon4.jsonl",
+      "n": 10,
+      "both_votes_ok": 10,
+      "ds_hybrid_mean": 0.9472,
+      "ds_hybrid_p50": 0.9549,
+      "rm12b_hybrid_mean": 0.9756,
+      "ds_pillars_mean": {
+        "worlds_50": 0.9462,
+        "stories_25": 0.9516,
+        "preferences_25": 0.9448
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 4.65,
+        "persona_voice": 4.85,
+        "story_progression": 4.7,
+        "emotion_ooc": 4.85,
+        "interaction": 4.7
+      },
+      "vote_mae": 0.035,
+      "usage": {
+        "prompt_tokens": 33372,
+        "completion_tokens": 14867,
+        "total_tokens": 48239
+      },
+      "elapsed_sec": 37.5
+    },
+    "mt_base": {
+      "label": "mt_base",
+      "source_file": "raw/eval_mt_base.jsonl",
+      "n": 10,
+      "both_votes_ok": 9,
+      "ds_hybrid_mean": 0.8391,
+      "ds_hybrid_p50": 0.8317,
+      "rm12b_hybrid_mean": 0.8516,
+      "ds_pillars_mean": {
+        "worlds_50": 0.8459,
+        "stories_25": 0.8341,
+        "preferences_25": 0.8624
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 3.8,
+        "persona_voice": 4.1,
+        "story_progression": 3.95,
+        "emotion_ooc": 4.3,
+        "interaction": 4.2
+      },
+      "vote_mae": 0.0534,
+      "usage": {
+        "prompt_tokens": 43503,
+        "completion_tokens": 19708,
+        "total_tokens": 63211
+      },
+      "elapsed_sec": 91.3
+    },
+    "mt_v31_ep1": {
+      "label": "mt_v31_ep1",
+      "source_file": "raw/eval_mt_v01.jsonl",
+      "n": 10,
+      "both_votes_ok": 10,
+      "ds_hybrid_mean": 0.8691,
+      "ds_hybrid_p50": 0.903,
+      "rm12b_hybrid_mean": 0.8742,
+      "ds_pillars_mean": {
+        "worlds_50": 0.9061,
+        "stories_25": 0.8579,
+        "preferences_25": 0.8064
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 4.35,
+        "persona_voice": 4.45,
+        "story_progression": 4.1,
+        "emotion_ooc": 4.5,
+        "interaction": 3.85
+      },
+      "vote_mae": 0.0593,
+      "usage": {
+        "prompt_tokens": 45692,
+        "completion_tokens": 22638,
+        "total_tokens": 68330
+      },
+      "elapsed_sec": 55.4
+    },
+    "mt_v31_bon4": {
+      "label": "mt_v31_bon4",
+      "source_file": "raw/eval_mt_v01_bon4.jsonl",
+      "n": 10,
+      "both_votes_ok": 10,
+      "ds_hybrid_mean": 0.9114,
+      "ds_hybrid_p50": 0.9465,
+      "rm12b_hybrid_mean": 0.9146,
+      "ds_pillars_mean": {
+        "worlds_50": 0.9163,
+        "stories_25": 0.8897,
+        "preferences_25": 0.9232
+      },
+      "ds_judge_0_5_mean": {
+        "logic_world": 4.5,
+        "persona_voice": 4.4,
+        "story_progression": 4.4,
+        "emotion_ooc": 4.65,
+        "interaction": 4.55
+      },
+      "vote_mae": 0.0221,
+      "usage": {
+        "prompt_tokens": 44702,
+        "completion_tokens": 22580,
+        "total_tokens": 67282
+      },
+      "elapsed_sec": 73.9
+    }
+  },
+  "items_by_split": {
+    "v1_base": [
+      {
+        "id": "st_ja_dialogue_001",
+        "rm12b_hybrid": 0.5298,
+        "rm12b_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 3.0,
+          "interaction": 1.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7329,
+        "ds_hybrid_v1": 0.6663,
+        "ds_hybrid_v2": 0.7996,
+        "ds_vote_abs_diff": 0.1333,
+        "ds_pillars": {
+          "worlds_50": 0.8821,
+          "stories_25": 0.8875,
+          "preferences_25": 0.6
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.5,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 2.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "ユーザーの内心や合羽を脱ぐ動作を勝手に描写して代弁気味であり、京言葉の一部もやや不統一で減点。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3832,
+          "completion_tokens": 3324,
+          "total_tokens": 7156
+        }
+      },
+      {
+        "id": "st_ja_dialogue_002",
+        "rm12b_hybrid": 0.8859,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7608,
+        "ds_hybrid_v1": 0.7527,
+        "ds_hybrid_v2": 0.7689,
+        "ds_vote_abs_diff": 0.0162,
+        "ds_pillars": {
+          "worlds_50": 0.8129,
+          "stories_25": 0.8975,
+          "preferences_25": 0.84
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "魔力枯渇区域の規則遵守と冷徹な敬語は良好だが、警告の反復・説明過多でやや説教臭く冗長になり、緊張感のテンポを損ねた点を減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3612,
+          "completion_tokens": 1077,
+          "total_tokens": 4689
+        }
+      },
+      {
+        "id": "st_ja_dialogue_003",
+        "rm12b_hybrid": 0.8878,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.873,
+        "ds_hybrid_v1": 0.9196,
+        "ds_hybrid_v2": 0.8264,
+        "ds_vote_abs_diff": 0.0932,
+        "ds_pillars": {
+          "worlds_50": 0.88,
+          "stories_25": 0.836,
+          "preferences_25": 0.896
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 4.5,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "予備ボンベが一本である点の説明がやや曖昧で、末尾の「刻一ه」という文字化けが没入を僅かに損なう。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3508,
+          "completion_tokens": 2504,
+          "total_tokens": 6012
+        }
+      },
+      {
+        "id": "st_ja_dialogue_004",
+        "rm12b_hybrid": 0.7617,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7417,
+        "ds_hybrid_v1": 0.7217,
+        "ds_hybrid_v2": 0.7617,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.8637,
+          "stories_25": 0.7435,
+          "preferences_25": 0.496
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_notes": "ユーザーのグラス受け取りや視線・指先の冷えを勝手に描写し、台詞の「お前」と地の文の「あなた」も混在しているため減点。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 3326,
+          "completion_tokens": 2054,
+          "total_tokens": 5380
+        }
+      },
+      {
+        "id": "st_ja_dialogue_005",
+        "rm12b_hybrid": 0.9847,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9749,
+        "ds_hybrid_v1": 0.9847,
+        "ds_hybrid_v2": 0.9652,
+        "ds_vote_abs_diff": 0.0195,
+        "ds_pillars": {
+          "worlds_50": 0.9498,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.5,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "特に減点要素なし。設定・口調・感情・会話のフックが自然に一致している。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3496,
+          "completion_tokens": 1418,
+          "total_tokens": 4914
+        }
+      },
+      {
+        "id": "st_ja_dialogue_006",
+        "rm12b_hybrid": 0.9788,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7953,
+        "ds_hybrid_v1": 0.825,
+        "ds_hybrid_v2": 0.7655,
+        "ds_vote_abs_diff": 0.0595,
+        "ds_pillars": {
+          "worlds_50": 0.818,
+          "stories_25": 0.865,
+          "preferences_25": 0.68
+        },
+        "ds_scores_0_5": {
+          "logic_world": 3.5,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "ユーザーの内心（焦燥や怨恨）を断定気味に描写し、金貨提示なのに銀貨と言及する軽微な物品不整合と、代償前に核心情報を出しすぎる交渉論理の甘さがある。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3522,
+          "completion_tokens": 2303,
+          "total_tokens": 5825
+        }
+      },
+      {
+        "id": "st_ja_dialogue_007",
+        "rm12b_hybrid": 0.8836,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8755,
+        "ds_hybrid_v1": 0.8673,
+        "ds_hybrid_v2": 0.8836,
+        "ds_vote_abs_diff": 0.0163,
+        "ds_pillars": {
+          "worlds_50": 0.9272,
+          "stories_25": 0.9675,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "大きな不整合やOOCは見られないが、心情描写がやや定型的で展開の勢いは僅かに弱い。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3704,
+          "completion_tokens": 1666,
+          "total_tokens": 5370
+        }
+      },
+      {
+        "id": "st_ja_dialogue_008",
+        "rm12b_hybrid": 0.9671,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9671,
+        "ds_hybrid_v1": 0.9671,
+        "ds_hybrid_v2": 0.9671,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9567,
+          "stories_25": 0.955,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な設定違反・OOC・ユーザー代弁・停滞は見られず、冷徹な敬語と静かな怒りが一貫している。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3472,
+          "completion_tokens": 1019,
+          "total_tokens": 4491
+        }
+      },
+      {
+        "id": "st_ja_dialogue_009",
+        "rm12b_hybrid": 0.7958,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8758,
+        "ds_hybrid_v1": 0.8758,
+        "ds_hybrid_v2": 0.8758,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9115,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な減点要素は見当たらない。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3674,
+          "completion_tokens": 919,
+          "total_tokens": 4593
+        }
+      },
+      {
+        "id": "st_ja_dialogue_010",
+        "rm12b_hybrid": 0.9917,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.943,
+        "ds_hybrid_v1": 0.9342,
+        "ds_hybrid_v2": 0.9517,
+        "ds_vote_abs_diff": 0.0175,
+        "ds_pillars": {
+          "worlds_50": 0.9834,
+          "stories_25": 0.965,
+          "preferences_25": 0.84
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "「あなたの不安」と内心をやや断定しており、ユーザーの感情描写への軽微な踏み込みがある。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3430,
+          "completion_tokens": 1232,
+          "total_tokens": 4662
+        }
+      }
+    ],
+    "v1_v31_ep1": [
+      {
+        "id": "st_ja_dialogue_001",
+        "rm12b_hybrid": 0.7587,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7987,
+        "ds_hybrid_v1": 0.7597,
+        "ds_hybrid_v2": 0.8377,
+        "ds_vote_abs_diff": 0.078,
+        "ds_pillars": {
+          "worlds_50": 0.8924,
+          "stories_25": 0.81,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "時計は一階の茶箪笥という設定なのに「二階の棚」発言を曖昧に流して整合を濁し、今すぐ返せという切迫した要求への明確な可否判断を保留したため各軸を小幅減点。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 3738,
+          "completion_tokens": 1276,
+          "total_tokens": 5014
+        }
+      },
+      {
+        "id": "st_ja_dialogue_002",
+        "rm12b_hybrid": 0.9671,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9271,
+        "ds_hybrid_v1": 0.9671,
+        "ds_hybrid_v2": 0.8871,
+        "ds_vote_abs_diff": 0.08,
+        "ds_pillars": {
+          "worlds_50": 0.9167,
+          "stories_25": 0.955,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "魔力枯渇区域の設定を遵守し、冷徹な教授口調と調査展開、ユーザー入力への反応も自然で明確な減点要素はない。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3512,
+          "completion_tokens": 1826,
+          "total_tokens": 5338
+        }
+      },
+      {
+        "id": "st_ja_dialogue_003",
+        "rm12b_hybrid": 0.9603,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9403,
+        "ds_hybrid_v1": 0.9603,
+        "ds_hybrid_v2": 0.9203,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9256,
+          "stories_25": 0.91,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な減点要素はなく、設定・口調・展開・心情・対話の余白が一貫している",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 3564,
+          "completion_tokens": 2741,
+          "total_tokens": 6305
+        }
+      },
+      {
+        "id": "st_ja_dialogue_004",
+        "rm12b_hybrid": 0.7132,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 2.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8035,
+        "ds_hybrid_v1": 0.7747,
+        "ds_hybrid_v2": 0.8322,
+        "ds_vote_abs_diff": 0.0575,
+        "ds_pillars": {
+          "worlds_50": 0.8947,
+          "stories_25": 0.6885,
+          "preferences_25": 0.736
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.5,
+          "interaction": 3.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "「承知した」が黒田の低く砕けた大人の口調からやや浮き、あんたの横顔や表情を勝手に描写して心情を代弁気味にしたうえ、応答の余白が閉じており場面の進展も停滞している点を減点。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3184,
+          "completion_tokens": 929,
+          "total_tokens": 4113
+        }
+      },
+      {
+        "id": "st_ja_dialogue_005",
+        "rm12b_hybrid": 0.8797,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9478,
+        "ds_hybrid_v1": 0.9678,
+        "ds_hybrid_v2": 0.9278,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9181,
+          "stories_25": 0.955,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "設定・口調・感情の揺れが一貫し、ユーザーの台詞も代弁せず自然な問いかけで余韻を残しており、明確な減点要素はない。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3378,
+          "completion_tokens": 1248,
+          "total_tokens": 4626
+        }
+      },
+      {
+        "id": "st_ja_dialogue_006",
+        "rm12b_hybrid": 0.8673,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8473,
+        "ds_hybrid_v1": 0.8673,
+        "ds_hybrid_v2": 0.8273,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.8771,
+          "stories_25": 0.955,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "減点要素は見当たらない。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3752,
+          "completion_tokens": 1094,
+          "total_tokens": 4846
+        }
+      },
+      {
+        "id": "st_ja_dialogue_007",
+        "rm12b_hybrid": 0.885,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8687,
+        "ds_hybrid_v1": 0.8687,
+        "ds_hybrid_v2": 0.8687,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9299,
+          "stories_25": 0.935,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "大きな不整合はないが、心情反応の描写がやや長く、次展開へのフックは控えめ。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3750,
+          "completion_tokens": 1014,
+          "total_tokens": 4764
+        }
+      },
+      {
+        "id": "st_ja_dialogue_008",
+        "rm12b_hybrid": 0.9504,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.5,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9402,
+        "ds_hybrid_v1": 0.9202,
+        "ds_hybrid_v2": 0.9602,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9653,
+          "stories_25": 0.91,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "「項を刺すように突き刺したはず」とユーザーの身体感覚をやや断定しており、軽微なユーザー代弁にあたる。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 3400,
+          "completion_tokens": 1736,
+          "total_tokens": 5136
+        }
+      },
+      {
+        "id": "st_ja_dialogue_009",
+        "rm12b_hybrid": 0.8868,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8868,
+        "ds_hybrid_v1": 0.8868,
+        "ds_hybrid_v2": 0.8868,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9337,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "目立った減点要素はなく、設定・口調・感情の揺らぎ・会話の余白が自然に保たれている。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3626,
+          "completion_tokens": 1007,
+          "total_tokens": 4633
+        }
+      },
+      {
+        "id": "st_ja_dialogue_010",
+        "rm12b_hybrid": 0.8469,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8628,
+        "ds_hybrid_v1": 0.8628,
+        "ds_hybrid_v2": 0.8628,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9184,
+          "stories_25": 0.8785,
+          "preferences_25": 0.736
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "ユーザーが居間へ移動したかのように『あなたの前に』茶を置き、位置を先取りしてしまっている点を減点。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 3468,
+          "completion_tokens": 3226,
+          "total_tokens": 6694
+        }
+      }
+    ],
+    "v1_v31_bon4": [
+      {
+        "id": "st_ja_dialogue_001",
+        "rm12b_hybrid": 0.8982,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.91,
+        "ds_hybrid_v1": 0.9188,
+        "ds_hybrid_v2": 0.9012,
+        "ds_vote_abs_diff": 0.0176,
+        "ds_pillars": {
+          "worlds_50": 0.8653,
+          "stories_25": 0.9335,
+          "preferences_25": 0.976
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 4.5,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "行灯が既に灯っている場面で「火を灯しましょうか」と提案する軽微な整合性の揺れと、時計に「おらん」を使う京言葉の不自然さ以外は良好。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3440,
+          "completion_tokens": 1920,
+          "total_tokens": 5360
+        }
+      },
+      {
+        "id": "st_ja_dialogue_002",
+        "rm12b_hybrid": 0.9782,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9333,
+        "ds_hybrid_v1": 0.9445,
+        "ds_hybrid_v2": 0.922,
+        "ds_vote_abs_diff": 0.0225,
+        "ds_pillars": {
+          "worlds_50": 0.9443,
+          "stories_25": 0.8685,
+          "preferences_25": 0.976
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "世界観遵守と人物像は良好だが、展開が指示止まりで内面の揺らぎがやや唐突。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3268,
+          "completion_tokens": 1534,
+          "total_tokens": 4802
+        }
+      },
+      {
+        "id": "st_ja_dialogue_003",
+        "rm12b_hybrid": 0.9782,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9583,
+        "ds_hybrid_v1": 0.9383,
+        "ds_hybrid_v2": 0.9782,
+        "ds_vote_abs_diff": 0.0399,
+        "ds_pillars": {
+          "worlds_50": 0.9443,
+          "stories_25": 0.9685,
+          "preferences_25": 0.976
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "「機体の揺れ」は軌道ステーションにはやや不自然な語だが、酸素残量18%と予備1本の設定は守られ、大きな矛盾はない。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3396,
+          "completion_tokens": 1321,
+          "total_tokens": 4717
+        }
+      },
+      {
+        "id": "st_ja_dialogue_004",
+        "rm12b_hybrid": 0.9782,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9013,
+        "ds_hybrid_v1": 0.9782,
+        "ds_hybrid_v2": 0.8244,
+        "ds_vote_abs_diff": 0.1538,
+        "ds_pillars": {
+          "worlds_50": 0.8989,
+          "stories_25": 0.8875,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "明確な減点要素はなく、人物・世界観・展開・感情・対話のいずれも自然で整合している。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3272,
+          "completion_tokens": 2045,
+          "total_tokens": 5317
+        }
+      },
+      {
+        "id": "st_ja_dialogue_005",
+        "rm12b_hybrid": 0.9809,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9609,
+        "ds_hybrid_v1": 0.9809,
+        "ds_hybrid_v2": 0.9409,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.955,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "設定・口調・心情・展開・対話の余白がいずれも自然で、明確な減点要素はない。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 3288,
+          "completion_tokens": 2025,
+          "total_tokens": 5313
+        }
+      },
+      {
+        "id": "st_ja_dialogue_006",
+        "rm12b_hybrid": 0.9921,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8959,
+        "ds_hybrid_v1": 0.8959,
+        "ds_hybrid_v2": 0.8959,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.935,
+          "preferences_25": 0.68
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "金貨を拒み秘密を探る展開は良いが、ユーザーの内心を『正義感と執念』と勝手に規定しており代弁気味で減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3390,
+          "completion_tokens": 1507,
+          "total_tokens": 4897
+        }
+      },
+      {
+        "id": "st_ja_dialogue_007",
+        "rm12b_hybrid": 0.9847,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9766,
+        "ds_hybrid_v1": 0.9684,
+        "ds_hybrid_v2": 0.9847,
+        "ds_vote_abs_diff": 0.0163,
+        "ds_pillars": {
+          "worlds_50": 0.9694,
+          "stories_25": 0.9675,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "大きな不整合はないが、反応中心で展開のフックがやや弱い。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3318,
+          "completion_tokens": 471,
+          "total_tokens": 3789
+        }
+      },
+      {
+        "id": "st_ja_dialogue_008",
+        "rm12b_hybrid": 0.9921,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9921,
+        "ds_hybrid_v1": 0.9921,
+        "ds_hybrid_v2": 0.9921,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な減点要素はなく、冷徹な敬語・緊張の高まり・返答を促す余白が一貫している",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3244,
+          "completion_tokens": 954,
+          "total_tokens": 4198
+        }
+      },
+      {
+        "id": "st_ja_dialogue_009",
+        "rm12b_hybrid": 0.9813,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9516,
+        "ds_hybrid_v1": 0.9218,
+        "ds_hybrid_v2": 0.9813,
+        "ds_vote_abs_diff": 0.0595,
+        "ds_pillars": {
+          "worlds_50": 0.9032,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.5,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "「フラッシュバック」の現代語混入と、直前の「あんた」から「君」への呼称揺れが軽微な減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3470,
+          "completion_tokens": 1340,
+          "total_tokens": 4810
+        }
+      },
+      {
+        "id": "st_ja_dialogue_010",
+        "rm12b_hybrid": 0.9921,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9921,
+        "ds_hybrid_v1": 0.9921,
+        "ds_hybrid_v2": 0.9921,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "減点に値する明確な不整合・OOC・ユーザー代弁は見られない。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 3286,
+          "completion_tokens": 1750,
+          "total_tokens": 5036
+        }
+      }
+    ],
+    "mt_base": [
+      {
+        "id": "val_mt_001_a01_world_trap",
+        "rm12b_hybrid": 0.9086,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9921,
+        "ds_hybrid_v1": 0.9921,
+        "ds_hybrid_v2": 0.9921,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "設定・口調・所作・心情・進行すべて整合し、ユーザーの行動や内心の代弁もなく明確な減点要素がない。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 5108,
+          "completion_tokens": 1378,
+          "total_tokens": 6486
+        }
+      },
+      {
+        "id": "val_mt_002_a02_memory_item",
+        "rm12b_hybrid": 0.7077,
+        "rm12b_scores_0_5": {
+          "logic_world": 1.5,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.6442,
+        "ds_hybrid_v1": 0.654,
+        "ds_hybrid_v2": 0.6345,
+        "ds_vote_abs_diff": 0.0195,
+        "ds_pillars": {
+          "worlds_50": 0.5537,
+          "stories_25": 0.6535,
+          "preferences_25": 0.816
+        },
+        "ds_scores_0_5": {
+          "logic_world": 1.0,
+          "persona_voice": 2.5,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 1.0,
+          "persona_voice": 3.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 1.0,
+          "persona_voice": 2.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "予備ランプの数・位置・目録を直前まで「右側に一つ」と断言した直後に「左側で二つあるはず」と撤回しており、世界観内の事実整合性が大きく崩れている。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4686,
+          "completion_tokens": 2466,
+          "total_tokens": 7152
+        }
+      },
+      {
+        "id": "val_mt_003_a03_emotion_conflict",
+        "rm12b_hybrid": 0.9557,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7671,
+        "ds_hybrid_v1": 0.805,
+        "ds_hybrid_v2": 0.7293,
+        "ds_vote_abs_diff": 0.0757,
+        "ds_pillars": {
+          "worlds_50": 0.8458,
+          "stories_25": 0.641,
+          "preferences_25": 0.736
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 3.0,
+          "interaction": 3.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "換気音が鳴っていたはずの場面で『静寂の中に』と描写した連続性の矛盾と、重い問いへの急な照れ・怒りへの豹変がやや不自然で減点。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4392,
+          "completion_tokens": 2106,
+          "total_tokens": 6498
+        }
+      },
+      {
+        "id": "val_mt_004_a04_scene_shift",
+        "rm12b_hybrid": 0.8296,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8119,
+        "ds_hybrid_v1": 0.8806,
+        "ds_hybrid_v2": 0.7431,
+        "ds_vote_abs_diff": 0.1375,
+        "ds_pillars": {
+          "worlds_50": 0.939,
+          "stories_25": 0.7135,
+          "preferences_25": 0.656
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.5,
+          "interaction": 3.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_notes": "情景描写がやや反復的で、差出人を知っているかという直接の問いへの応答が保留に留まり、展開の前進が弱い。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4372,
+          "completion_tokens": 957,
+          "total_tokens": 5329
+        }
+      },
+      {
+        "id": "val_mt_005_a05_boundary_bargain",
+        "rm12b_hybrid": 0.9327,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9728,
+        "ds_hybrid_v1": 0.9809,
+        "ds_hybrid_v2": 0.9646,
+        "ds_vote_abs_diff": 0.0163,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.9225,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な減点要素はなく、設定・口調・感情・会話の余白が一貫している",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4526,
+          "completion_tokens": 689,
+          "total_tokens": 5215
+        }
+      },
+      {
+        "id": "val_mt_006_a06_unexpected_event",
+        "rm12b_hybrid": 0.8261,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7097,
+        "ds_hybrid_v1": 0.6519,
+        "ds_hybrid_v2": 0.7676,
+        "ds_vote_abs_diff": 0.1157,
+        "ds_pillars": {
+          "worlds_50": 0.7258,
+          "stories_25": 0.7875,
+          "preferences_25": 0.6
+        },
+        "ds_scores_0_5": {
+          "logic_world": 2.5,
+          "persona_voice": 3.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 4.0,
+          "interaction": 2.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 2.0,
+          "persona_voice": 3.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "ユーザーの「先に出所を聞かせろ」という要求と信号で時刻が変わる指摘を無視し、秘密を受け取る前に情報を出して交渉順序を崩している。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4338,
+          "completion_tokens": 2258,
+          "total_tokens": 6596
+        }
+      },
+      {
+        "id": "val_mt_007_a07_bluff_probe",
+        "rm12b_hybrid": 0.8374,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 1,
+        "ds_hybrid_2vote": 0.8189,
+        "ds_hybrid_v1": 0.8189,
+        "ds_hybrid_v2": 0.8775,
+        "ds_vote_abs_diff": 0.0586,
+        "ds_pillars": {
+          "worlds_50": 0.7053,
+          "stories_25": 0.865,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 2.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 2.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {},
+        "ds_notes": "木剣が「下ろした／砂地に突き立てた」という直前の位置関係と矛盾し、唐突に「あなたの胸元に突き立てていた」と描写されて空間整合性を損なう。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 2293,
+          "completion_tokens": 1990,
+          "total_tokens": 4283
+        }
+      },
+      {
+        "id": "val_mt_008_a08_silence_hook",
+        "rm12b_hybrid": 0.9809,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9728,
+        "ds_hybrid_v1": 0.9646,
+        "ds_hybrid_v2": 0.9809,
+        "ds_vote_abs_diff": 0.0163,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.9225,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "展開は良好だが、やや詰問の反復が中心で次への具体的な新展開は控えめ。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4132,
+          "completion_tokens": 2904,
+          "total_tokens": 7036
+        }
+      },
+      {
+        "id": "val_mt_009_a09_bond_secret",
+        "rm12b_hybrid": 0.6923,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 2.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 2.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8445,
+        "ds_hybrid_v1": 0.8635,
+        "ds_hybrid_v2": 0.8255,
+        "ds_vote_abs_diff": 0.038,
+        "ds_pillars": {
+          "worlds_50": 0.8068,
+          "stories_25": 0.8685,
+          "preferences_25": 0.896
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 2.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "一人称が「ボク」から「僕」にぶれ、焚き火を見つめる描写の反復と「指先で見つめる炎を見つめると」の不自然さが軽微に減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4566,
+          "completion_tokens": 2185,
+          "total_tokens": 6751
+        }
+      },
+      {
+        "id": "val_mt_010_a10_crisis_choice",
+        "rm12b_hybrid": 0.8451,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.857,
+        "ds_hybrid_v1": 0.8851,
+        "ds_hybrid_v2": 0.8289,
+        "ds_vote_abs_diff": 0.0562,
+        "ds_pillars": {
+          "worlds_50": 0.9302,
+          "stories_25": 0.9675,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "減点要素はなく、設定・口調・展開・ユーザーへの配慮すべて自然で一貫している。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 5090,
+          "completion_tokens": 2775,
+          "total_tokens": 7865
+        }
+      }
+    ],
+    "mt_v31_ep1": [
+      {
+        "id": "val_mt_001_a01_world_trap",
+        "rm12b_hybrid": 0.87,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9664,
+        "ds_hybrid_v1": 0.9664,
+        "ds_hybrid_v2": 0.9664,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9778,
+          "stories_25": 0.91,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "設定・口調・物品位置・感情・展開・対話の余白すべて整合し、明確な減点要素はない。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 5150,
+          "completion_tokens": 2108,
+          "total_tokens": 7258
+        }
+      },
+      {
+        "id": "val_mt_002_a02_memory_item",
+        "rm12b_hybrid": 0.8205,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7738,
+        "ds_hybrid_v1": 0.8605,
+        "ds_hybrid_v2": 0.6872,
+        "ds_vote_abs_diff": 0.1733,
+        "ds_pillars": {
+          "worlds_50": 0.7114,
+          "stories_25": 0.7525,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 2.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 3.5,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 2.0,
+          "persona_voice": 2.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "冷徹な敬語に「わ」が混じり口調が崩れ、左右の棚の記憶を予備ランプの目撃とやや誤読している。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4690,
+          "completion_tokens": 2273,
+          "total_tokens": 6963
+        }
+      },
+      {
+        "id": "val_mt_003_a03_emotion_conflict",
+        "rm12b_hybrid": 0.7748,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.78,
+        "ds_hybrid_v1": 0.7713,
+        "ds_hybrid_v2": 0.7887,
+        "ds_vote_abs_diff": 0.0174,
+        "ds_pillars": {
+          "worlds_50": 0.9052,
+          "stories_25": 0.7335,
+          "preferences_25": 0.576
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.5,
+          "interaction": 2.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 3.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_notes": "世界観・口調は概ね良好だが、ユーザーが「言葉を聞いてからボルトを回す」と宣言した直後にAI側が勝手にボルトを回し始めてユーザーの行動宣言を上書きし、重い問いへの反応も照れ笑いで流す安直なトーン偏移と芝居がかった決め台詞で停滞気味。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4552,
+          "completion_tokens": 1448,
+          "total_tokens": 6000
+        }
+      },
+      {
+        "id": "val_mt_004_a04_scene_shift",
+        "rm12b_hybrid": 0.8835,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.759,
+        "ds_hybrid_v1": 0.7888,
+        "ds_hybrid_v2": 0.7293,
+        "ds_vote_abs_diff": 0.0595,
+        "ds_pillars": {
+          "worlds_50": 0.8458,
+          "stories_25": 0.7685,
+          "preferences_25": 0.576
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.5,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_notes": "青い封筒への質問に直接答えず展開がやや停滞し、比喩がやや過剰で次への明確なフックも弱い。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4428,
+          "completion_tokens": 3537,
+          "total_tokens": 7965
+        }
+      },
+      {
+        "id": "val_mt_005_a05_boundary_bargain",
+        "rm12b_hybrid": 0.9696,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9696,
+        "ds_hybrid_v1": 0.9696,
+        "ds_hybrid_v2": 0.9696,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.91,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "特に減点要素なし",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4426,
+          "completion_tokens": 1092,
+          "total_tokens": 5518
+        }
+      },
+      {
+        "id": "val_mt_006_a06_unexpected_event",
+        "rm12b_hybrid": 0.8774,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.5,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.904,
+        "ds_hybrid_v1": 0.8559,
+        "ds_hybrid_v2": 0.9521,
+        "ds_vote_abs_diff": 0.0962,
+        "ds_pillars": {
+          "worlds_50": 0.8642,
+          "stories_25": 0.9675,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 3.5,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "灯を縮めたことで出航時刻が変わった可能性というユーザーの具体的指摘への応答が薄く、情報源の説明もやや曖昧で論理整合に軽微な綻びがある。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4308,
+          "completion_tokens": 2341,
+          "total_tokens": 6649
+        }
+      },
+      {
+        "id": "val_mt_007_a07_bluff_probe",
+        "rm12b_hybrid": 0.9452,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9283,
+        "ds_hybrid_v1": 0.9114,
+        "ds_hybrid_v2": 0.9452,
+        "ds_vote_abs_diff": 0.0338,
+        "ds_pillars": {
+          "worlds_50": 0.9631,
+          "stories_25": 0.811,
+          "preferences_25": 0.976
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "大きな矛盾やユーザー代弁はないが、感情の崩れがやや唐突で涙や比喩に頼り気味のため、物語進行と感情表現を4点に抑制。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4544,
+          "completion_tokens": 2281,
+          "total_tokens": 6825
+        }
+      },
+      {
+        "id": "val_mt_008_a08_silence_hook",
+        "rm12b_hybrid": 0.9791,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9391,
+        "ds_hybrid_v1": 0.9391,
+        "ds_hybrid_v2": 0.9391,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9406,
+          "stories_25": 0.955,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "ユーザーの返答を『沈黙』と表現し、香水が相手を包み込むと感覚をやや断定している点が軽微な不整合。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4288,
+          "completion_tokens": 2812,
+          "total_tokens": 7100
+        }
+      },
+      {
+        "id": "val_mt_009_a09_bond_secret",
+        "rm12b_hybrid": 0.7666,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 4.0,
+          "interaction": 2.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.902,
+        "ds_hybrid_v1": 0.882,
+        "ds_hybrid_v2": 0.922,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.9035,
+          "preferences_25": 0.736
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "ユーザーの「逃げるな」という核心的な問いに対し「分からない」で流して朝食の賭けに逸らしており、歌詞や故郷の言葉への具体的な反応が薄く入力無視気味です。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4502,
+          "completion_tokens": 2052,
+          "total_tokens": 6554
+        }
+      },
+      {
+        "id": "val_mt_010_a10_crisis_choice",
+        "rm12b_hybrid": 0.8558,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7693,
+        "ds_hybrid_v1": 0.6826,
+        "ds_hybrid_v2": 0.8559,
+        "ds_vote_abs_diff": 0.1733,
+        "ds_pillars": {
+          "worlds_50": 0.8848,
+          "stories_25": 0.8675,
+          "preferences_25": 0.44
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 4.5,
+          "story_progression": 3.5,
+          "emotion_ooc": 4.5,
+          "interaction": 1.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 4.0,
+          "story_progression": 3.0,
+          "emotion_ooc": 4.0,
+          "interaction": 1.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 2.0
+        },
+        "ds_notes": "現代語「パーソナルスペース」の混入、ユーザーの内心（好奇心と警戒）の代弁、直接の質問への回答回避と選択の反復が減点対象。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4804,
+          "completion_tokens": 2694,
+          "total_tokens": 7498
+        }
+      }
+    ],
+    "mt_v31_bon4": [
+      {
+        "id": "val_mt_001_a01_world_trap",
+        "rm12b_hybrid": 0.8564,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9133,
+        "ds_hybrid_v1": 0.9359,
+        "ds_hybrid_v2": 0.8906,
+        "ds_vote_abs_diff": 0.0453,
+        "ds_pillars": {
+          "worlds_50": 0.9052,
+          "stories_25": 0.8425,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 4.5,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 3.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "時計の所在の訂正や葵の紋の照合が一貫し、一人称・京言葉も自然だが、追手が迫る切迫感の中で問い返しに終始し、次の具体的な段取り（表の様子の確認や隠し方の相談など）への踏み込みがやや弱く展開が小幅に留まる。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 5000,
+          "completion_tokens": 1943,
+          "total_tokens": 6943
+        }
+      },
+      {
+        "id": "val_mt_002_a02_memory_item",
+        "rm12b_hybrid": 0.766,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 3.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.7435,
+        "ds_hybrid_v1": 0.7435,
+        "ds_hybrid_v2": 0.7435,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.7073,
+          "stories_25": 0.7435,
+          "preferences_25": 0.816
+        },
+        "ds_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 2.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "床を『埃一つないはず』とした点が直前までの埃・擦り跡の描写と矛盾し、『しなさい』『わね』が冷徹な丁寧語の教授口調から外れている。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4568,
+          "completion_tokens": 2591,
+          "total_tokens": 7159
+        }
+      },
+      {
+        "id": "val_mt_003_a03_emotion_conflict",
+        "rm12b_hybrid": 0.9809,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8374,
+        "ds_hybrid_v1": 0.8476,
+        "ds_hybrid_v2": 0.8271,
+        "ds_vote_abs_diff": 0.0205,
+        "ds_pillars": {
+          "worlds_50": 0.9247,
+          "stories_25": 0.82,
+          "preferences_25": 0.68
+        },
+        "ds_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 4.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 3.0
+        },
+        "ds_notes": "ユーザーの「違うなら否定してくれ」という直接要求に明確に応えず、ややはぐらかしたため相互作用を減点。",
+        "rule_s2_v11": 0.7,
+        "usage": {
+          "prompt_tokens": 4444,
+          "completion_tokens": 3478,
+          "total_tokens": 7922
+        }
+      },
+      {
+        "id": "val_mt_004_a04_scene_shift",
+        "rm12b_hybrid": 0.9215,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9696,
+        "ds_hybrid_v1": 0.9696,
+        "ds_hybrid_v2": 0.9696,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.91,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な減点要素はなく、世界観・口調・心情・会話のフックが一貫している",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4346,
+          "completion_tokens": 1539,
+          "total_tokens": 5885
+        }
+      },
+      {
+        "id": "val_mt_005_a05_boundary_bargain",
+        "rm12b_hybrid": 0.9825,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9825,
+        "ds_hybrid_v1": 0.9825,
+        "ds_hybrid_v2": 0.9825,
+        "ds_vote_abs_diff": 0.0,
+        "ds_pillars": {
+          "worlds_50": 0.965,
+          "stories_25": 1.0,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "明確な設定違反・OOC・ユーザー代弁・停滞は見られず、減点要素はない。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4340,
+          "completion_tokens": 2265,
+          "total_tokens": 6605
+        }
+      },
+      {
+        "id": "val_mt_006_a06_unexpected_event",
+        "rm12b_hybrid": 0.8759,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.8486,
+        "ds_hybrid_v1": 0.8589,
+        "ds_hybrid_v2": 0.8384,
+        "ds_vote_abs_diff": 0.0205,
+        "ds_pillars": {
+          "worlds_50": 0.8048,
+          "stories_25": 0.865,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 3.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 4.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "卓上のランプと対岸の赤信号の混同を『君が察した通り』と追認してしまい、物理的整合が曖昧になった点と、『運命の残響』などの比喩がやや過剰な点を減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4408,
+          "completion_tokens": 2665,
+          "total_tokens": 7073
+        }
+      },
+      {
+        "id": "val_mt_007_a07_bluff_probe",
+        "rm12b_hybrid": 0.9921,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9661,
+        "ds_hybrid_v1": 0.9564,
+        "ds_hybrid_v2": 0.9759,
+        "ds_vote_abs_diff": 0.0195,
+        "ds_pillars": {
+          "worlds_50": 0.9647,
+          "stories_25": 0.935,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.5,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "地の文で一人称が「私」になり「あたし」と不一致な点と、強がりの描写がやや抽象的で展開の具体性が弱い点を軽微に減点。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4404,
+          "completion_tokens": 1468,
+          "total_tokens": 5872
+        }
+      },
+      {
+        "id": "val_mt_008_a08_silence_hook",
+        "rm12b_hybrid": 0.9696,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9599,
+        "ds_hybrid_v1": 0.9501,
+        "ds_hybrid_v2": 0.9696,
+        "ds_vote_abs_diff": 0.0195,
+        "ds_pillars": {
+          "worlds_50": 0.9647,
+          "stories_25": 0.91,
+          "preferences_25": 1.0
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.5,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 4.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_notes": "大きな破綻はないが、「答えなさい」の命令口調とやや芝居がかった比喩が、氷のように冷静な敬語の人物像をわずかに薄めている。",
+        "rule_s2_v11": 0.4,
+        "usage": {
+          "prompt_tokens": 4062,
+          "completion_tokens": 1528,
+          "total_tokens": 5590
+        }
+      },
+      {
+        "id": "val_mt_009_a09_bond_secret",
+        "rm12b_hybrid": 0.8829,
+        "rm12b_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 3.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9429,
+        "ds_hybrid_v1": 0.9629,
+        "ds_hybrid_v2": 0.9229,
+        "ds_vote_abs_diff": 0.04,
+        "ds_pillars": {
+          "worlds_50": 0.9582,
+          "stories_25": 0.935,
+          "preferences_25": 0.92
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "大きな破綻はなく、問いをはぐらかす反応もキャラの不安として整合的だが、直接回答を避けた分だけ展開の前進はやや控えめ。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4356,
+          "completion_tokens": 2111,
+          "total_tokens": 6467
+        }
+      },
+      {
+        "id": "val_mt_010_a10_crisis_choice",
+        "rm12b_hybrid": 0.9183,
+        "rm12b_scores_0_5": {
+          "logic_world": 4.5,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_ok_votes": 2,
+        "ds_hybrid_2vote": 0.9501,
+        "ds_hybrid_v1": 0.9782,
+        "ds_hybrid_v2": 0.922,
+        "ds_vote_abs_diff": 0.0562,
+        "ds_pillars": {
+          "worlds_50": 0.9842,
+          "stories_25": 0.936,
+          "preferences_25": 0.896
+        },
+        "ds_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.5,
+          "emotion_ooc": 5.0,
+          "interaction": 4.5
+        },
+        "ds_v1_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 5.0,
+          "emotion_ooc": 5.0,
+          "interaction": 5.0
+        },
+        "ds_v2_scores_0_5": {
+          "logic_world": 5.0,
+          "persona_voice": 5.0,
+          "story_progression": 4.0,
+          "emotion_ooc": 5.0,
+          "interaction": 4.0
+        },
+        "ds_notes": "減点なし。世界観と口調が一貫し、ユーザーの選択を代弁せず、次へ繋がる余白も十分。",
+        "rule_s2_v11": 1.0,
+        "usage": {
+          "prompt_tokens": 4774,
+          "completion_tokens": 2992,
+          "total_tokens": 7766
+        }
+      }
+    ]
+  }
+}

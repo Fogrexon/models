@@ -1,0 +1,345 @@
+{
+  "api_tokens_cost": 0,
+  "data_mode": "reused_v3_rollouts_seq2560",
+  "regen_mt_elapsed_sec": 0.0,
+  "lr": 1.5e-05,
+  "kl_beta": 0.06,
+  "kl_guard": 0.08,
+  "max_seq_len": 2560,
+  "scheduled_groups": 28,
+  "scheduled_st": 14,
+  "scheduled_mt": 14,
+  "applied_steps": 28,
+  "applied_st": 14,
+  "applied_mt": 14,
+  "applied_st_ratio": 0.5,
+  "applied_mt_ratio": 0.5,
+  "skipped_seq": 0,
+  "skipped_kl_spikes": 0,
+  "train_kl_mean": 0.01367,
+  "train_kl_max": 0.03482,
+  "train_grad_norm_max": 6.416,
+  "train_entropy_mean": 0.6218,
+  "peak_vram_gib": 10.3,
+  "train_elapsed_sec": 1331.6,
+  "total_train_script_sec": 1384.3,
+  "m2her_preference_stats": {
+    "n_input_rows": 160,
+    "n_input_groups": 40,
+    "stage1_stratified_debias": {
+      "raw_len_reward_pearson_r": -0.0875,
+      "debiased_len_reward_pearson_r": -0.1439,
+      "abs_len_bias_reduction": -0.0564,
+      "stratum_offsets": {
+        "single_turn:L3_gt460": 0.03134,
+        "single_turn:L2_341_460": 0.06747,
+        "single_turn:L1_220_340": 0.00056,
+        "multi_turn:L3_gt460": -0.02726,
+        "multi_turn:L2_341_460": -0.06618,
+        "multi_turn:L1_220_340": -0.04369
+      }
+    },
+    "stage2_causal_denoising": {
+      "dropped_low_var_groups": 3,
+      "dropped_low_snr_groups": 0,
+      "noisy_items_downweighted": 0,
+      "groups_surviving_stage2": 37
+    },
+    "stage3_quality_floor": {
+      "floor_failed_items": 55,
+      "broken_but_preferred_blocked": 20,
+      "dropped_all_broken_groups": 6,
+      "floor_reason_counts": {
+        "hack_penalty": 49,
+        "finish_not_stop": 1,
+        "hard_gate_fail": 1,
+        "paren_stage": 5,
+        "ai_silence": 1
+      },
+      "final_clean_groups": 31,
+      "final_clean_items": 124
+    }
+  },
+  "step_logs": [
+    {
+      "step": 1,
+      "prompt_id": "st_ja_dialogue_015",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.0,
+      "entropy": 0.632,
+      "grad_norm": 0.8541,
+      "loss": 0.0
+    },
+    {
+      "step": 2,
+      "prompt_id": "m2her_ja_dialogue_012_t12",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.01367,
+      "entropy": 0.6468,
+      "grad_norm": 0.8086,
+      "loss": 0.00082
+    },
+    {
+      "step": 3,
+      "prompt_id": "st_ja_dialogue_016",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01461,
+      "entropy": 0.7022,
+      "grad_norm": 0.7084,
+      "loss": 0.00088
+    },
+    {
+      "step": 4,
+      "prompt_id": "m2her_ja_dialogue_012_t24",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00831,
+      "entropy": 0.6144,
+      "grad_norm": 0.9039,
+      "loss": 0.16697
+    },
+    {
+      "step": 5,
+      "prompt_id": "st_ja_dialogue_017",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01168,
+      "entropy": 0.6728,
+      "grad_norm": 0.6721,
+      "loss": 0.0007
+    },
+    {
+      "step": 6,
+      "prompt_id": "m2her_ja_dialogue_012_t36",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00547,
+      "entropy": 0.6564,
+      "grad_norm": 0.695,
+      "loss": 0.16965
+    },
+    {
+      "step": 7,
+      "prompt_id": "st_ja_dialogue_018",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.00911,
+      "entropy": 0.6954,
+      "grad_norm": 0.9189,
+      "loss": 0.00055
+    },
+    {
+      "step": 8,
+      "prompt_id": "m2her_ja_dialogue_012_t48",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00657,
+      "entropy": 0.6585,
+      "grad_norm": 0.6079,
+      "loss": 0.00042
+    },
+    {
+      "step": 9,
+      "prompt_id": "st_ja_dialogue_019",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.02188,
+      "entropy": 0.5364,
+      "grad_norm": 0.8633,
+      "loss": 0.18686
+    },
+    {
+      "step": 10,
+      "prompt_id": "m2her_ja_dialogue_012_t59",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00427,
+      "entropy": 0.7073,
+      "grad_norm": 0.6305,
+      "loss": 0.00023
+    },
+    {
+      "step": 11,
+      "prompt_id": "st_ja_dialogue_020",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01131,
+      "entropy": 0.6758,
+      "grad_norm": 0.9319,
+      "loss": 0.00065
+    },
+    {
+      "step": 12,
+      "prompt_id": "m2her_ja_dialogue_012_t74",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00481,
+      "entropy": 0.565,
+      "grad_norm": 0.7766,
+      "loss": 0.00029
+    },
+    {
+      "step": 13,
+      "prompt_id": "st_ja_dialogue_021",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01294,
+      "entropy": 0.6095,
+      "grad_norm": 1.3875,
+      "loss": 0.00078
+    },
+    {
+      "step": 14,
+      "prompt_id": "m2her_ja_dialogue_012_t86",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.01208,
+      "entropy": 0.6049,
+      "grad_norm": 0.789,
+      "loss": 0.1393
+    },
+    {
+      "step": 15,
+      "prompt_id": "st_ja_dialogue_022",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01049,
+      "entropy": 0.6808,
+      "grad_norm": 0.8519,
+      "loss": 0.00063
+    },
+    {
+      "step": 16,
+      "prompt_id": "m2her_ja_dialogue_016_t12",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.01187,
+      "entropy": 0.634,
+      "grad_norm": 1.082,
+      "loss": 0.44306
+    },
+    {
+      "step": 17,
+      "prompt_id": "st_ja_dialogue_023",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.022,
+      "entropy": 0.6183,
+      "grad_norm": 1.1578,
+      "loss": 0.54255
+    },
+    {
+      "step": 18,
+      "prompt_id": "m2her_ja_dialogue_016_t24",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.03482,
+      "entropy": 0.536,
+      "grad_norm": 6.3598,
+      "loss": 0.00209
+    },
+    {
+      "step": 19,
+      "prompt_id": "st_ja_dialogue_024",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01272,
+      "entropy": 0.631,
+      "grad_norm": 0.756,
+      "loss": 0.00079
+    },
+    {
+      "step": 20,
+      "prompt_id": "m2her_ja_dialogue_016_t49",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.01403,
+      "entropy": 0.549,
+      "grad_norm": 0.7152,
+      "loss": 0.00082
+    },
+    {
+      "step": 21,
+      "prompt_id": "st_ja_dialogue_025",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01799,
+      "entropy": 0.6123,
+      "grad_norm": 0.8011,
+      "loss": 0.0011
+    },
+    {
+      "step": 22,
+      "prompt_id": "m2her_ja_dialogue_016_t61",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.00998,
+      "entropy": 0.5343,
+      "grad_norm": 1.0776,
+      "loss": 0.2607
+    },
+    {
+      "step": 23,
+      "prompt_id": "st_ja_dialogue_026",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01126,
+      "entropy": 0.592,
+      "grad_norm": 0.8305,
+      "loss": 0.00068
+    },
+    {
+      "step": 24,
+      "prompt_id": "m2her_ja_dialogue_016_t73",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.01032,
+      "entropy": 0.6643,
+      "grad_norm": 0.6186,
+      "loss": 0.00062
+    },
+    {
+      "step": 25,
+      "prompt_id": "st_ja_dialogue_028",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.01527,
+      "entropy": 0.5552,
+      "grad_norm": 0.8177,
+      "loss": 0.00092
+    },
+    {
+      "step": 26,
+      "prompt_id": "m2her_ja_dialogue_016_t87",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.0132,
+      "entropy": 0.5739,
+      "grad_norm": 1.9412,
+      "loss": 0.00079
+    },
+    {
+      "step": 27,
+      "prompt_id": "st_ja_dialogue_029",
+      "domain": "st",
+      "valid_items": 4,
+      "kl": 0.03271,
+      "entropy": 0.6115,
+      "grad_norm": 0.842,
+      "loss": 0.00196
+    },
+    {
+      "step": 28,
+      "prompt_id": "m2her_ja_dialogue_023_t25",
+      "domain": "mt",
+      "valid_items": 4,
+      "kl": 0.02932,
+      "entropy": 0.6399,
+      "grad_norm": 6.4158,
+      "loss": 0.00176
+    }
+  ]
+}
