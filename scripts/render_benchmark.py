@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Render a 4-column hierarchical technical-report benchmark table PNG via headless Chromium.
+"""Render a 4-column hierarchical benchmark table PNG with semantic improvement/regression coloring.
 
-Layout mirrors clean 4-column evaluation tables:
-  Col 1: Left category gutter (rowspan, top-aligned small gray label)
-  Col 2: Benchmark / Metric name (with indented sub-rows) + right-aligned gray sub-label
-  Col 3: Highlighted hero model column (green #215c4f vertical frame + #e8f0ec fill + bold)
-  Col 4: Baseline column on the right (white fill, regular weight)
-Horizontal rules only (thicker between categories, thin gray within categories; no vertical grid).
+Color encoding (Hero column vs Baseline):
+  - Improved: light green fill (#e8f0ec) + dark green text (#1f5c4a) + bold
+  - Worse:    light red fill   (#fbeceb) + dark red text   (#a33a32)
+  - Equal / no baseline comparison: white fill (#ffffff)
+Best value in each comparable row is bold (including Baseline when Baseline wins).
 """
 
 from __future__ import annotations
@@ -62,7 +61,9 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
 
-    # Header row: empty category col + Benchmark col + model cols (hero first, baseline right)
+    hero_id = next((c["id"] for c in columns if c.get("highlight")), None)
+    base_id = next((c["id"] for c in columns if c.get("is_baseline")), None)
+
     header_cells = [
         "<th class='col-cat'></th>",
         "<th class='col-bench'>Benchmark</th>",
@@ -111,7 +112,38 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             submetric = html.escape(str(row.get("submetric", "")))
             unit = str(row.get("unit", ""))
             decimals = row.get("decimals")
+            higher_is_better = bool(row.get("higher_is_better", True))
+            compare = bool(row.get("compare", True))
+            tol = float(row.get("tolerance", 1e-9))
+            status = row.get("status")  # optional explicit: "improved" | "worse" | "neutral" | "pass"
             scores: dict[str, Any] = row.get("scores", {})
+
+            # Determine semantic state (improved / worse / neutral) and row winner
+            hero_val = scores.get(hero_id) if hero_id else None
+            base_val = scores.get(base_id) if base_id else None
+
+            hero_state = "neutral"
+            best_col_id: str | None = None
+
+            if status in ("improved", "pass"):
+                hero_state = "improved"
+                best_col_id = hero_id
+            elif status == "worse":
+                hero_state = "worse"
+            elif status == "neutral" or not compare:
+                hero_state = "neutral"
+            elif isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
+                diff = float(hero_val) - float(base_val)
+                if abs(diff) <= tol:
+                    hero_state = "neutral"
+                else:
+                    improved = diff > 0 if higher_is_better else diff < 0
+                    if improved:
+                        hero_state = "improved"
+                        best_col_id = hero_id
+                    else:
+                        hero_state = "worse"
+                        best_col_id = base_id
 
             sub_html = f"<span class='metric-sub'>{submetric}</span>" if submetric else ""
             bench_cls = "cell-bench"
@@ -138,8 +170,18 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                 cell_cls = ["cell-val"]
                 if is_hl:
                     cell_cls.append("cell-hero")
+                    if hero_state == "improved":
+                        cell_cls.append("hero-improved")
+                    elif hero_state == "worse":
+                        cell_cls.append("hero-worse")
+                    else:
+                        cell_cls.append("hero-neutral")
                 else:
                     cell_cls.append("cell-base")
+
+                if cid == best_col_id:
+                    cell_cls.append("val-best")
+
                 if is_first_in_sec and s_idx > 0:
                     cell_cls.append("cat-top-border")
                 if is_final_row:
@@ -148,6 +190,16 @@ def build_html(spec: dict[str, Any], width: int) -> str:
                 cells.append(f"<td class='{' '.join(cell_cls)}'>{score_txt}</td>")
 
             body_rows.append(f"<tr class='{' '.join(row_classes)}'>{''.join(cells)}</tr>")
+
+    legend_html = (
+        "<div class='legend'>"
+        "<span class='legend-title'>Legend:</span>"
+        "<span class='legend-item'><span class='swatch swatch-good'></span>Improved vs Base</span>"
+        "<span class='legend-item'><span class='swatch swatch-bad'></span>Lower vs Base</span>"
+        "<span class='legend-item'><span class='swatch swatch-neutral'></span>Equal / No baseline</span>"
+        "<span class='legend-item'><strong>Bold</strong> = Best in row</span>"
+        "</div>"
+    )
 
     notes_html = ""
     if footnotes:
@@ -233,7 +285,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     white-space: nowrap;
   }}
 
-  /* Category gutter column (left) */
+  /* Left category gutter */
   td.cell-cat {{
     padding: 11px 12px 10px 4px;
     vertical-align: top;
@@ -250,7 +302,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-bottom: 1.5px solid #6b7280;
   }}
 
-  /* Benchmark + sub-label column */
+  /* Benchmark + right sub-label column */
   td.cell-bench {{
     padding: 9px 18px 9px 14px;
     border-bottom: 1px solid #e5e7eb;
@@ -293,7 +345,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     flex-shrink: 0;
   }}
 
-  /* Value columns */
+  /* Value cells */
   td.cell-val {{
     padding: 9px 18px 9px 14px;
     text-align: right;
@@ -309,28 +361,45 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     font-size: 12.5px;
   }}
 
-  /* Hero model column: continuous green box + light green fill + bold values */
+  /* Hero column frame + semantic fills */
   td.cell-hero {{
-    background: #e8f0ec;
     border-left: 2px solid #215c4f;
     border-right: 2px solid #215c4f;
-    border-bottom: 1px solid #c9dbd3;
-    font-weight: 700;
-    color: #111827;
+    font-weight: 400;
   }}
-  tr.sub-row td.cell-hero {{
+  td.hero-improved {{
+    background: #e8f0ec;
+    color: #1f5c4a;
+    border-bottom: 1px solid #cfe0d8;
     font-weight: 700;
-    color: #1f2937;
+  }}
+  td.hero-worse {{
+    background: #fbeceb;
+    color: #a33a32;
+    border-bottom: 1px solid #edd4d2;
+    font-weight: 500;
+  }}
+  td.hero-neutral {{
+    background: #ffffff;
+    color: #374151;
+    border-bottom: 1px solid #e5e7eb;
+    font-weight: 400;
   }}
 
-  /* Baseline column on the right: white fill + normal weight */
+  /* Baseline column on the right */
   td.cell-base {{
     background: #ffffff;
     font-weight: 400;
     color: #374151;
   }}
+  td.val-best {{
+    font-weight: 700;
+  }}
+  td.cell-base.val-best {{
+    color: #111827;
+  }}
 
-  /* Category horizontal divider (slightly thicker) */
+  /* Category horizontal divider */
   td.cat-top-border {{
     border-top: 1.5px solid #9ca3af !important;
   }}
@@ -338,7 +407,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-top: 1.5px solid #215c4f !important;
   }}
 
-  /* Final bottom border */
+  /* Final bottom borders */
   td.table-bottom-border {{
     border-bottom: 1.5px solid #6b7280 !important;
   }}
@@ -346,9 +415,48 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     border-bottom: 2px solid #215c4f !important;
   }}
 
+  /* Compact color legend */
+  .legend {{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    margin-top: 14px;
+    padding-left: 4px;
+    font-size: 11.5px;
+    color: #374151;
+  }}
+  .legend-title {{
+    font-weight: 600;
+    color: #111827;
+  }}
+  .legend-item {{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }}
+  .swatch {{
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 2px;
+  }}
+  .swatch-good {{
+    background: #e8f0ec;
+    border: 1px solid #1f5c4a;
+  }}
+  .swatch-bad {{
+    background: #fbeceb;
+    border: 1px solid #a33a32;
+  }}
+  .swatch-neutral {{
+    background: #ffffff;
+    border: 1px solid #9ca3af;
+  }}
+
   /* Footnotes */
   .footnotes {{
-    margin-top: 14px;
+    margin-top: 10px;
     padding-left: 4px;
   }}
   .footnote {{
@@ -372,6 +480,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
         {''.join(body_rows)}
       </tbody>
     </table>
+    {legend_html}
     {notes_html}
   </div>
 </body>
