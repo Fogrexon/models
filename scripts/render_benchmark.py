@@ -120,14 +120,13 @@ def build_html(spec: dict[str, Any], width: int) -> str:
             higher_is_better = bool(row.get("higher_is_better", True))
             compare = bool(row.get("compare", True))
             tol = float(row.get("tolerance", 1e-9))
-            status = row.get("status")  # optional: "delta" (unshaded plain)
             scores: dict[str, Any] = row.get("scores", {})
 
             hero_val = scores.get(hero_id) if hero_id else None
             base_val = scores.get(base_id) if base_id else None
 
             base_wins = False
-            if compare and status != "delta" and isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
+            if compare and isinstance(hero_val, (int, float)) and isinstance(base_val, (int, float)):
                 diff = float(hero_val) - float(base_val)
                 if abs(diff) > tol:
                     hero_better = diff > 0 if higher_is_better else diff < 0
@@ -164,10 +163,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
 
                 if is_hl:
                     cell_cls.append("cell-hero")
-                    if status == "delta":
-                        cell_cls.append("hero-delta")
-                    else:
-                        cell_cls.append("hero-band")
+                    cell_cls.append("hero-band")
                 else:
                     cell_cls.append("cell-base")
                     if base_wins:
@@ -348,12 +344,6 @@ def build_html(spec: dict[str, Any], width: int) -> str:
     color: #111827;
     font-weight: 700;
     border-bottom: 1px solid #68a897;
-  }}
-  td.hero-delta {{
-    background: #ffffff;
-    color: #111827;
-    font-weight: 400;
-    border-bottom: 1px solid #c2c6ca;
   }}
 
   /* Baseline column: white default, #e2e6eb fill (NOT bold) when baseline wins */
