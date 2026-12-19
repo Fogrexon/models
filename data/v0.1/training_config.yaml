@@ -6,7 +6,7 @@ release:
   name: "Fogrexon-RP-26B-JA (v0.1)"
   version: "0.1"
   release_date: "2026-12-19"
-  license: "Gemma Terms of Use"
+  license: "Apache-2.0"
   distribution_format:
     - "GGUF LoRA adapter (model/fogrexon-rp-26b-ja-v0.1-lora.gguf, 22.99 MB)"
     - "PEFT Safetensors LoRA adapter (model/peft_adapter/, 45.99 MB)"

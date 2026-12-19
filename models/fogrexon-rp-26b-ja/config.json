@@ -22,9 +22,8 @@
   },
   "languages": ["ja"],
   "license": {
-    "name": "Gemma Terms of Use",
-    "url": "https://ai.google.dev/gemma/terms",
-    "prohibited_use_policy": "https://ai.google.dev/gemma/prohibited_use_policy"
+    "name": "Apache-2.0",
+    "url": "https://www.apache.org/licenses/LICENSE-2.0"
   },
   "recommended_inference": {
     "base_gguf": "gemma4-26b-a4b-it-qat-q4_0.gguf",

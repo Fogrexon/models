@@ -1,7 +1,5 @@
 ---
-license: gemma
-license_name: gemma
-license_link: https://ai.google.dev/gemma/terms
+license: apache-2.0
 base_model: {{BASE_MODEL_HF_ID}}
 language:
   - ja
@@ -49,7 +47,7 @@ model-index:
 - **Release Version**: `{{VERSION}}`
 - **Base Model**: `{{BASE_MODEL_HF_ID}}`
 - **Format / Quantizations**: {{ARTIFACTS_SUMMARY}}
-- **License**: Gemma Terms of Use (`https://ai.google.dev/gemma/terms`)
+- **License**: Apache-2.0 (`https://www.apache.org/licenses/LICENSE-2.0`)
 
 ### Benchmarks
 
@@ -100,8 +98,7 @@ Recommended sampling parameters:
 
 ### License & Attribution
 
-Gemma is provided under and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
-This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrexon. Use and redistribution are subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). See the bundled [`NOTICE`](./NOTICE) file.
+Base model: `{{BASE_MODEL_HF_ID}}` (Apache-2.0). This model is also distributed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). See [`NOTICE`](./NOTICE) for base model copyright attribution.
 
 ---
 
@@ -115,7 +112,7 @@ This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrexo
 - **リリースバージョン**: `{{VERSION}}`
 - **ベースモデル**: `{{BASE_MODEL_HF_ID}}`
 - **配布形式**: {{ARTIFACTS_SUMMARY}}
-- **ライセンス**: Gemma Terms of Use（[`https://ai.google.dev/gemma/terms`](https://ai.google.dev/gemma/terms)）
+- **ライセンス**: Apache-2.0（[`https://www.apache.org/licenses/LICENSE-2.0`](https://www.apache.org/licenses/LICENSE-2.0)）
 
 ### ベンチマーク結果
 
@@ -134,4 +131,4 @@ This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrexo
 
 ### ライセンス・再配布条件
 
-本モデルは Google の `{{BASE_MODEL_HF_ID}}` に対する派生物（Fogrexon による事後学習済みモデル）であり、[Gemma Terms of Use](https://ai.google.dev/gemma/terms) および [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) に基づき提供されます。再配布時は同梱の [`NOTICE`](./NOTICE) および本規約に従ってください。
+ベースモデル: `{{BASE_MODEL_HF_ID}}`（Apache-2.0）。本モデルも [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) で配布します。ベースモデルの著作権表示は [`NOTICE`](./NOTICE) に記載しています。

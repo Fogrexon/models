@@ -30,7 +30,7 @@ Official release portal, benchmark records, and model configuration archive for 
 │   └── templates/              # Bilingual (EN/JA) model card & NOTICE templates
 ├── scripts/
 │   └── render_benchmark.py     # HTML -> Chromium -> PNG benchmark card renderer
-└── NOTICE                      # Gemma Terms of Use attribution & modification notice
+└── NOTICE                      # Apache-2.0 attribution & modification notice
 ```
 
 ## Benchmark Image Rendering

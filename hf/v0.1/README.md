@@ -1,7 +1,5 @@
 ---
-license: gemma
-license_name: gemma
-license_link: https://ai.google.dev/gemma/terms
+license: apache-2.0
 base_model: google/gemma-4-26B-A4B-it
 language:
   - ja
@@ -100,11 +98,11 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 - 1-epoch 50:50 GRPO（28 steps, `lr=1.5e-5`, `kl_beta=0.06`）— [`training_config.yaml`](./configs/training_config.yaml) / [`REPRODUCE.md`](./REPRODUCE.md)
 
 ### 制限事項
-- 別途ベースモデルが必要。日本語 RP 特化。70T E2E は `86.91`（Base `88.83`）。
-- 有害・違法・未成年に関わる不適切生成は禁止。
+- 別途ベースモデル `google/gemma-4-26B-A4B-it` が必要。
+- 日本語ロールプレイ用途に特化。自律 70T E2E は `86.91`（Base `88.83`）。
 
 ### ライセンス
-`google/gemma-4-26B-A4B-it` 派生物。[Gemma Terms of Use](https://ai.google.dev/gemma/terms) / [Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) 準拠（[`NOTICE`](./NOTICE)）。
+ベースモデル: `google/gemma-4-26B-A4B-it`（Apache-2.0）。本アダプタも [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) で配布します。ベースモデルの著作権表示は [`NOTICE`](./NOTICE) に記載しています。
 
 ---
 
@@ -144,8 +142,8 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
 - 1-epoch 50:50 GRPO (28 steps, `lr=1.5e-5`, `kl_beta=0.06`) — [`training_config.yaml`](./configs/training_config.yaml) / [`REPRODUCE.md`](./REPRODUCE.md)
 
 ### Limitations
-- Requires separate base weights. Japanese RP only. 70T E2E scores `86.91` (Base `88.83`).
-- Harmful, illegal, or minor-related misuse is prohibited.
+- Requires separate `google/gemma-4-26B-A4B-it` base weights.
+- Tuned for Japanese role-play use. Autonomous 70T E2E scores `86.91` (Base `88.83`).
 
 ### License
-Derivative of `google/gemma-4-26B-A4B-it` by Fogrexon under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) ([`NOTICE`](./NOTICE)).
+Base model: `google/gemma-4-26B-A4B-it` (Apache-2.0). This adapter is also distributed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0). See [`NOTICE`](./NOTICE) for base model copyright attribution.

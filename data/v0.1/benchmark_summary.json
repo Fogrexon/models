@@ -5,7 +5,7 @@
   "model_name": "Fogrexon-RP-26B-JA (v0.1)",
   "base_model": "google/gemma-4-26B-A4B-it",
   "release_date": "2026-12-19",
-  "license": "Gemma Terms of Use",
+  "license": "Apache-2.0",
   "independent_judge_2vote": {
     "judge": "deepseek-flash (2 votes / output, 60 outputs, 120 calls)",
     "eval_v1_ja10": {
