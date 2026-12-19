@@ -9,7 +9,7 @@ language:
 pipeline_tag: text-generation
 library_name: {{LIBRARY_NAME}}
 tags:
-  - fogrex
+  - fogrexon
   - gemma
   - gemma4
   - roleplay
@@ -23,8 +23,8 @@ model-index:
           type: text-generation
           name: Roleplay & Dialogue Evaluation
         dataset:
-          name: Fogrex Evaluation Suite ({{VERSION}})
-          type: fogrex-eval-{{VERSION}}
+          name: Fogrexon Evaluation Suite ({{VERSION}})
+          type: fogrexon-eval-{{VERSION}}
         metrics:
           - name: {{PRIMARY_METRIC_NAME}}
             type: {{PRIMARY_METRIC_TYPE}}
@@ -35,7 +35,7 @@ model-index:
 
 **[English](#english) | [日本語](#日本語)**
 
-> **Release Portal & Raw Data**: [`https://fogrexon.github.io/fogrex/releases/{{VERSION}}/`](https://fogrexon.github.io/fogrex/releases/{{VERSION}}/)
+> **Release Portal & Raw Data**: [`https://fogrexon.github.io/fogrexon-releases/releases/{{VERSION}}/`](https://fogrexon.github.io/fogrexon-releases/releases/{{VERSION}}/)
 
 ---
 
@@ -43,8 +43,9 @@ model-index:
 
 ### Overview
 
-**{{MODEL_NAME}}** is a bilingual (Japanese / English) roleplay-oriented open-weight model released by **Fogrex**, post-trained from [`{{BASE_MODEL_HF_ID}}`](https://huggingface.co/{{BASE_MODEL_HF_ID}}).
+**{{MODEL_NAME}}** is a bilingual (Japanese / English) roleplay-oriented open-weight model released by **Fogrexon**, post-trained from [`{{BASE_MODEL_HF_ID}}`](https://huggingface.co/{{BASE_MODEL_HF_ID}}).
 
+- **Brand**: Fogrexon
 - **Release Version**: `{{VERSION}}`
 - **Base Model**: `{{BASE_MODEL_HF_ID}}`
 - **Format / Quantizations**: {{ARTIFACTS_SUMMARY}}
@@ -100,7 +101,7 @@ Recommended sampling parameters:
 ### License & Attribution
 
 Gemma is provided under and subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
-This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrex. Use and redistribution are subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). See the bundled [`NOTICE`](./NOTICE) file.
+This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrexon. Use and redistribution are subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). See the bundled [`NOTICE`](./NOTICE) file.
 
 ---
 
@@ -108,8 +109,9 @@ This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrex.
 
 ### 概要
 
-**{{MODEL_NAME}}** は、[`{{BASE_MODEL_HF_ID}}`](https://huggingface.co/{{BASE_MODEL_HF_ID}}) をベースに、日本語・英語のロールプレイ応答品質と一貫性を高めた **Fogrex** のオープンウェイトモデルです。
+**{{MODEL_NAME}}** は、[`{{BASE_MODEL_HF_ID}}`](https://huggingface.co/{{BASE_MODEL_HF_ID}}) をベースに、日本語・英語のロールプレイ応答品質と一貫性を高めた **Fogrexon** のオープンウェイトモデルです。
 
+- **ブランド**: Fogrexon
 - **リリースバージョン**: `{{VERSION}}`
 - **ベースモデル**: `{{BASE_MODEL_HF_ID}}`
 - **配布形式**: {{ARTIFACTS_SUMMARY}}
@@ -117,7 +119,7 @@ This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrex.
 
 ### ベンチマーク結果
 
-上掲のベンチマーク表画像（`./assets/benchmark.png`）は、リリースページ掲載画像と同一のものです。
+上掲のベンチマーク表画像（`./assets/benchmark.png`）は、Fogrexon リリースページ掲載画像と同一のものです。
 評価設定および全件の評価生データはリポジトリ内 [`./eval/`](./eval/) に同梱しています。
 
 ### 使い方（llama.cpp）
@@ -132,4 +134,4 @@ This model is a modified derivative of `{{BASE_MODEL_HF_ID}}` created by Fogrex.
 
 ### ライセンス・再配布条件
 
-本モデルは Google の `{{BASE_MODEL_HF_ID}}` に対する派生物（Fogrex による事後学習済みモデル）であり、[Gemma Terms of Use](https://ai.google.dev/gemma/terms) および [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) に基づき提供されます。再配布時は同梱の [`NOTICE`](./NOTICE) および本規約に従ってください。
+本モデルは Google の `{{BASE_MODEL_HF_ID}}` に対する派生物（Fogrexon による事後学習済みモデル）であり、[Gemma Terms of Use](https://ai.google.dev/gemma/terms) および [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy) に基づき提供されます。再配布時は同梱の [`NOTICE`](./NOTICE) および本規約に従ってください。

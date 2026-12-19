@@ -82,14 +82,16 @@ def format_delta(
 
 
 def build_html(spec: dict[str, Any], width: int) -> str:
-    badge = html.escape(str(spec.get("badge", "Fogrex Benchmarks")))
+    badge = html.escape(str(spec.get("badge", "Fogrexon Benchmarks")))
     title = html.escape(str(spec.get("title", "Benchmark Results")))
     subtitle = html.escape(str(spec.get("subtitle", "")))
     columns: list[dict[str, Any]] = spec.get("columns", [])
     sections: list[dict[str, Any]] = spec.get("sections", [])
     footnotes: list[str] = spec.get("footnotes", [])
-    footer_left = html.escape(str(spec.get("footer_left", "Fogrex Benchmarks")))
-    footer_right = html.escape(str(spec.get("footer_right", "github.com/Fogrexon/fogrex")))
+    footer_left = html.escape(str(spec.get("footer_left", "Fogrexon Benchmarks")))
+    footer_right = html.escape(
+        str(spec.get("footer_right", "fogrexon.github.io/fogrexon-releases"))
+    )
     show_delta = bool(spec.get("show_delta_vs_baseline", True))
 
     baseline_id = next((c["id"] for c in columns if c.get("is_baseline")), None)
@@ -100,7 +102,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
         label = html.escape(str(col.get("label", col["id"])))
         sublabel = html.escape(str(col.get("sublabel", "")))
         sub_html = f"<div class='col-sub'>{sublabel}</div>" if sublabel else ""
-        pill_html = "<div class='col-pill'>Fogrex</div>" if col.get("highlight") else ""
+        pill_html = "<div class='col-pill'>Fogrexon</div>" if col.get("highlight") else ""
         header_cells.append(
             f"<th class='{col_cls}'>{pill_html}<div class='col-title'>{label}</div>{sub_html}</th>"
         )
@@ -443,7 +445,7 @@ def build_html(spec: dict[str, Any], width: int) -> str:
       <div class="header">
         <div class="badge-row">
           <span class="badge">{badge}</span>
-          <span class="brand-tag"><span class="brand-dot">F</span>Fogrex</span>
+          <span class="brand-tag"><span class="brand-dot">F</span>Fogrexon</span>
         </div>
         <h1>{title}</h1>
         {subtitle_html}
@@ -506,7 +508,7 @@ def render(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="fogrex-bench-") as tmpdir:
+    with tempfile.TemporaryDirectory(prefix="fogrexon-bench-") as tmpdir:
         tmp_html = Path(tmpdir) / "benchmark.html"
         tmp_html.write_text(html_doc, encoding="utf-8")
         if keep_html:
@@ -539,7 +541,7 @@ def render(
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Render Fogrex Gemini-style benchmark PNG.")
+    parser = argparse.ArgumentParser(description="Render Fogrexon Gemini-style benchmark PNG.")
     parser.add_argument("--input", "-i", type=Path, required=True, help="Input benchmark JSON spec")
     parser.add_argument("--output", "-o", type=Path, required=True, help="Output PNG path")
     parser.add_argument("--width", type=int, default=1040, help="Logical viewport width (px)")

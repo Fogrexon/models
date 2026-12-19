@@ -1,6 +1,6 @@
-# Fogrex Benchmark Data & Configurations
+# Fogrexon Benchmark Data & Configurations
 
-Every Fogrex release (`v0.1`, `v0.2`, …) stores its full evaluation metadata, raw outputs, and training/RL configuration under `data/<version>/`:
+Every Fogrexon release (`v0.1`, `v0.2`, …) stores its full evaluation metadata, raw outputs, and training/RL configuration under `data/<version>/`:
 
 ```text
 data/
@@ -20,10 +20,10 @@ Used by `scripts/render_benchmark.py` to generate deterministic Gemini-style PNG
 
 - `title`: Main chart title
 - `subtitle`: Short summary line (e.g., task scope, quant, evaluation date)
-- `badge`: Small pill label at top-left (e.g., `Fogrex v0.1`, `Sample Template`)
+- `badge`: Small pill label at top-left (e.g., `Fogrexon v0.1`, `Pipeline Sample`)
 - `columns`: Array of model columns (`id`, `label`, `sublabel`, `highlight`: bool, `is_baseline`: bool)
 - `sections`: Array of grouped benchmark sections (`name`, `rows`)
-  - Each row: `metric`, `submetric` (optional), `unit` (e.g. `%`, `/10`, `pts`), `higher_is_better` (default `true`), `scores` (map of `column.id -> number | string | null`)
+  - Each row: `metric`, `submetric` (optional), `unit` (e.g. `%`, `/10`, `pts`), `decimals` (optional), `higher_is_better` (default `true`), `scores` (map of `column.id -> number | string | null`)
 - `footnotes`: Array of short explanatory notes rendered in the card footer
 - `footer_left` / `footer_right`: Attribution and raw-data link label
 

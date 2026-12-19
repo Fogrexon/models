@@ -1,9 +1,9 @@
-# Fogrex
+# Fogrexon
 
-Official release portal, benchmark records, and model configuration archive for **Fogrex** open-weight models.
+Official release portal, benchmark records, and model configuration archive for **Fogrexon** open-weight models.
 
-- **Hugging Face**: [`https://huggingface.co/Fogrex`](https://huggingface.co/Fogrex)
-- **Release Portal (GitHub Pages)**: `https://fogrexon.github.io/fogrex/`
+- **Release Portal (GitHub Pages)**: [`https://fogrexon.github.io/fogrexon-releases/`](https://fogrexon.github.io/fogrexon-releases/)
+- **Hugging Face**: [`https://huggingface.co/Fogrex`](https://huggingface.co/Fogrex) (`Fogrex/fogrexon-*`)
 
 ## Repository Structure
 

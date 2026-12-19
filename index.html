@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fogrex — Open-Weight Model Releases &amp; Benchmarks</title>
+  <title>Fogrexon — Open-Weight Model Releases &amp; Benchmarks</title>
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
     <div class="header-inner">
       <a class="brand" href="./index.html">
         <span class="brand-mark">F</span>
-        <span>Fogrex</span>
+        <span>Fogrexon</span>
       </a>
       <nav class="nav">
         <a class="active" href="./index.html">Overview</a>
@@ -25,16 +25,16 @@
 
   <main class="container">
     <section class="hero">
-      <div class="hero-badge">Fogrex Model Releases</div>
+      <div class="hero-badge">Fogrexon Model Releases</div>
       <h1>透明なベンチマークと再現可能な設定で配布するオープンモデル</h1>
       <p>
-        Fogrex は、事前固定の評価基準を満たしたモデルだけをバージョン付きでリリースし、
+        Fogrexon は、事前固定の評価基準を満たしたモデルだけをバージョン付きでリリースし、
         ベンチマーク生データ・評価設定・学習/RL 設定を各リリースに同梱するモデル配布ポータルです。
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="./releases/index.html">リリース一覧を見る</a>
         <a class="btn" href="./models/index.html">モデルコンフィグ一覧</a>
-        <a class="btn" href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face (Fogrex)</a>
+        <a class="btn" href="https://huggingface.co/Fogrex" target="_blank" rel="noopener">Hugging Face</a>
       </div>
     </section>
 
@@ -57,10 +57,10 @@
           <tbody>
             <tr>
               <td><strong>v0.1</strong></td>
-              <td>Fogrex-26B-A4B-RP-v0.1</td>
+              <td><code>fogrexon-rp-26b</code></td>
               <td>Gemma 4 26B A4B</td>
-              <td><span class="pill pill-warn">準備中 (ローカル構成中)</span></td>
-              <td>成果物受領後に公開リンク・ベンチ生データを確定</td>
+              <td><span class="pill pill-warn">準備中 (承認待ち)</span></td>
+              <td>成果物受領・承認後にモデル本体とベンチ生データを公開</td>
             </tr>
           </tbody>
         </table>
@@ -78,9 +78,9 @@
             <span class="pill pill-accent">26B A4B (MoE)</span>
             <span class="pill">Roleplay / Bilingual</span>
           </div>
-          <h3>Fogrex-26B-A4B-RP</h3>
+          <h3>fogrexon-rp-26b</h3>
           <p>
-            Gemma 4 26B A4B をベースに、日本語・英語のロールプレイ応答品質と一貫性を高めたモデル系列。
+            Gemma 4 26B A4B をベースに、日本語・英語のロールプレイ応答品質と一貫性を高めた Fogrexon モデル系列。
             GGUF 量子化版と評価生データを同梱します。
           </p>
           <a href="./models/index.html">モデル仕様・テンプレートを見る →</a>
@@ -94,7 +94,7 @@
         <span class="section-sub">HTML → Chromium → PNG パイプライン出力サンプル</span>
       </div>
       <div class="figure-card">
-        <img src="./assets/benchmarks/sample-benchmark.png" alt="Fogrex Benchmark Table Sample">
+        <img src="./assets/benchmarks/sample-benchmark.png" alt="Fogrexon Benchmark Table Sample">
         <div class="figure-caption">
           ※ 上図はベンチマーク画像生成パイプラインの動作確認用サンプル（ダミー数値）です。
           各リリースの正式な数値は <code>releases/&lt;version&gt;/</code> および <code>data/&lt;version&gt;/</code> に掲載します。
@@ -105,7 +105,7 @@
     <section class="section">
       <div class="notice-box">
         <strong>License &amp; Attribution:</strong>
-        Google Gemma 系モデルから派生した Fogrex モデルは、
+        Google Gemma 系モデルから派生した Fogrexon モデルは、
         <a href="https://ai.google.dev/gemma/terms" target="_blank" rel="noopener">Gemma Terms of Use</a>
         および
         <a href="https://ai.google.dev/gemma/prohibited_use_policy" target="_blank" rel="noopener">Gemma Prohibited Use Policy</a>
@@ -116,8 +116,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© Fogrex — Open-Weight Model Distribution</span>
-      <span>GitHub: <a href="https://github.com/Fogrexon/fogrex">Fogrexon/fogrex</a> · Hugging Face: <a href="https://huggingface.co/Fogrex">Fogrex</a></span>
+      <span>© Fogrexon — Open-Weight Model Distribution</span>
+      <span>GitHub: <a href="https://github.com/Fogrexon/fogrexon-releases">Fogrexon/fogrexon-releases</a> · Hugging Face: <a href="https://huggingface.co/Fogrex">huggingface.co/Fogrex</a></span>
     </div>
   </footer>
 </body>
