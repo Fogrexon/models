@@ -34,7 +34,7 @@
         <nav class="breadcrumb" aria-label="パンくずリスト"><a href="../index.html">Fogrexon</a> / Releases</nav>
         <h1>リリース一覧</h1>
         <p style="margin-top: 12px;">
-          事前固定の評価ゲートを通過したバージョンを時系列で記録しています。すべてのリリースに評価設定 YAML・生データ JSONL・再現手順が紐づいています。
+          公開バージョンを時系列で記録しています。すべてのリリースに設定 YAML・再現手順・ベンチマーク（MiniMax <code>role-play-bench</code> プロトコル準拠）を紐づけています。
         </p>
       </div>
     </section>
@@ -48,15 +48,12 @@
               <div class="timeline-version">v0.1</div>
             </div>
             <div class="timeline-body">
-              <h3><a href="./v0.1/index.html">Fogrexon-RP-26B-JA (v0.1)</a> <span class="tag tag-pass">PASS · 15/15</span></h3>
+              <h3><a href="./v0.1/index.html">Fogrexon-RP-26B-JA (v0.1)</a></h3>
               <p>
-                ベース: <code>google/gemma-4-26B-A4B-it</code>。GGUF LoRA（22.99 MB）・PEFT Safetensors（45.99 MB）・チャットテンプレート・ホールドアウト評価生データ 13 本を同梱。
+                ベース: <code>google/gemma-4-26B-A4B-it</code>。GGUF LoRA（22.99 MB）・PEFT Safetensors（45.99 MB）・チャットテンプレート・SillyTavern プリセットを同梱。
               </p>
               <div class="timeline-metrics">
-                <span>eval_v1(N=1): <strong>0.8823</strong> <span class="delta-up">▲ +0.0283</span></span>
-                <span>eval_mt(N=1): <strong>0.8691</strong> <span class="delta-up">▲ +0.0300</span></span>
-                <span>long_probe10(N=1): <strong>0.7979</strong> <span class="delta-up">▲ +0.0528</span></span>
-                <span>70T E2E(N=1): <strong>86.91</strong> <span class="delta-down">▼ -1.92</span></span>
+                <span>MiniMax role-play-bench プロトコル（100ターン自己対戦・6軸）: <strong>評価中</strong></span>
               </div>
             </div>
             <div class="timeline-links">

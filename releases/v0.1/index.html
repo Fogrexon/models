@@ -51,7 +51,7 @@
             <li><span class="fact-k">HF Repo</span><span class="fact-v"><a href="https://huggingface.co/Fogrex/fogrexon-rp-26b-ja" target="_blank" rel="noopener">Fogrex/fogrexon-rp-26b-ja</a></span></li>
             <li><span class="fact-k">Base</span><span class="fact-v"><code>google/gemma-4-26B-A4B-it</code></span></li>
             <li><span class="fact-k">Adapter</span><span class="fact-v">LoRA r=16, α=32</span></li>
-            <li><span class="fact-k">Gates</span><span class="fact-v"><span class="tag tag-pass">PASS · 15/15</span></span></li>
+            <li><span class="fact-k">Benchmark</span><span class="fact-v">評価中（100T プロトコル）</span></li>
             <li><span class="fact-k">License</span><span class="fact-v">Apache-2.0</span></li>
           </ul>
         </aside>
@@ -61,118 +61,18 @@
     <section class="band-tinted py-feature">
       <div class="wrap-wide">
         <div class="section-head">
-          <h2>ベンチマーク（N=1）</h2>
-          <span class="section-meta">temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off</span>
+          <h2>ベンチマーク（N=1 · MiniMax role-play-bench プロトコル）</h2>
+          <span class="section-meta">100ターン自己対戦・20ターン区切り・NPC 側 6 軸採点</span>
         </div>
 
         <figure class="figure-frame" style="margin-bottom: 20px;">
-          <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-JA (v0.1) と Gemma 4 26B A4B IT Base の同条件 N=1 ベンチマーク比較表">
+          <img src="../../assets/benchmarks/v0.1-benchmark.png" alt="Fogrexon-RP-26B-JA (v0.1) MiniMax role-play-bench プロトコル（100ターン自己対戦・6軸）評価中ステータス表">
         </figure>
 
         <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="N=1 モデル性能比較表" tabindex="0">
+        <div class="table-scroll" role="region" aria-label="MiniMax role-play-bench 100ターン評価表" tabindex="0">
           <table>
-            <thead>
-              <tr>
-                <th scope="col">Benchmark</th>
-                <th scope="col">Model (N=1)</th>
-                <th scope="col" class="num">Overall</th>
-                <th scope="col" class="num">Δ</th>
-                <th scope="col" class="num">p50</th>
-                <th scope="col" class="num">Worlds</th>
-                <th scope="col" class="num">Stories</th>
-                <th scope="col" class="num">Prefs</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>独自追加評価 — Single-Turn (<code>eval_v1_ja10</code>)</td>
-                <td>Base</td>
-                <td class="num">0.8540</td>
-                <td class="num">N/A</td>
-                <td class="num">0.8742</td>
-                <td class="num">0.898</td>
-                <td class="num val-best">0.912</td>
-                <td class="num">0.835</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td><strong>v0.1</strong></td>
-                <td class="num val-best">0.8823</td>
-                <td class="num delta-up">▲ +0.0283</td>
-                <td class="num val-best">0.8778</td>
-                <td class="num val-best">0.917</td>
-                <td class="num">0.900</td>
-                <td class="num val-best">0.923</td>
-              </tr>
-              <tr>
-                <td>独自追加評価 — Multi-Turn Trap (<code>eval_mt_ja10</code>)</td>
-                <td>Base</td>
-                <td class="num">0.8391</td>
-                <td class="num">N/A</td>
-                <td class="num">0.8317</td>
-                <td class="num">0.846</td>
-                <td class="num">0.834</td>
-                <td class="num val-best">0.862</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td><strong>v0.1</strong></td>
-                <td class="num val-best">0.8691</td>
-                <td class="num delta-up">▲ +0.0300</td>
-                <td class="num val-best">0.9030</td>
-                <td class="num val-best">0.906</td>
-                <td class="num val-best">0.858</td>
-                <td class="num">0.806</td>
-              </tr>
-              <tr>
-                <td>上流プロトコル準拠（一部）— Long-Horizon 41–84T (<code>long_probe10</code>)</td>
-                <td>Base</td>
-                <td class="num">0.7451</td>
-                <td class="num">N/A</td>
-                <td class="num">0.7437</td>
-                <td class="num">0.7913</td>
-                <td class="num">0.7971</td>
-                <td class="num">0.6528</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td><strong>v0.1</strong></td>
-                <td class="num val-best">0.7979</td>
-                <td class="num delta-up">▲ +0.0528</td>
-                <td class="num val-best">0.8264</td>
-                <td class="num val-best">0.8171</td>
-                <td class="num val-best">0.8039</td>
-                <td class="num val-best">0.7536</td>
-              </tr>
-              <tr>
-                <td>日本語ポート（独自）— 70T E2E (<code>role-play-bench-jp</code>)</td>
-                <td>Base</td>
-                <td class="num val-best">88.83</td>
-                <td class="num">N/A</td>
-                <td class="num">N/A</td>
-                <td class="num val-best">91.55</td>
-                <td class="num val-best">85.90</td>
-                <td class="num val-best">86.30</td>
-              </tr>
-              <tr>
-                <td></td>
-                <td><strong>v0.1</strong></td>
-                <td class="num">86.91</td>
-                <td class="num delta-down">▼ -1.92</td>
-                <td class="num">N/A</td>
-                <td class="num">90.04</td>
-                <td class="num">85.85</td>
-                <td class="num">81.70</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="table-hint" aria-hidden="true" style="margin-top: 18px;">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="70T E2E 全次元比較表" tabindex="0" style="margin-top: 16px;">
-          <table>
-            <caption>日本語ポート（独自）— <code>role-play-bench-jp</code> 70T E2E 全次元比較（N=1, 10セッション×7T, 0–100）</caption>
+            <caption>MiniMax <code>role-play-bench</code> プロトコル（100ターン自己対戦・20ターン区切り・NPC 側 6 軸採点、N=1、0–100）</caption>
             <thead>
               <tr>
                 <th scope="col">Model (N=1)</th>
@@ -190,84 +90,34 @@
             <tbody>
               <tr>
                 <td>Base</td>
-                <td class="num val-best">88.83</td>
-                <td class="num val-best">91.55</td>
-                <td class="num">96.16</td>
-                <td class="num val-best">88.20</td>
-                <td class="num val-best">90.30</td>
-                <td class="num val-best">85.90</td>
-                <td class="num">84.90</td>
-                <td class="num val-best">86.90</td>
-                <td class="num val-best">86.30</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
               </tr>
               <tr>
                 <td><strong>v0.1</strong></td>
-                <td class="num">86.91</td>
-                <td class="num">90.04</td>
-                <td class="num val-best">96.52</td>
-                <td class="num">84.10</td>
-                <td class="num">89.50</td>
-                <td class="num">85.85</td>
-                <td class="num val-best">85.60</td>
-                <td class="num">86.10</td>
-                <td class="num">81.70</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
+                <td class="num">評価中</td>
               </tr>
             </tbody>
           </table>
         </div>
         <p style="margin-top: 12px; font-size: 0.8125rem; max-width: 85ch;">
-          出所区分: MiniMax role-play-bench は100ターン自己対戦のみ（20ターン区切り・NPC側採点、<code>long_probe10</code> はその Turns 41–84 の一部）。単ターン／多ターン罠は本リリースの独自追加評価、70T E2E は独自の日本語ポートです。<br>
-          N=1 raw weights（ホールドアウト <code>ja_dialogue_001..010</code>、KL <code>0.0125/0.0146 nats</code>、崩壊/逸脱 <code>0.0%</code>、Distinct-4 <code>0.9223/0.9337</code>）。base evaluations: 10 sessions, role-play-bench-jp。Planner+BoN は配備側オプションでありモデル本体ではありません。
+          MiniMax <code>role-play-bench</code> プロトコル（100ターン自己対戦・20ターン区切り・NPC 側 6 軸採点、N=1 生重み、<code>temp=0.7, top_p=0.95, repeat_penalty=1.15, max_tokens=512, reasoning=off</code>）による評価を実施中です。結果が揃い次第、表と画像を差し替えます。
         </p>
-      </div>
-    </section>
-
-    <section class="py-feature" id="deployment-recipe">
-      <div class="wrap-content">
-        <div class="section-head">
-          <h2>推論構成（Deployment Recipe）</h2>
-          <span class="section-meta">4× 生成 (temp=0.8) + ローカル 12B RM</span>
-        </div>
-
-        <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="推論構成参考表" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Benchmark</th>
-                <th scope="col">Recipe</th>
-                <th scope="col" class="num">Overall</th>
-                <th scope="col" class="num">p50</th>
-                <th scope="col" class="num">Worlds</th>
-                <th scope="col" class="num">Stories</th>
-                <th scope="col" class="num">Prefs</th>
-                <th scope="col" class="num">Distinct-4</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>eval_v1_ja10</code></td>
-                <td>v0.1 + Planner+BoN (N=4)</td>
-                <td class="num">0.9472</td>
-                <td class="num">0.9549</td>
-                <td class="num">0.946</td>
-                <td class="num">0.952</td>
-                <td class="num">0.945</td>
-                <td class="num">0.9396</td>
-              </tr>
-              <tr>
-                <td><code>eval_mt_ja10</code></td>
-                <td>v0.1 + Planner+BoN (N=4)</td>
-                <td class="num">0.9114</td>
-                <td class="num">0.9465</td>
-                <td class="num">0.916</td>
-                <td class="num">0.890</td>
-                <td class="num">0.923</td>
-                <td class="num">0.9325</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
       </div>
     </section>
 
@@ -361,7 +211,7 @@
     <section class="py-feature">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>設定・評価生データ</h2>
+          <h2>設定・開発用チェックログ</h2>
           <span class="section-meta"><code>data/v0.1/</code></span>
         </div>
 
@@ -371,20 +221,20 @@
             <ul class="file-list">
               <li><a href="../../data/v0.1/training_config.yaml"><code>training_config.yaml</code></a><span>学習・RL</span></li>
               <li><a href="../../data/v0.1/benchmark_config.yaml"><code>benchmark_config.yaml</code></a><span>評価設定</span></li>
-              <li><a href="../../data/v0.1/benchmark_summary.json"><code>benchmark_summary.json</code></a><span>集計 JSON</span></li>
-              <li><a href="../../data/v0.1/BENCHMARK_TABLES.md"><code>BENCHMARK_TABLES.md</code></a><span>詳細表</span></li>
+              <li><a href="../../data/v0.1/BENCHMARK_TABLES.md"><code>BENCHMARK_TABLES.md</code></a><span>評価表</span></li>
               <li><a href="../../data/v0.1/REPRODUCE.md"><code>REPRODUCE.md</code></a><span>再現手順</span></li>
             </ul>
           </div>
 
           <div>
-            <h3 style="margin-bottom: 10px;">生データ（13 本）</h3>
+            <h3 style="margin-bottom: 10px;">開発用チェックログ（ベンチマークではない）</h3>
             <ul class="file-list">
-              <li><span>eval_v1</span><span><a href="../../data/v0.1/raw/eval_v1_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_v1_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_v1_v01_bon4.jsonl">bon4</a></span></li>
-              <li><span>eval_mt</span><span><a href="../../data/v0.1/raw/eval_mt_base.jsonl">base</a> · <a href="../../data/v0.1/raw/eval_mt_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/eval_mt_v01_bon4.jsonl">bon4</a></span></li>
-              <li><span>long_probe10</span><span><a href="../../data/v0.1/raw/long_probe10_base.jsonl">base</a> · <a href="../../data/v0.1/raw/long_probe10_v01.jsonl">v0.1</a></span></li>
-              <li><span>e2e_70t</span><span><a href="../../data/v0.1/raw/e2e_70t_v01_dialogues.jsonl">dialogues</a> · <a href="../../data/v0.1/raw/e2e_70t_v01_eval.jsonl">eval</a></span></li>
-              <li><span>Logs</span><span><a href="../../data/v0.1/raw/independent_judge_2vote_crosscheck.json">judge</a> · <a href="../../data/v0.1/raw/local_rm_metrics.json">rm</a> · <a href="../../data/v0.1/raw/train_summary.json">train</a></span></li>
+              <li><a href="../../data/v0.1/raw/dev/README.md"><code>raw/dev/README.md</code></a><span>保管方針</span></li>
+              <li><span>単ターン確認</span><span><a href="../../data/v0.1/raw/dev/eval_v1_base.jsonl">base</a> · <a href="../../data/v0.1/raw/dev/eval_v1_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/dev/eval_v1_v01_bon4.jsonl">bon4</a></span></li>
+              <li><span>多ターン確認</span><span><a href="../../data/v0.1/raw/dev/eval_mt_base.jsonl">base</a> · <a href="../../data/v0.1/raw/dev/eval_mt_v01.jsonl">v0.1</a> · <a href="../../data/v0.1/raw/dev/eval_mt_v01_bon4.jsonl">bon4</a></span></li>
+              <li><span>深部プローブ</span><span><a href="../../data/v0.1/raw/dev/long_probe10_base.jsonl">base</a> · <a href="../../data/v0.1/raw/dev/long_probe10_v01.jsonl">v0.1</a></span></li>
+              <li><span>7T/セッション試行</span><span><a href="../../data/v0.1/raw/dev/e2e_70t_v01_dialogues.jsonl">dialogues</a> · <a href="../../data/v0.1/raw/dev/e2e_70t_v01_eval.jsonl">eval</a></span></li>
+              <li><span>その他ログ</span><span><a href="../../data/v0.1/raw/dev/independent_judge_2vote_crosscheck.json">judge</a> · <a href="../../data/v0.1/raw/dev/local_rm_metrics.json">rm</a> · <a href="../../data/v0.1/raw/dev/train_summary.json">train</a> · <a href="../../data/v0.1/raw/dev/benchmark_summary.json">summary</a></span></li>
             </ul>
           </div>
         </div>

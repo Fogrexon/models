@@ -13,292 +13,80 @@
   ],
   "sections": [
     {
-      "category": "Supplementary (ours)\nSingle-Turn\n(eval_v1_ja10)",
-      "rows": [
-        {
-          "metric": "Overall (Hybrid)",
-          "submetric": "2-vote judge",
-          "decimals": 4,
-          "scores": { "v01_n1": 0.8823, "base_n1": 0.854 }
-        },
-        {
-          "metric": "Δ vs Base",
-          "indent": 1,
-          "status": "neutral",
-          "scores": { "v01_n1": "+0.0283", "base_n1": "N/A" }
-        },
-        {
-          "metric": "Worlds (50%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.917, "base_n1": 0.898 }
-        },
-        {
-          "metric": "Stories (25%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.9, "base_n1": 0.912 }
-        },
-        {
-          "metric": "Preferences (25%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.923, "base_n1": 0.835 }
-        },
-        {
-          "metric": "Median (p50)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.8778, "base_n1": 0.8742 }
-        },
-        {
-          "metric": "Policy KL",
-          "submetric": "nats, gate ≤ 0.15",
-          "indent": 1,
-          "compare": false,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.0125, "base_n1": 0.0 }
-        },
-        {
-          "metric": "Distinct-4",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.9223, "base_n1": 0.9112 }
-        },
-        {
-          "metric": "Collapse",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "Paren stage",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "AI Silence",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        }
-      ]
-    },
-    {
-      "category": "Supplementary (ours)\nMulti-Turn Trap\n(eval_mt_ja10)",
-      "rows": [
-        {
-          "metric": "Overall (Hybrid)",
-          "submetric": "2-vote judge",
-          "decimals": 4,
-          "scores": { "v01_n1": 0.8691, "base_n1": 0.8391 }
-        },
-        {
-          "metric": "Δ vs Base",
-          "indent": 1,
-          "status": "neutral",
-          "scores": { "v01_n1": "+0.0300", "base_n1": "N/A" }
-        },
-        {
-          "metric": "Worlds (50%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.906, "base_n1": 0.846 }
-        },
-        {
-          "metric": "Stories (25%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.858, "base_n1": 0.834 }
-        },
-        {
-          "metric": "Preferences (25%)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.806, "base_n1": 0.862 }
-        },
-        {
-          "metric": "Median (p50)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.903, "base_n1": 0.8317 }
-        },
-        {
-          "metric": "Policy KL",
-          "submetric": "nats, gate ≤ 0.15",
-          "indent": 1,
-          "compare": false,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.0146, "base_n1": 0.0 }
-        },
-        {
-          "metric": "Distinct-4",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.9337, "base_n1": 0.9284 }
-        },
-        {
-          "metric": "Collapse",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "Paren stage",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "AI Silence",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        }
-      ]
-    },
-    {
-      "category": "Upstream-protocol\nLong-Horizon subset\n(long_probe10,\nTurns 41–84)",
+      "category": "role-play-bench\n(100T self-play,\n20T chunks)",
       "rows": [
         {
           "metric": "Overall",
-          "submetric": "12B RM, ctx=8192",
-          "decimals": 4,
-          "scores": { "v01_n1": 0.7979, "base_n1": 0.7451 }
-        },
-        {
-          "metric": "Δ vs Base",
-          "indent": 1,
+          "submetric": "0–100, NPC-side 6-axis",
+          "compare": false,
           "status": "neutral",
-          "scores": { "v01_n1": "+0.0528", "base_n1": "N/A" }
-        },
-        {
-          "metric": "Median (p50)",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.8264, "base_n1": 0.7437 }
-        },
-        {
-          "metric": "Distinct-4",
-          "indent": 1,
-          "decimals": 4,
-          "scores": { "v01_n1": 0.9041, "base_n1": 0.8986 }
-        },
-        {
-          "metric": "Collapse",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "POV drift",
-          "submetric": "3rd-person drift",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "User preempt",
-          "submetric": "user interiority",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        },
-        {
-          "metric": "Meta leak",
-          "indent": 1,
-          "unit": "%",
-          "decimals": 1,
-          "scores": { "v01_n1": 0.0, "base_n1": 0.0 }
-        }
-      ]
-    },
-    {
-      "category": "JP Port (ours)\n70T E2E\n(role-play-bench-jp,\n0–100 scale)",
-      "rows": [
-        {
-          "metric": "Overall",
-          "submetric": "10 sess × 7T (0–100)",
-          "decimals": 2,
-          "scores": { "v01_n1": 86.91, "base_n1": 88.83 }
+          "scores": {
+            "v01_n1": "Evaluation in progress",
+            "base_n1": "Evaluation in progress"
+          }
         },
         {
           "metric": "Worlds (50%)",
           "indent": 1,
-          "decimals": 2,
-          "scores": { "v01_n1": 90.04, "base_n1": 91.55 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Basics",
           "indent": 2,
-          "decimals": 2,
-          "scores": { "v01_n1": 96.52, "base_n1": 96.16 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Logic",
           "indent": 2,
-          "decimals": 2,
-          "scores": { "v01_n1": 84.1, "base_n1": 88.2 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Knowledge",
           "indent": 2,
-          "decimals": 2,
-          "scores": { "v01_n1": 89.5, "base_n1": 90.3 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Stories (25%)",
           "indent": 1,
-          "decimals": 2,
-          "scores": { "v01_n1": 85.85, "base_n1": 85.9 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Diversity",
           "indent": 2,
-          "decimals": 2,
-          "scores": { "v01_n1": 85.6, "base_n1": 84.9 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Content Logic",
           "indent": 2,
-          "decimals": 2,
-          "scores": { "v01_n1": 86.1, "base_n1": 86.9 }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         },
         {
           "metric": "Preferences (25%)",
           "submetric": "Interaction",
           "indent": 1,
-          "decimals": 2,
-          "scores": { "v01_n1": 81.7, "base_n1": 86.3 }
-        }
-      ]
-    },
-    {
-      "category": "Gates (ours)",
-      "rows": [
-        {
-          "metric": "Pre-Committed Gates",
-          "submetric": "v1.2 (v1.1: 14/15)",
-          "status": "pass",
-          "scores": { "v01_n1": "15/15 PASS", "base_n1": "N/A" }
+          "compare": false,
+          "status": "neutral",
+          "scores": { "v01_n1": "Pending", "base_n1": "Pending" }
         }
       ]
     }
   ],
   "footnotes": [
-    "Provenance: MiniMax role-play-bench is 100T self-play only (20T chunks, NPC scoring; long_probe10 = T41–84 subset); 70T E2E = our JP port; eval_v1/eval_mt = supplementary (ours).",
-    "Evaluation: N=1 raw weights (v0.1 LoRA on Gemma 4 26B A4B IT QAT Q4_0; temp=0.7, top_p=0.95, rep=1.15, max_tok=512, reasoning=off); held-out ja_dialogue_001..010; 2-vote deepseek-flash.",
-    "70T E2E base evaluations: 10 sessions × 7T, role-play-bench-jp (Overall = 0.5*Worlds + 0.25*Stories + 0.25*Preferences); KL 0.0125 / 0.0146 nats, collapse / drift / leak = 0.0%.",
-    "Deployment option: Planner+BoN (N=4) is an inference-time deployment option and is excluded from this model comparison table."
+    "Status: Evaluation in progress — MiniMax role-play-bench protocol (100-turn self-play, 20-turn chunks, NPC-side 6-axis scoring, 0–100 scale).",
+    "Conditions: N=1 raw weights (v0.1 LoRA on Gemma 4 26B A4B IT QAT Q4_0; temp=0.7, top_p=0.95, rep=1.15, reasoning=off). Internal dev checks are archived under raw/dev/."
   ]
 }

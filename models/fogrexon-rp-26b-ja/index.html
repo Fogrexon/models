@@ -115,59 +115,15 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
       </div>
     </section>
 
-    <section class="py-feature" id="e2e-reference">
+    <section class="py-feature" id="benchmark-status">
       <div class="wrap-content">
         <div class="section-head">
-          <h2>日本語ポート（独自）— 70T E2E 参考スコア（N=1, 0–100）</h2>
-          <span class="section-meta"><a href="../../releases/v0.1/index.html">全ベンチマーク</a></span>
+          <h2>ベンチマーク（MiniMax role-play-bench プロトコル）</h2>
+          <span class="section-meta"><a href="../../releases/v0.1/index.html">v0.1 リリースページ</a></span>
         </div>
-
-        <div class="table-hint" aria-hidden="true">← 横スクロールで全列を表示 →</div>
-        <div class="table-scroll" role="region" aria-label="70T E2E 全次元比較表" tabindex="0">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col">Model (N=1)</th>
-                <th scope="col" class="num">Overall</th>
-                <th scope="col" class="num">Worlds</th>
-                <th scope="col" class="num">Basics</th>
-                <th scope="col" class="num">Logic</th>
-                <th scope="col" class="num">Knowledge</th>
-                <th scope="col" class="num">Stories</th>
-                <th scope="col" class="num">Diversity</th>
-                <th scope="col" class="num">Content Logic</th>
-                <th scope="col" class="num">Preferences</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Base</td>
-                <td class="num val-best">88.83</td>
-                <td class="num val-best">91.55</td>
-                <td class="num">96.16</td>
-                <td class="num val-best">88.20</td>
-                <td class="num val-best">90.30</td>
-                <td class="num val-best">85.90</td>
-                <td class="num">84.90</td>
-                <td class="num val-best">86.90</td>
-                <td class="num val-best">86.30</td>
-              </tr>
-              <tr>
-                <td><strong>v0.1</strong></td>
-                <td class="num">86.91</td>
-                <td class="num">90.04</td>
-                <td class="num val-best">96.52</td>
-                <td class="num">84.10</td>
-                <td class="num">89.50</td>
-                <td class="num">85.85</td>
-                <td class="num val-best">85.60</td>
-                <td class="num">86.10</td>
-                <td class="num">81.70</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="margin-top: 10px; font-size: 0.8125rem;">base evaluations: 10 sessions × 7 turns, role-play-bench-jp（独自の日本語ポート。MiniMax role-play-bench は100ターン自己対戦のみ）。</p>
+        <p style="font-size: 0.9375rem;">
+          100ターン自己対戦・20ターン区切り・NPC 側 6 軸採点（Worlds / Stories / Preferences）による N=1 評価は現在<strong>評価中</strong>です。結果が揃い次第、v0.1 リリースページおよび本ページへ掲載します。
+        </p>
       </div>
     </section>
 
@@ -196,7 +152,8 @@ model = PeftModel.from_pretrained(base, "Fogrex/fogrexon-rp-26b-ja", subfolder="
               <li><a href="../../data/v0.1/sillytavern/cards/card_01_genzo_bakumatsu.json"><code>card_01_genzo_bakumatsu.json</code></a><span>幕末ミステリ</span></li>
               <li><a href="../../data/v0.1/sillytavern/cards/card_02_celestia_ruins.json"><code>card_02_celestia_ruins.json</code></a><span>低魔力ファンタジー</span></li>
               <li><a href="../../data/v0.1/sillytavern/cards/card_03_minato_coastal_cafe.json"><code>card_03_minato_coastal_cafe.json</code></a><span>現代文芸</span></li>
-              <li><a href="../../data/v0.1/sillytavern/verification_report.md"><code>verification_report.md</code></a><span>実機 12/12 PASS</span></li>
+              <li><a href="../../data/v0.1/sillytavern/report.md"><code>report.md</code></a><span>拡大検証レポート（80ケース/190T）</span></li>
+              <li><a href="../../data/v0.1/sillytavern/verification_report.md"><code>verification_report.md</code></a><span>初回検証（12/12 PASS）</span></li>
             </ul>
           </div>
         </div>
